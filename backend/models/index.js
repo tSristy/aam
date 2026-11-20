@@ -1,9 +1,24 @@
 import bcrypt from 'bcryptjs';
 import { ensureDatabase, ensureUtf8mb4Tables, sequelize } from '../config/db.js';
+import { runMigrations } from '../migrations/runner.js';
 import { Admin } from './Admin.js';
-import { ContentPost } from './ContentPost.js';
+import { ContentImage, ContentPlacement, ContentPost, ContentTag, PLACEMENTS } from './ContentPost.js';
+import { EVENT_KEYS, Event, Patient, SiteImage, Volunteer } from './Records.js';
 
-export { sequelize, Admin, ContentPost };
+export {
+  sequelize,
+  Admin,
+  ContentPost,
+  ContentImage,
+  ContentTag,
+  ContentPlacement,
+  PLACEMENTS,
+  Patient,
+  Volunteer,
+  Event,
+  EVENT_KEYS,
+  SiteImage
+};
 
 async function ensureInitialAdmin() {
   const totalAdmins = await Admin.count();
@@ -15,43 +30,47 @@ async function ensureInitialAdmin() {
 
   if (!adminEmail || !adminPassword) {
     console.warn(
-      'No admin account exists. Set DEFAULT_ADMIN_EMAIL and DEFAULT_ADMIN_PASSWORD in .env, restart once, then remove DEFAULT_ADMIN_PASSWORD after the admin is created.'
+      'No admin account exists. Run "npm run seed:admins" (see README) or set DEFAULT_ADMIN_EMAIL and DEFAULT_ADMIN_PASSWORD in .env and restart once.'
     );
     return;
   }
 
-  if (adminPassword.length < 12) {
-    throw new Error('DEFAULT_ADMIN_PASSWORD must be at least 12 characters.');
+  if (adminPassword.length < 8) {
+    throw new Error('DEFAULT_ADMIN_PASSWORD must be at least 8 characters.');
   }
-
-  const passwordHash = await bcrypt.hash(adminPassword, 12);
 
   await Admin.create({
     name: adminName,
     email: adminEmail,
-    password_hash: passwordHash,
+    password_hash: await bcrypt.hash(adminPassword, 12),
     role: 'super_admin'
   });
 
   console.log(`Initial admin created: ${adminEmail}`);
 }
 
-export async function initDatabase() {
+/**
+ * Start-up sequence:
+ *  1. create the database if needed, convert old tables to utf8mb4
+ *  2. schema migrations (ALTER existing tables, additive only)
+ *  3. sync(): create tables that do not exist yet (never alters)
+ *  4. data migrations (back-fill new tables)
+ * A backup is written before the first pending migration runs.
+ */
+export async function initDatabase({ migrate = process.env.DB_AUTO_MIGRATE !== 'false' } = {}) {
   await ensureDatabase();
   await sequelize.authenticate();
 
-  // Upgrade any pre-existing latin1/utf8 tables BEFORE sync so Bangla can be stored.
   await ensureUtf8mb4Tables(
     Object.values(sequelize.models).map((model) => model.getTableName()).map(String)
   );
 
-  // Development may auto-align the schema for convenience. In production,
-  // sync() creates missing tables but never ALTERs existing tables implicitly.
-  if (process.env.NODE_ENV === 'production') {
-    await sequelize.sync();
-  } else {
-    await sequelize.sync({ alter: true });
-  }
+  if (migrate) await runMigrations('schema');
+
+  // ALTER-sync is opt-in only (DB_SYNC_ALTER=true): schema changes are made by migrations.
+  await sequelize.sync(process.env.DB_SYNC_ALTER === 'true' ? { alter: true } : {});
+
+  if (migrate) await runMigrations('data');
 
   await ensureInitialAdmin();
 }

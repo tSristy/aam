@@ -13,11 +13,18 @@ export const Admin = sequelize.define(
       type: DataTypes.STRING(120),
       allowNull: false
     },
+    // Login identifier. Either username or email can be used to sign in.
+    username: {
+      type: DataTypes.STRING(160),
+      allowNull: true,
+      unique: true
+    },
+    // Not validated as an email address: the initial Super Admin signs in with
+    // "admin@super", which is an identifier rather than a mailbox.
     email: {
       type: DataTypes.STRING(160),
-      allowNull: false,
-      unique: true,
-      validate: { isEmail: true }
+      allowNull: true,
+      unique: true
     },
     password_hash: {
       type: DataTypes.STRING(255),
@@ -27,6 +34,21 @@ export const Admin = sequelize.define(
       type: DataTypes.ENUM('super_admin', 'admin'),
       allowNull: false,
       defaultValue: 'admin'
+    },
+    // Incremented on password change; tokens carrying an older value are rejected.
+    token_version: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0
+    },
+    is_active: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: true
+    },
+    last_login_at: {
+      type: DataTypes.DATE,
+      allowNull: true
     }
   },
   {

@@ -45,3 +45,9 @@ Thumbs.db
 # Coverage
 coverage/
 image-backups/
+
+# Database backups written before migrations
+db-backups/
+
+# Image migration reports
+reports/

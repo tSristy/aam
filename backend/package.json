@@ -6,7 +6,13 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "optimize:images": "node scripts/optimize-existing-images.js"
+    "migrate": "node scripts/migrate.js",
+    "migrate:status": "node scripts/migrate.js --status",
+    "db:backup": "node scripts/db-backup.js",
+    "seed:admins": "node scripts/seed-admins.js",
+    "images:migrate-static": "node scripts/migrate-static-images.js",
+    "optimize:images": "node scripts/optimize-existing-images.js",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -17,6 +23,7 @@
     "morgan": "^1.10.0",
     "multer": "^1.4.5-lts.1",
     "mysql2": "^3.11.5",
+    "sanitize-html": "^2.18.2",
     "sequelize": "^6.37.5",
     "sharp": "^0.35.4"
   },

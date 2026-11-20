@@ -1,89 +1,112 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import {
-  Alert,
-  Box,
-  Button,
-  Container,
-  Paper,
-  Stack,
-  TextField,
-  Typography
-} from '@mui/material';
+import { useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Alert, Box, Button, CircularProgress, IconButton, InputAdornment, Stack, Typography } from '@mui/material';
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
+import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
 import { useAuth } from '../context/AuthContext';
+import { tokens } from './theme';
+import { TextInput } from './ui/Fields';
+
+function safeNext(value) {
+  // Only allow in-app admin paths (prevents open redirects).
+  return value && /^\/admin(\/|$)/.test(value) && !value.startsWith('//') ? value : '/admin';
+}
 
 export default function AdminLogin() {
   const router = useRouter();
-  const { login } = useAuth();
-  const [form, setForm] = useState({ email: 'admin@aamf.org', password: '' });
+  const params = useSearchParams();
+  const { login, isLoggedIn, loading } = useAuth();
+  const [form, setForm] = useState({ identifier: '', password: '' });
+  const [errors, setErrors] = useState({});
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    if (!loading && isLoggedIn) router.replace(safeNext(params.get('next')));
+  }, [loading, isLoggedIn, router, params]);
 
   async function handleSubmit(e) {
     e.preventDefault();
+    const nextErrors = {};
+    if (!form.identifier.trim()) nextErrors.identifier = 'Enter your username or email.';
+    if (!form.password) nextErrors.password = 'Enter your password.';
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length) return;
+
     setError('');
     setSubmitting(true);
     try {
-      await login(form.email, form.password);
-      router.replace('/admin');
+      await login(form.identifier.trim(), form.password);
+      router.replace(safeNext(params.get('next')));
     } catch (err) {
       setError(err.message);
-    } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <Box
-      minHeight="100vh"
-      display="flex"
-      alignItems="center"
-      sx={{
-        background:
-          'radial-gradient(circle at top left, rgba(46,125,50,.16), transparent 35%), linear-gradient(135deg, #f7fbf8 0%, #eef7f0 100%)'
-      }}
-    >
-      <Container maxWidth="sm">
-        <Paper elevation={0} sx={{ p: { xs: 3, sm: 5 }, borderRadius: 5, boxShadow: '0 24px 80px rgba(20,60,35,.12)' }}>
-          <Stack spacing={3} component="form" onSubmit={handleSubmit}>
-            <Box>
-              <Typography variant="overline" color="success.main" fontWeight={800}>
-                AAMF CMS
-              </Typography>
-              <Typography variant="h4" fontWeight={900} color="text.primary">
-                Admin Login
-              </Typography>
-              <Typography color="text.secondary" mt={1}>
-                Manage Moments, News & Articles.
-              </Typography>
-            </Box>
+    <Box sx={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
+      <Box sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column', justifyContent: 'space-between', p: 5, bgcolor: tokens.sidebar, color: '#fff' }}>
+        <Stack direction="row" spacing={1.25} alignItems="center">
+          <Box component="img" src="/aamf-logo.svg" alt="" sx={{ width: 36, height: 36, borderRadius: 1.5, bgcolor: '#fff', p: 0.4 }} />
+          <Typography sx={{ fontWeight: 700 }}>AAM Foundation</Typography>
+        </Stack>
+        <Box>
+          <Typography sx={{ fontSize: '2rem', fontWeight: 700, lineHeight: 1.2, maxWidth: 420 }}>
+            Manage patients, events and stories in one place.
+          </Typography>
+          <Typography sx={{ color: tokens.sidebarText, mt: 1.5, maxWidth: 420 }}>
+            Amzad Ali Memorial Foundation administration — healthcare, welfare and community programmes.
+          </Typography>
+        </Box>
+        <Typography variant="caption" sx={{ color: tokens.sidebarMuted }}>Est. 2007 · Phulpur, Mymensingh</Typography>
+      </Box>
 
-            {error && <Alert severity="error">{error}</Alert>}
+      <Stack justifyContent="center" alignItems="center" sx={{ p: { xs: 3, sm: 6 } }}>
+        <Box component="form" noValidate onSubmit={handleSubmit} sx={{ width: '100%', maxWidth: 380 }}>
+          <Typography variant="h1" component="h1">Sign in</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75, mb: 3.5 }}>
+            Use the administrator account you were given.
+          </Typography>
 
-            <TextField
-              label="Email address"
-              type="email"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              fullWidth
-              required
+          <Stack spacing={2.25}>
+            {error && <Alert severity="error" sx={{ borderRadius: 2.5 }}>{error}</Alert>}
+            <TextInput
+              id="login-identifier"
+              label="Username or email"
+              autoComplete="username"
+              autoFocus
+              value={form.identifier}
+              error={errors.identifier}
+              onChange={(e) => setForm({ ...form, identifier: e.target.value })}
             />
-            <TextField
+            <TextInput
+              id="login-password"
               label="Password"
-              type="password"
+              type={show ? 'text' : 'password'}
+              autoComplete="current-password"
               value={form.password}
+              error={errors.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
-              fullWidth
-              required
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton onClick={() => setShow((s) => !s)} aria-label={show ? 'Hide password' : 'Show password'} edge="end" size="small">
+                      {show ? <VisibilityOffOutlinedIcon fontSize="small" /> : <VisibilityOutlinedIcon fontSize="small" />}
+                    </IconButton>
+                  </InputAdornment>
+                )
+              }}
             />
-            <Button type="submit" size="large" variant="contained" disabled={submitting} sx={{ py: 1.4, borderRadius: 3 }}>
-              {submitting ? 'Signing in...' : 'Sign in'}
+            <Button type="submit" variant="contained" size="large" disabled={submitting} sx={{ minHeight: 46 }} startIcon={submitting ? <CircularProgress size={16} color="inherit" /> : null}>
+              {submitting ? 'Signing in…' : 'Sign in'}
             </Button>
           </Stack>
-        </Paper>
-      </Container>
+        </Box>
+      </Stack>
     </Box>
   );
 }
