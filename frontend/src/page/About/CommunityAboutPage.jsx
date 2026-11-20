@@ -11,17 +11,16 @@ import HeadingText from "../../assets/Text/HeadingText";
 import RowStyleCard from "../../assets/Card/RowStyleCard";
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import React, { useState } from "react";
-import ImgCard1 from "../../assets/Card/ImgCard1";
 import dadaImg from "../../img/Embaded/dada.png";
-import imgBlidPeople from "../../img/Embaded/Blinds.png";
-import img5 from "../../img/Embaded/5.jpg";
-import img12 from "../../img/Embaded/12.jpg";
-import img15 from "../../img/Embaded/15.jpg";
+import { siteImage } from "../../lib/media";
 import BtnUrlChange from "../../assets/Button/BtnUrlChange";
 import Footer from "../../assets/Footer/Footer";
 import { HistoryData, historyImgList, objectiveList, philosophyList } from "./AboutData";
 
-const CommunityAboutPage = () => {
+const CommunityAboutPage = ({ siteImages = {} }) => {
+    const banner = siteImage(siteImages, "about.banner", bannerImg);
+    const founder = siteImage(siteImages, "about.founder", dadaImg);
+    const family = siteImage(siteImages, "about.family", historyImgList[0].src);
     return (
         <>
             <Banner
@@ -31,7 +30,7 @@ const CommunityAboutPage = () => {
                     mainTitle: 'About Amzad Ali Memorial Foundation',
                     descriptionText: 'Learn about our humanitarian legacy, mission and service to communities in Mymensingh, Bangladesh.'
                 }}
-                img={bannerImg}
+                img={banner}
                 alt="About Amzad Ali Memorial Foundation" />
 
 
@@ -55,7 +54,9 @@ const CommunityAboutPage = () => {
                         <Grid size={{ xs: 12, md: 4 }}>
                             <Box
                                 component="img"
-                                src={dadaImg?.src || dadaImg}
+                                src={founder?.url}
+                                srcSet={founder?.srcset || undefined}
+                                loading="lazy"
                                 alt="Amzad Ali Miah, whose humanitarian values inspired Amzad Ali Memorial Foundation"
                                 sx={{
                                     filter: "grayscale(100%)",
@@ -73,7 +74,9 @@ const CommunityAboutPage = () => {
                         <Grid size={{ xs: 12, md: 4 }}>
                             <Box
                                 component="img"
-                                src={typeof historyImgList[0].src === "string" ? historyImgList[0].src : historyImgList[0].src?.src}
+                                src={family?.url}
+                                srcSet={family?.srcset || undefined}
+                                loading="lazy"
                                 alt="Family members continuing the humanitarian legacy of Amzad Ali Memorial Foundation"
                                 sx={{
                                     filter: "grayscale(100%)",

@@ -1,13 +1,14 @@
-import WaterDropIcon from '@mui/icons-material/WaterDrop';
+import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import EmojiPeopleIcon from '@mui/icons-material/EmojiPeople';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 
 export const propsList = [
   {
     id: 1,
-    icon: <WaterDropIcon />,
-    title: "Donate Now",
-    details: "Donate to make the world a better place"
+    icon: <EventAvailableIcon />,
+    title: "Appointment",
+    details: "Register a patient for our free medical consultation",
+    href: "/appointment"
   },
   {
     id: 2,
@@ -19,7 +20,8 @@ export const propsList = [
     id: 3,
     icon: <CalendarMonthIcon />,
     title: "Join our program",
-    details: "There are many program you can join \n & learn about ourselves"
+    details: "There are many program you can join \n & learn about ourselves",
+    href: "/#join-our-program"
   }
 ]
 

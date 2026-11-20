@@ -3,6 +3,7 @@
 import { Avatar, Box, Stack, Typography } from "@mui/material";
 import { myTheme } from "../Theme/myTheme";
 import { useState } from "react";
+import Link from "next/link";
 
 const ColumnStyleCard = ({ item, type, onClick }) => {
     const [hoverVar, setHoverVar] = useState(false)
@@ -25,7 +26,16 @@ const ColumnStyleCard = ({ item, type, onClick }) => {
     }
     else {
         return (
-            <Box sx={{
+            <Box
+                component={item.href ? Link : "div"}
+                href={item.href}
+                role={!item.href && onClick ? "button" : undefined}
+                tabIndex={!item.href && onClick ? 0 : undefined}
+                onKeyDown={!item.href && onClick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } } : undefined}
+                sx={{
+                display: "block",
+                textDecoration: "none",
+                color: "inherit",
                 p: 3,
                 transition: "all 0.3s ease",
                 '&:hover': {
@@ -41,6 +51,8 @@ const ColumnStyleCard = ({ item, type, onClick }) => {
                 onMouseLeave={() =>
                     setHoverVar(false)
                 }
+                onFocus={() => setHoverVar(true)}
+                onBlur={() => setHoverVar(false)}
                 onClick={onClick}
             >
                 <Typography sx={{ color: hoverVar ? 'white' : myTheme.palette.yellow }}>

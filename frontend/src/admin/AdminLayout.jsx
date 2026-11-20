@@ -4,196 +4,282 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import {
+  Avatar,
   Box,
-  Button,
+  Divider,
   Drawer,
   IconButton,
-  List,
-  ListItemButton,
+  InputAdornment,
   ListItemIcon,
-  ListItemText,
+  Menu,
+  MenuItem,
   Stack,
-  Toolbar,
+  TextField,
+  Tooltip,
   Typography,
   useMediaQuery
 } from '@mui/material';
-import DashboardRoundedIcon from '@mui/icons-material/DashboardRounded';
-import CollectionsRoundedIcon from '@mui/icons-material/CollectionsRounded';
-import ArticleRoundedIcon from '@mui/icons-material/ArticleRounded';
+import { ThemeProvider } from '@mui/material/styles';
+import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
+import LocalHospitalOutlinedIcon from '@mui/icons-material/LocalHospitalOutlined';
+import VolunteerActivismOutlinedIcon from '@mui/icons-material/VolunteerActivismOutlined';
+import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined';
+import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
+import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
+import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
+import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
-import VisibilityRoundedIcon from '@mui/icons-material/VisibilityRounded';
-import { useAuth } from '../context/AuthContext';
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import { PERMS, useAuth } from '../context/AuthContext';
+import { adminTheme, tokens } from './theme';
+import { FeedbackProvider } from './ui/Feedback';
 
-const drawerWidth = 284;
+const SIDEBAR_WIDTH = 248;
 
-const nav = [
+const NAV = [
   {
-    label: 'Dashboard',
-    helper: 'CMS overview',
-    to: '/admin',
-    icon: <DashboardRoundedIcon />
+    group: 'General',
+    items: [
+      { label: 'Dashboard', href: '/admin', icon: GridViewRoundedIcon },
+      { label: 'Patient Records', href: '/admin/patients', icon: LocalHospitalOutlinedIcon, perm: PERMS.PATIENTS_VIEW },
+      { label: 'Volunteer Records', href: '/admin/volunteers', icon: VolunteerActivismOutlinedIcon, perm: PERMS.VOLUNTEERS },
+      { label: 'Event Management', href: '/admin/events', icon: EventNoteOutlinedIcon, perm: PERMS.EVENTS_VIEW }
+    ]
   },
   {
-    label: 'Moments Gallery',
-    helper: 'Public /moments section',
-    to: '/admin/moments',
-    icon: <CollectionsRoundedIcon />
+    group: 'Content Management',
+    items: [
+      { label: 'Articles', href: '/admin/news', icon: ArticleOutlinedIcon, perm: PERMS.ARTICLES },
+      { label: 'Moments', href: '/admin/moments', icon: PhotoLibraryOutlinedIcon, perm: PERMS.MOMENTS },
+      { label: 'Image Management', href: '/admin/images', icon: ImageOutlinedIcon, perm: PERMS.IMAGES }
+    ]
   },
   {
-    label: 'News & Articles',
-    helper: 'Public /news-articles section',
-    to: '/admin/news',
-    icon: <ArticleRoundedIcon />
+    group: 'Account',
+    items: [{ label: 'Settings', href: '/admin/settings', icon: SettingsOutlinedIcon, perm: PERMS.PASSWORD }]
   }
 ];
 
-function SidebarContent({ onNavigate }) {
-  const { admin, logout } = useAuth();
+function initials(name = '') {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase())
+    .join('') || 'A';
+}
+
+function Sidebar({ onNavigate }) {
   const pathname = usePathname();
   const router = useRouter();
+  const { can, logout } = useAuth();
 
-  const isActive = (path) => {
-    if (path === '/admin') return pathname === '/admin';
-    return pathname.startsWith(path);
-  };
+  const isActive = (href) => (href === '/admin' ? pathname === '/admin' : pathname.startsWith(href));
 
   return (
-    <Stack sx={{ height: '100%', p: 2.25 }} spacing={2}>
-      <Box
-        sx={{
-          p: 2.25,
-          borderRadius: 5,
-          background: 'linear-gradient(135deg, #e8f5e9 0%, #ffffff 100%)',
-          border: '1px solid rgba(46,125,50,.12)'
-        }}
-      >
-        <Typography sx={{ fontWeight: 950, fontSize: '1.1rem', color: '#1b5e20', lineHeight: 1.1 }}>
-          AAMF CMS
-        </Typography>
-        <Typography sx={{ color: 'text.secondary', fontSize: '.78rem', mt: .6 }}>
-          Manage public website content
-        </Typography>
-      </Box>
+    <Stack sx={{ height: '100%', bgcolor: tokens.sidebar, color: tokens.sidebarText, px: 1.5, py: 2.5 }}>
+      <Stack direction="row" spacing={1.25} alignItems="center" sx={{ px: 1.25, mb: 3.5 }}>
+        <Box component="img" src="/aamf-logo.svg" alt="" sx={{ width: 32, height: 32, borderRadius: 1.5, bgcolor: '#fff', p: 0.4 }} />
+        <Box>
+          <Typography sx={{ color: '#fff', fontWeight: 700, fontSize: '1.02rem', lineHeight: 1.1 }}>AAM Foundation</Typography>
+          <Typography sx={{ color: tokens.sidebarMuted, fontSize: '.72rem' }}>Admin Panel</Typography>
+        </Box>
+      </Stack>
 
-      <List sx={{ px: 0, flex: 1 }}>
-        {nav.map((item) => {
-          const active = isActive(item.to);
+      <Box component="nav" aria-label="Admin navigation" sx={{ flex: 1, overflowY: 'auto' }}>
+        {NAV.map((section) => {
+          const items = section.items.filter((item) => !item.perm || can(item.perm));
+          if (!items.length) return null;
           return (
-            <ListItemButton
-              key={item.to}
-              component={Link}
-              href={item.to}
-              onClick={onNavigate}
-              sx={{
-                mb: 1,
-                borderRadius: 4,
-                alignItems: 'flex-start',
-                px: 1.6,
-                py: 1.35,
-                color: active ? '#1b5e20' : '#344054',
-                background: active ? 'linear-gradient(135deg, #e8f5e9, #f7fff8)' : 'transparent',
-                border: active ? '1px solid rgba(46,125,50,.18)' : '1px solid transparent',
-                boxShadow: active ? '0 14px 34px rgba(46,125,50,.12)' : 'none',
-                '&:hover': {
-                  background: active ? 'linear-gradient(135deg, #e8f5e9, #f7fff8)' : '#f6faf7'
-                }
-              }}
-            >
-              <ListItemIcon sx={{ minWidth: 42, color: active ? '#2e7d32' : '#667085', pt: .15 }}>
-                {item.icon}
-              </ListItemIcon>
-              <ListItemText
-                primary={item.label}
-                secondary={item.helper}
-                primaryTypographyProps={{ fontWeight: 850, fontSize: '.94rem' }}
-                secondaryTypographyProps={{ fontSize: '.76rem' }}
-              />
-            </ListItemButton>
+            <Box key={section.group} sx={{ mb: 2.5 }}>
+              <Typography sx={{ px: 1.25, mb: 0.75, fontSize: '.7rem', letterSpacing: '.08em', textTransform: 'uppercase', color: tokens.sidebarMuted, fontWeight: 600 }}>
+                {section.group}
+              </Typography>
+              {items.map((item) => {
+                const active = isActive(item.href);
+                const Icon = item.icon;
+                return (
+                  <Box
+                    key={item.href}
+                    component={Link}
+                    href={item.href}
+                    onClick={onNavigate}
+                    aria-current={active ? 'page' : undefined}
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 1.5,
+                      px: 1.25,
+                      py: 1,
+                      mb: 0.25,
+                      borderRadius: 2,
+                      textDecoration: 'none',
+                      color: active ? '#fff' : tokens.sidebarText,
+                      bgcolor: active ? tokens.sidebarActive : 'transparent',
+                      fontSize: '.9rem',
+                      fontWeight: active ? 600 : 500,
+                      transition: 'background-color .15s, color .15s',
+                      '&:hover': { bgcolor: tokens.sidebarActive, color: '#fff' },
+                      '&:focus-visible': { outline: '2px solid #fff', outlineOffset: -2 }
+                    }}
+                  >
+                    <Icon sx={{ fontSize: 20, opacity: active ? 1 : 0.8 }} />
+                    {item.label}
+                  </Box>
+                );
+              })}
+            </Box>
           );
         })}
-      </List>
+      </Box>
 
-      <Stack spacing={1.25}>
-        <Button
-          component="a"
-          href="/"
-          target="_blank"
-          startIcon={<VisibilityRoundedIcon />}
-          variant="outlined"
-          color="success"
-          sx={{ borderRadius: 3, justifyContent: 'flex-start', py: 1.1 }}
-        >
-          View Website
-        </Button>
-        <Box sx={{ p: 1.7, borderRadius: 4, bgcolor: '#f8faf8', border: '1px solid #e7efe8' }}>
-          <Typography sx={{ fontSize: '.76rem', color: 'text.secondary' }}>Logged in as</Typography>
-          <Typography sx={{ fontWeight: 850, color: '#1f2937' }}>{admin?.name || 'Admin'}</Typography>
-        </Box>
-        <Button
-          onClick={() => { logout(); router.replace('/admin/login'); }}
-          startIcon={<LogoutRoundedIcon />}
-          color="error"
-          sx={{ borderRadius: 3, justifyContent: 'flex-start', py: 1.1 }}
-        >
-          Logout
-        </Button>
-      </Stack>
+      <Box
+        component="button"
+        type="button"
+        onClick={async () => {
+          await logout();
+          router.replace('/admin/login');
+        }}
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 1.5,
+          px: 1.25,
+          py: 1,
+          border: 0,
+          borderRadius: 2,
+          bgcolor: 'transparent',
+          color: tokens.sidebarText,
+          font: 'inherit',
+          fontSize: '.9rem',
+          cursor: 'pointer',
+          '&:hover': { bgcolor: tokens.sidebarActive, color: '#fff' }
+        }}
+      >
+        <LogoutRoundedIcon sx={{ fontSize: 20 }} />
+        Logout
+      </Box>
     </Stack>
   );
 }
 
+function TopBar({ onMenu, showMenu }) {
+  const router = useRouter();
+  const { admin, can, logout } = useAuth();
+  const [anchor, setAnchor] = useState(null);
+  const [query, setQuery] = useState('');
+
+  // The top search jumps to patient records (or articles for content editors).
+  const searchTarget = can(PERMS.PATIENTS_VIEW) ? '/admin/patients' : can(PERMS.ARTICLES) ? '/admin/news' : null;
+
+  return (
+    <Stack
+      direction="row"
+      alignItems="center"
+      spacing={1.5}
+      sx={{ position: 'sticky', top: 0, zIndex: 5, height: 68, px: { xs: 2, md: 3.5 }, bgcolor: 'rgba(255,255,255,.92)', backdropFilter: 'blur(8px)', borderBottom: `1px solid ${tokens.border}` }}
+    >
+      {showMenu && (
+        <IconButton onClick={onMenu} aria-label="Open navigation" edge="start">
+          <MenuRoundedIcon />
+        </IconButton>
+      )}
+      {searchTarget && (
+        <Box
+          component="form"
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            router.push(`${searchTarget}?search=${encodeURIComponent(query.trim())}`);
+          }}
+          sx={{ flex: 1, maxWidth: 360 }}
+        >
+          <TextField
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={searchTarget === '/admin/patients' ? 'Search patients by name or mobile' : 'Search articles'}
+            size="small"
+            fullWidth
+            inputProps={{ 'aria-label': 'Search' }}
+            sx={{ '& .MuiOutlinedInput-root': { bgcolor: tokens.subtle, '& fieldset': { borderColor: 'transparent' } } }}
+            InputProps={{ startAdornment: <InputAdornment position="start"><SearchRoundedIcon sx={{ fontSize: 20, color: tokens.muted }} /></InputAdornment> }}
+          />
+        </Box>
+      )}
+      <Box sx={{ flex: 1 }} />
+      <Tooltip title="View website">
+        <IconButton component="a" href="/" target="_blank" rel="noopener" aria-label="View website" sx={{ border: `1px solid ${tokens.border}` }}>
+          <OpenInNewRoundedIcon fontSize="small" />
+        </IconButton>
+      </Tooltip>
+      <Box
+        component="button"
+        type="button"
+        onClick={(e) => setAnchor(e.currentTarget)}
+        aria-label="Account menu"
+        sx={{ display: 'flex', alignItems: 'center', gap: 1.25, border: 0, bgcolor: 'transparent', cursor: 'pointer', p: 0.5, borderRadius: 2, font: 'inherit', '&:hover': { bgcolor: tokens.subtle } }}
+      >
+        <Avatar sx={{ width: 36, height: 36, bgcolor: tokens.accentSoft, color: tokens.accent, fontSize: '.85rem', fontWeight: 700 }}>{initials(admin?.name)}</Avatar>
+        <Box sx={{ textAlign: 'left', display: { xs: 'none', sm: 'block' } }}>
+          <Typography variant="body2" sx={{ fontWeight: 600, lineHeight: 1.2 }}>{admin?.name}</Typography>
+          <Typography variant="caption" color="text.secondary">{admin?.role === 'super_admin' ? 'Super Admin' : 'Admin'}</Typography>
+        </Box>
+      </Box>
+      <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={() => setAnchor(null)} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} transformOrigin={{ vertical: 'top', horizontal: 'right' }} slotProps={{ paper: { sx: { mt: 1, minWidth: 200, border: `1px solid ${tokens.border}` } } }}>
+        <Box sx={{ px: 2, py: 1 }}>
+          <Typography variant="body2" sx={{ fontWeight: 600 }}>{admin?.name}</Typography>
+          <Typography variant="caption" color="text.secondary">{admin?.username || admin?.email}</Typography>
+        </Box>
+        <Divider />
+        <MenuItem component={Link} href="/admin/settings" onClick={() => setAnchor(null)}>
+          <ListItemIcon><LockOutlinedIcon fontSize="small" /></ListItemIcon>
+          Change password
+        </MenuItem>
+        <MenuItem
+          onClick={async () => {
+            setAnchor(null);
+            await logout();
+            router.replace('/admin/login');
+          }}
+        >
+          <ListItemIcon><LogoutRoundedIcon fontSize="small" /></ListItemIcon>
+          Logout
+        </MenuItem>
+      </Menu>
+    </Stack>
+  );
+}
+
+export function AdminThemeProvider({ children }) {
+  return (
+    <ThemeProvider theme={adminTheme}>
+      <FeedbackProvider>{children}</FeedbackProvider>
+    </ThemeProvider>
+  );
+}
+
 export default function AdminLayout({ children }) {
-  const isDesktop = useMediaQuery('(min-width:960px)');
+  const isDesktop = useMediaQuery('(min-width:1100px)', { noSsr: true });
   const [open, setOpen] = useState(false);
 
   return (
-    <Box sx={{ minHeight: '100vh', background: 'linear-gradient(135deg, #f7fbf8 0%, #eef7f0 45%, #f8fbff 100%)' }}>
+    <Box sx={{ minHeight: '100vh', bgcolor: tokens.canvas }}>
       {isDesktop ? (
-        <Drawer
-          variant="permanent"
-          sx={{
-            width: drawerWidth,
-            flexShrink: 0,
-            '& .MuiDrawer-paper': {
-              width: drawerWidth,
-              boxSizing: 'border-box',
-              border: 0,
-              background: 'rgba(255,255,255,.82)',
-              backdropFilter: 'blur(18px)',
-              boxShadow: '18px 0 60px rgba(16,24,40,.06)'
-            }
-          }}
-        >
-          <SidebarContent />
-        </Drawer>
+        <Box component="aside" sx={{ position: 'fixed', inset: '0 auto 0 0', width: SIDEBAR_WIDTH, zIndex: 10 }}>
+          <Sidebar />
+        </Box>
       ) : (
-        <>
-          <Toolbar
-            sx={{
-              position: 'sticky',
-              top: 0,
-              zIndex: 10,
-              bgcolor: 'rgba(255,255,255,.86)',
-              backdropFilter: 'blur(18px)',
-              borderBottom: '1px solid #e3eee6'
-            }}
-          >
-            <IconButton onClick={() => setOpen(true)} edge="start" sx={{ mr: 1 }}>
-              <MenuRoundedIcon />
-            </IconButton>
-            <Typography sx={{ fontWeight: 950, color: '#1b5e20' }}>AAMF CMS</Typography>
-          </Toolbar>
-          <Drawer open={open} onClose={() => setOpen(false)}>
-            <Box sx={{ width: drawerWidth }}>
-              <SidebarContent onNavigate={() => setOpen(false)} />
-            </Box>
-          </Drawer>
-        </>
+        <Drawer open={open} onClose={() => setOpen(false)} slotProps={{ paper: { sx: { width: SIDEBAR_WIDTH, border: 0 } } }}>
+          <Sidebar onNavigate={() => setOpen(false)} />
+        </Drawer>
       )}
 
-      <Box component="main" sx={{ ml: { md: `${drawerWidth}px` }, p: { xs: 2, sm: 3, md: 4 } }}>
-        <Box sx={{ maxWidth: 1320, mx: 'auto' }}>
+      <Box sx={{ ml: isDesktop ? `${SIDEBAR_WIDTH}px` : 0, minWidth: 0 }}>
+        <TopBar showMenu={!isDesktop} onMenu={() => setOpen(true)} />
+        <Box component="main" sx={{ px: { xs: 2, md: 3.5 }, py: { xs: 2.5, md: 3.5 }, maxWidth: 1400 }}>
           {children}
         </Box>
       </Box>

@@ -2,23 +2,20 @@
 
 import bannerImg from '../../img/Embaded/4.jpg';
 import { Avatar, Box, Button, Container, FormControl, Grid, InputLabel, List, ListItem, ListItemAvatar, ListItemText, MenuItem, Select, TextField, Typography } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import HeadingText from '../../assets/Text/HeadingText';
 import { ContactData } from './ContactData';
 import { myTheme } from '../../assets/Theme/myTheme';
 import Banner from '../../assets/Banner/Banner';
+import { siteImage } from '../../lib/media';
 
-const Contact = () => {
+const Contact = ({ siteImages = {} }) => {
     const [subject, setSubject] = useState('');
 
     const handleSubjectChange = (event) => {
         setSubject(event.target.value);
     };
 
-    const [bannerList, setBannerList] = useState([{
-        img_url: bannerImg,
-        img_name: 'contact'
-    }]);
 
 
     return (
@@ -31,7 +28,7 @@ const Contact = () => {
                     mainTitle: 'Contact Amzad Ali Memorial Foundation',
                     descriptionText: 'Reach our team in Phulpur, Mymensingh for community programs, healthcare, education and humanitarian support.'
                 }}
-                img={bannerImg}
+                img={siteImage(siteImages, 'contact.banner', bannerImg)}
                 alt="Contact Amzad Ali Memorial Foundation in Mymensingh" />
 
 
