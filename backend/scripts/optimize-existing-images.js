@@ -60,8 +60,9 @@ async function main() {
     const filename = String(post.cover_image || '').trim();
     if (!filename) continue;
 
-    // New uploads already use the optimized naming convention.
-    if (/-optimized\.webp$/i.test(filename)) {
+    // New uploads already use the optimized naming convention, and files in
+    // uploads/server/ are managed (already compressed, with variants).
+    if (/-optimized\.webp$/i.test(filename) || filename.startsWith('server/')) {
       skippedCount += 1;
       console.log(`[skip] #${post.id} ${filename}`);
       continue;
