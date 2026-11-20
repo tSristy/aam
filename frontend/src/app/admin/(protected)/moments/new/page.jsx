@@ -1,2 +1,3 @@
-import ContentEditor from '@/admin/ContentEditor';
-export default function NewMomentPage() { return <ContentEditor type="moment" />; }
+import { ContentEditor } from '@/admin/pages/Content';
+export const metadata = { title: 'New Moment' };
+export default function Page() { return <ContentEditor type="moment" />; }

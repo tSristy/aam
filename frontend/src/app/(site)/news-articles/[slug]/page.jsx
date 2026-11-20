@@ -22,9 +22,9 @@ export async function generateMetadata({ params }) {
   const item = await loadPost(slug);
   if (!item) return { title: 'Article Not Found', robots: { index: false, follow: false } };
 
-  const description = truncate(item.excerpt || item.content || `Read ${item.title} from ${siteConfig.name}.`);
+  const description = truncate(item.excerpt || plainText(item.content || '') || `Read ${item.title} from ${siteConfig.name}.`);
   const canonical = `/news-articles/${encodeURIComponent(item.slug || slug)}`;
-  const images = item.image_url ? [{ url: absoluteUrl(item.image_url), alt: item.title }] : [];
+  const images = (item.images || []).slice(0, 4).map((img) => ({ url: absoluteUrl(img.url), alt: item.title, width: img.width || undefined, height: img.height || undefined }));
 
   return {
     title: item.title,
@@ -39,13 +39,13 @@ export async function generateMetadata({ params }) {
       url: canonical,
       title: item.title,
       description,
-      publishedTime: item.created_at || undefined,
+      publishedTime: item.published_at || item.created_at || undefined,
       modifiedTime: item.updated_at || item.created_at || undefined,
       section: item.category || undefined,
-      tags: item.tag ? [item.tag] : undefined,
+      tags: item.tags?.length ? item.tags : undefined,
       images,
     },
-    twitter: { card: 'summary_large_image', title: item.title, description, images: item.image_url ? [absoluteUrl(item.image_url)] : [] },
+    twitter: { card: 'summary_large_image', title: item.title, description, images: images.map((i) => i.url) },
   };
 }
 
@@ -61,11 +61,12 @@ export default async function NewsDetailPage({ params }) {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     headline: item.title,
-    description: truncate(item.excerpt || item.content || ''),
+    description: truncate(item.excerpt || plainText(item.content || '')),
     articleBody: plainText(item.content || item.excerpt || ''),
-    datePublished: item.created_at || undefined,
+    datePublished: item.published_at || item.created_at || undefined,
     dateModified: item.updated_at || item.created_at || undefined,
-    image: item.image_url ? [absoluteUrl(item.image_url)] : undefined,
+    image: item.images?.length ? item.images.map((img) => absoluteUrl(img.url)) : undefined,
+    keywords: item.tags?.length ? item.tags.join(', ') : undefined,
     mainEntityOfPage: canonical,
     author: { '@type': 'Organization', name: item.source || siteConfig.name },
     publisher: {
@@ -90,7 +91,7 @@ export default async function NewsDetailPage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(contentSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
-      <ContentDetailPage item={item} type="news" shareUrl={canonical} />
+      <ContentDetailPage item={item} shareUrl={canonical} />
     </>
   );
 }

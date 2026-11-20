@@ -12,13 +12,14 @@ import {
   Divider,
 } from "@mui/material";
 import Banner from "../../assets/Banner/Banner";
+import { siteImage } from "../../lib/media";
 import { myTheme } from "../../assets/Theme/myTheme";
 import {
   executiveCommittee2025,
   organogramLevels,
 } from "./CommunityData";
 
-const CommunityPage = () => {
+const CommunityPage = ({ siteImages = {}, programSections = null }) => {
   const president = executiveCommittee2025.filter(
     (m) => m.group === "president"
   );
@@ -394,9 +395,11 @@ const CommunityPage = () => {
           descriptionText:
             "The dedicated leadership team guiding Amzad Ali Memorial Foundation's community initiatives.",
         }}
-        img={bannerImg}
+        img={siteImage(siteImages, "community.banner", bannerImg)}
         alt="Community Leadership Banner"
       />
+
+      {programSections}
 
       {/* ── Organogram ── */}
       <Box

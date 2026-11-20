@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
-import ContentDetailPage from '@/components/ContentDetailPage';
+import MomentDetail from '@/page/Moments/MomentDetail';
 import { getPublicPost } from '@/lib/api-server';
 import { safeDecode } from '@/lib/media';
 import { absoluteUrl, jsonLd, siteConfig, truncate } from '@/lib/site';
@@ -22,9 +22,9 @@ export async function generateMetadata({ params }) {
   const item = await loadPost(slug);
   if (!item) return { title: 'Moment Not Found', robots: { index: false, follow: false } };
 
-  const description = truncate(item.excerpt || item.content || `A community moment from ${siteConfig.name}.`);
+  const description = truncate(`Photos from ${item.location || item.title}${item.year ? `, ${item.year}` : ''} — a community moment from ${siteConfig.name}.`);
   const canonical = `/moments/${encodeURIComponent(item.slug || slug)}`;
-  const images = item.image_url ? [{ url: absoluteUrl(item.image_url), alt: item.title }] : [];
+  const images = (item.images || []).slice(0, 4).map((img) => ({ url: absoluteUrl(img.url), alt: item.title }));
 
   return {
     title: item.title,
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
     alternates: { canonical },
     robots: { index: true, follow: true },
     openGraph: { type: 'article', locale: siteConfig.locale, siteName: siteConfig.name, url: canonical, title: item.title, description, images },
-    twitter: { card: 'summary_large_image', title: item.title, description, images: item.image_url ? [absoluteUrl(item.image_url)] : [] },
+    twitter: { card: 'summary_large_image', title: item.title, description, images: images.map((i) => i.url) },
   };
 }
 
@@ -45,13 +45,12 @@ export default async function MomentDetailPage({ params }) {
 
   const contentSchema = {
     '@context': 'https://schema.org',
-    '@type': 'ImageObject',
+    '@type': 'ImageGallery',
     name: item.title,
-    description: truncate(item.excerpt || item.content || ''),
-    contentUrl: item.image_url ? absoluteUrl(item.image_url) : undefined,
-    datePublished: item.created_at || undefined,
-    representativeOfPage: true,
-    creditText: siteConfig.name,
+    description: `Photos from ${item.location || item.title}${item.year ? `, ${item.year}` : ''}.`,
+    contentLocation: item.location ? { '@type': 'Place', name: item.location } : undefined,
+    datePublished: item.published_at || item.created_at || undefined,
+    image: (item.images || []).map((img) => ({ '@type': 'ImageObject', contentUrl: absoluteUrl(img.url), creditText: siteConfig.name })),
     url: absoluteUrl(`/moments/${encodeURIComponent(item.slug || slug)}`),
   };
 
@@ -69,7 +68,7 @@ export default async function MomentDetailPage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(contentSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
-      <ContentDetailPage item={item} type="moment" />
+      <MomentDetail item={item} />
     </>
   );
 }

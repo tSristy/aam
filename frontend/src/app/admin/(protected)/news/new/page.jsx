@@ -1,2 +1,3 @@
-import ContentEditor from '@/admin/ContentEditor';
-export default function NewNewsPage() { return <ContentEditor type="news" />; }
+import { ContentEditor } from '@/admin/pages/Content';
+export const metadata = { title: 'New Article' };
+export default function Page() { return <ContentEditor type="news" />; }

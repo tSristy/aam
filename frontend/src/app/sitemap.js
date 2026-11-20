@@ -12,6 +12,11 @@ export default async function sitemap() {
     { path: '/moments', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/news-articles', priority: 0.9, changeFrequency: 'daily' },
     { path: '/contact', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/top-news', priority: 0.8, changeFrequency: 'daily' },
+    { path: '/appointment', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/community/food-distribution', priority: 0.7, changeFrequency: 'weekly' },
+    { path: '/community/clothing-distribution', priority: 0.7, changeFrequency: 'weekly' },
+    { path: '/community/social-works', priority: 0.7, changeFrequency: 'weekly' },
   ].map((route) => ({
     url: absoluteUrl(route.path),
     changeFrequency: route.changeFrequency,
