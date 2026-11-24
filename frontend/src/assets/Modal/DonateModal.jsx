@@ -38,7 +38,7 @@ async function copyText(text) {
 
 function Row({ label, value, mono }) {
   return (
-    <Stack direction="row" justifyContent="space-between" spacing={2} sx={{ py: 1.25, borderBottom: '1px solid #eef0f2', '&:last-of-type': { borderBottom: 0 } }}>
+    <Stack direction="row" justifyContent="space-between" spacing={2} sx={{ minWidth: 0, py: 1.25, borderBottom: '1px solid #eef0f2', '&:last-of-type': { borderBottom: 0 } }}>
       <Typography sx={{ color: '#6b7280', fontSize: '.9rem' }}>{label}</Typography>
       <Typography sx={{ fontWeight: 600, color: '#1f2329', fontSize: '.95rem', textAlign: 'right', fontVariantNumeric: mono ? 'tabular-nums' : 'normal', letterSpacing: mono ? '.02em' : 0 }}>
         {value}
@@ -60,7 +60,15 @@ export default function DonateModal({ open, onClose }) {
   };
 
   return (
-    <Dialog open={open} onClose={onClose} fullScreen={fullScreen} maxWidth="xs" fullWidth aria-labelledby="donate-title" PaperProps={{ sx: { borderRadius: fullScreen ? 0 : 4 } }}>
+    <Dialog open={open} onClose={onClose} fullScreen={fullScreen} maxWidth="xs" fullWidth aria-labelledby="donate-title" PaperProps={{
+        sx: {
+          borderRadius: fullScreen ? 0 : 4,
+          // Only the popup itself may scroll (vertically), never sideways.
+          overflowX: 'hidden',
+          // The site-wide 2px letter-spacing makes rows wider than the popup.
+          '& .MuiTypography-root': { letterSpacing: 'normal' },
+        },
+      }}>
       <Box sx={{ position: 'relative', px: 3, pt: 3.5, pb: 2.5, bgcolor: '#f3f9ec' }}>
         <IconButton onClick={onClose} aria-label="Close" sx={{ position: 'absolute', top: 10, right: 10 }}>
           <CloseRoundedIcon />
@@ -72,11 +80,11 @@ export default function DonateModal({ open, onClose }) {
           Support our work
         </Typography>
         <Typography sx={{ color: '#4b5563', fontSize: '.9rem', mt: 0.5 }}>
-          Donate by bank transfer to the foundation account below. Every contribution funds healthcare, relief and education.
+          Donate by bank transfer to the foundation account below. Every contribution funds free healthcare, eye operations and relief.
         </Typography>
       </Box>
 
-      <DialogContent sx={{ px: 3, pt: 2.5 }}>
+      <DialogContent sx={{ px: 3, pt: 2.5, overflow: 'visible' }}>
         <Box sx={{ p: 2, borderRadius: 3, border: '1px solid #e5e7eb', bgcolor: '#fafafa', mb: 2 }}>
           <Typography sx={{ fontSize: '.75rem', fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: '#6b7280' }}>
             Bank account number
@@ -98,7 +106,7 @@ export default function DonateModal({ open, onClose }) {
               </Button>
             </Tooltip>
           </Stack>
-          <Box role="status" aria-live="polite" sx={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+          <Box role="status" aria-live="polite" sx={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
             {copied ? 'Account number copied to clipboard' : ''}
           </Box>
         </Box>

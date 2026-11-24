@@ -14,7 +14,7 @@ function shortDate(value) {
  * Welfare activity card. `img` is a managed image ({ url, srcset }) or a
  * bundled fallback; `event` comes from the Event Management API.
  */
-const ImgCard1 = ({ img, imgUrl, title, amount, event, learnMoreUrl = "" }) => {
+const ImgCard1 = ({ img, imgUrl, title, amount, amountLabel = "Help Reached", event, learnMoreUrl = "" }) => {
     const image = img || (imgUrl ? { url: typeof imgUrl === "string" ? imgUrl : imgUrl?.src } : null);
     const date = shortDate(event?.effective_date);
     return (
@@ -61,7 +61,7 @@ const ImgCard1 = ({ img, imgUrl, title, amount, event, learnMoreUrl = "" }) => {
                             <Typography variant="h4" component="p">{date || "TBA"}</Typography>
                         </Box>
                         <Box sx={{ textAlign: 'right' }}>
-                            <Typography variant="subtitle2">Help Reached</Typography>
+                            <Typography variant="subtitle2">{amountLabel}</Typography>
                             <Typography variant="h4" component="p">{amount}</Typography>
                         </Box>
                     </Stack>

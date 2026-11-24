@@ -20,7 +20,7 @@ export const ContactData = [
     {
         icon: <DialpadIcon />,
         title: "Phone",
-        description: `+8802-55168031-37`
+        description: `01761102062`
 
     },
     {

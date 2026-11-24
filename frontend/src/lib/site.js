@@ -6,7 +6,7 @@ export const siteConfig = {
     'Amzad Ali Memorial Foundation serves communities in Mymensingh, Bangladesh through healthcare, education, social welfare and community development.',
   locale: 'en_BD',
   contact: {
-    phone: '+8802-55168031-37',
+    phone: '+8801761102062',
     email: 'mhoque10@gmail.com',
     address: 'Village Imadpur, P.O. Payari, Phulpur, Mymensingh 2250, Bangladesh',
   },

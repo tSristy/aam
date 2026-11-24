@@ -62,7 +62,7 @@ export default function AdminLogin() {
             Amzad Ali Memorial Foundation administration — healthcare, welfare and community programmes.
           </Typography>
         </Box>
-        <Typography variant="caption" sx={{ color: tokens.sidebarMuted }}>Est. 2007 · Phulpur, Mymensingh</Typography>
+        <Typography variant="caption" sx={{ color: tokens.sidebarMuted }}>Since 2005 · Phulpur, Mymensingh</Typography>
       </Box>
 
       <Stack justifyContent="center" alignItems="center" sx={{ p: { xs: 3, sm: 6 } }}>

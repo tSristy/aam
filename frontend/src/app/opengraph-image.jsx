@@ -19,7 +19,7 @@ export default function OpenGraphImage() {
           color: 'white',
         }}
       >
-        <div style={{ fontSize: 30, fontWeight: 700, letterSpacing: 4 }}>AAMF • EST. 2007</div>
+        <div style={{ fontSize: 30, fontWeight: 700, letterSpacing: 4 }}>AAMF • EST. 2005</div>
         <div style={{ fontSize: 72, fontWeight: 900, lineHeight: 1.05, marginTop: 28, maxWidth: 980 }}>
           Amzad Ali Memorial Foundation
         </div>

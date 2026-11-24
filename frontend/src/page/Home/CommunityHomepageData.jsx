@@ -14,6 +14,7 @@ export const propsList = [
     id: 2,
     icon: <EmojiPeopleIcon />,
     title: "Volunteer",
+    href: "/volunteer",
     details: "Feel good about helping people in need"
   },
   {

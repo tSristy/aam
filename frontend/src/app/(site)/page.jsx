@@ -1,5 +1,5 @@
 import CommunityHomepage from '@/page/Home/CommunityHomepage';
-import { getContentPage, getEvents, getSiteImages } from '@/lib/api-server';
+import { getContentPage, getEvents, getSite, getSiteImages } from '@/lib/api-server';
 import { createPageMetadata } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
@@ -11,10 +11,11 @@ export const metadata = createPageMetadata({
 });
 
 export default async function HomePage() {
-  const [siteImages, events, topNews] = await Promise.all([
+  const [siteImages, events, site, topNews] = await Promise.all([
     getSiteImages(),
     getEvents(),
+    getSite(),
     getContentPage({ type: 'news', top_news: 1, limit: 3 }).then((r) => r.items).catch(() => []),
   ]);
-  return <CommunityHomepage siteImages={siteImages} events={events} topNews={topNews} />;
+  return <CommunityHomepage siteImages={siteImages} events={events} topNews={topNews} stats={site.stats} />;
 }

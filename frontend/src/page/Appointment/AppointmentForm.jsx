@@ -157,7 +157,7 @@ export default function AppointmentForm({ departments = [], nextProgram }) {
                     />
                     <TextInput id="apt-date" label="Registration date" value="Assigned automatically when you submit" disabled hint="The date and time are recorded by our system." />
                     {/* Honeypot: hidden from people, filled by bots. */}
-                    <Box aria-hidden="true" sx={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+                    <Box aria-hidden="true" sx={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
                       <label htmlFor="apt-website">Website</label>
                       <input id="apt-website" tabIndex={-1} autoComplete="off" value={form.website} onChange={set('website')} />
                     </Box>

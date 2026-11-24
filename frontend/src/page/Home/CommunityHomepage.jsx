@@ -16,7 +16,6 @@ import img5 from "../../img/Embaded/5.jpg";
 import img12 from "../../img/Embaded/12.jpg";
 import img15 from "../../img/Embaded/15.jpg";
 import BtnUrlChange from "../../assets/Button/BtnUrlChange";
-import VolunteerModal from "../../assets/Modal/VolunteerModal";
 import DonateModal from "../../assets/Modal/DonateModal";
 import VolunteerActivismRoundedIcon from '@mui/icons-material/VolunteerActivismRounded';
 import EventAvailableOutlinedIcon from '@mui/icons-material/EventAvailableOutlined';
@@ -31,9 +30,17 @@ function longDate(value) {
     return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${value}T00:00:00Z`));
 }
 
-const CommunityHomepage = ({ siteImages = {}, events = {}, topNews = [] }) => {
+function statText(stats, key) {
+    const stat = stats.find((s) => s.stat_key === key);
+    if (!stat) return '—';
+    return `${Number(stat.display_value).toLocaleString('en-US')}${stat.suffix || ''}`;
+}
+
+const CommunityHomepage = ({ siteImages = {}, events = {}, topNews = [], stats = [] }) => {
+    // Relief figures come from Impact Numbers in the admin panel.
+    const reliefAmount = statText(stats, 'relief_families');
+    const reliefLastYear = statText(stats, 'relief_last_year');
     const [hoverVar, setHoverVar] = useState(false)
-    const [isVolunteerModalOpen, setIsVolunteerModalOpen] = useState(false);
     const [isDonateOpen, setIsDonateOpen] = useState(false);
 
     // Managed images from the backend; bundled files are only a fallback.
@@ -47,10 +54,6 @@ const CommunityHomepage = ({ siteImages = {}, events = {}, topNews = [] }) => {
 
     return (
         <>
-            <VolunteerModal
-                open={isVolunteerModalOpen}
-                onClose={() => setIsVolunteerModalOpen(false)}
-            />
             <DonateModal open={isDonateOpen} onClose={() => setIsDonateOpen(false)} />
 
             <Banner
@@ -90,11 +93,7 @@ const CommunityHomepage = ({ siteImages = {}, events = {}, topNews = [] }) => {
                                 <ColumnStyleCard 
                                     key={item.id} 
                                     item={item} 
-                                    onClick={
-                                    item.title === "Volunteer"
-                                    ? () => setIsVolunteerModalOpen(true)
-                                    : undefined
-                                }/>
+                                />
                             ))
                         }
 
@@ -230,10 +229,10 @@ const CommunityHomepage = ({ siteImages = {}, events = {}, topNews = [] }) => {
 
                     <Grid container sx={{ pt: { xs: 5, md: 10 } }} spacing={4}>
                         <Grid size={{ xs: 12, md: 6 }}>
-                            <ImgCard1 img={floodImg} title="Flood and Disaster Relief Food Distribution" amount="30k" event={events.flood_relief} learnMoreUrl="/community#food-distribution" />
+                            <ImgCard1 img={floodImg} title="Flood and Disaster Relief Food Distribution" amount={reliefAmount} amountLabel="Families helped" event={events.flood_relief} learnMoreUrl="/our-work/relief-and-welfare" />
                         </Grid>
                         <Grid size={{ xs: 12, md: 6 }}>
-                            <ImgCard1 img={winterImg} title="Winter Clothing Distribution" amount="50k" event={events.winter_clothing} learnMoreUrl="/community#clothing-distribution" />
+                            <ImgCard1 img={winterImg} title="Winter Clothing Distribution" amount={reliefLastYear} amountLabel="Families last year" event={events.winter_clothing} learnMoreUrl="/our-work/relief-and-welfare" />
                         </Grid>
                     </Grid>
                 </Container>
@@ -254,98 +253,82 @@ const CommunityHomepage = ({ siteImages = {}, events = {}, topNews = [] }) => {
                     </Grid>
                 </Container>
 
-                <Container id="join-our-program" component="section" aria-labelledby="join-program-heading" sx={{ scrollMarginTop: '96px' }}>
-                    <Box sx={{
-                        display: 'grid',
-                        gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1fr) minmax(0, 1.25fr)' },
-                        borderRadius: 3,
-                        overflow: 'hidden',
-                        border: '1px solid #e6eadf',
-                        bgcolor: '#f7fbf1',
-                    }}>
-                        <Stack spacing={2} sx={{ p: { xs: 3, md: 5 }, justifyContent: 'center' }}>
-                            <Typography sx={{ color: myTheme.palette.green, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', fontSize: '.78rem' }}>
-                                Join our program
-                            </Typography>
-                            <Typography id="join-program-heading" component="h2" sx={{ fontWeight: 700, fontSize: { xs: '1.6rem', md: '2.1rem' }, lineHeight: 1.2, color: myTheme.palette.textColor }}>
-                                {joinProgram?.title || 'Monthly Patient Consultation Activities'}
-                            </Typography>
-                            <Stack spacing={1.25} sx={{ color: myTheme.palette.textColor }}>
-                                <Stack direction="row" spacing={1.25} alignItems="center">
-                                    <EventAvailableOutlinedIcon sx={{ color: myTheme.palette.green }} />
-                                    <Typography sx={{ fontWeight: 600 }}>
-                                        {longDate(joinProgram?.effective_date) || 'Date to be announced'}
-                                    </Typography>
-                                </Stack>
-                                <Stack direction="row" spacing={1.25} alignItems="center">
-                                    <PlaceOutlinedIcon sx={{ color: myTheme.palette.green }} />
-                                    <Typography>{joinProgram?.location || 'Location to be announced'}</Typography>
-                                </Stack>
-                            </Stack>
-                            <Typography sx={{ color: myTheme.palette.miniText, fontSize: '.95rem' }}>
-                                Free consultations with specialist doctors for patients from Phulpur and the surrounding villages. Register in advance to get your Patient ID.
-                            </Typography>
-                            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ pt: 1 }}>
-                                <Button component={Link} href="/appointment" variant="contained" sx={{ bgcolor: myTheme.palette.green, fontWeight: 700, px: 3, '&:hover': { bgcolor: '#65a116' } }}>
-                                    Book an appointment
-                                </Button>
-                                <Button onClick={() => setIsVolunteerModalOpen(true)} variant="outlined" sx={{ borderColor: myTheme.palette.green, color: '#4d7c0f', fontWeight: 700 }}>
-                                    Volunteer with us
-                                </Button>
-                            </Stack>
+                {/* Section A: Join Our Program (title, date and location from Event Management) */}
+                <Container id="join-our-program" component="section" aria-labelledby="join-program-heading" sx={{ scrollMarginTop: '96px', textAlign: 'center', pb: { xs: 4, md: 5 } }}>
+                    <Typography sx={{ color: myTheme.palette.green, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', fontSize: '.8rem' }}>
+                        Join our program
+                    </Typography>
+                    <Typography id="join-program-heading" component="h2" sx={{ fontWeight: 600, fontSize: { xs: '1.6rem', md: '2.2rem' }, lineHeight: 1.25, color: myTheme.palette.textColor, mt: 1 }}>
+                        {joinProgram?.title || 'Monthly Patient Consultation Activities'}
+                    </Typography>
+                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 1, sm: 4 }} justifyContent="center" alignItems="center" sx={{ mt: 2, color: myTheme.palette.textColor }}>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                            <EventAvailableOutlinedIcon sx={{ color: myTheme.palette.green }} />
+                            <Typography sx={{ fontWeight: 600 }}>{longDate(joinProgram?.effective_date) || 'Date to be announced'}</Typography>
                         </Stack>
-
-                        <Box sx={{
-                            '--gallery-h': { xs: '320px', md: '460px' },
-                            height: 'var(--gallery-h)',
-                            overflow: "hidden",
-                            position: "relative"
-                        }}
-                            onMouseEnter={() => setHoverVar(true)}
-                            onMouseLeave={() => setHoverVar(false)}
-                        >
-                            {hoverVar && <Box sx={{
-                                position: "absolute",
-                                inset: 0,
-                                display: "flex",
-                                justifyContent: "center",
-                                alignItems: "center",
-                                zIndex: 2,
-                                bgcolor: 'rgba(0,0,0,.15)'
-                            }}>
-                                <BtnUrlChange btnDetails={{ btnTitle: "Book an appointment", url: "/appointment", color: true }} />
-                            </Box>}
-                            <Box sx={{
-                                px: 1,
-                                animation: "autoScroll 14s ease-in-out infinite alternate",
-                                "@keyframes autoScroll": {
-                                    "0%": { transform: "translateY(0%)" },
-                                    "100%": { transform: "translateY(calc(-100% + var(--gallery-h)))" },
-                                },
-                                "@media (prefers-reduced-motion: reduce)": { animation: 'none' },
-                            }}>
-                                <ImageList
-                                    variant="masonry"
-                                    cols={3}
-                                    gap={8}
-                                    sx={{ my: 1, columnCount: { xs: '2 !important', sm: '3 !important' } }}
-                                >
-                                    {gallery.map((item, index) => (
-                                        <ImageListItem key={item.id || index}>
-                                            <img
-                                                style={{ filter: "grayscale(100%)", display: 'block', width: '100%', borderRadius: 4 }}
-                                                src={item.thumb_url || item.url}
-                                                alt={item.alt_text || "Foundation programme photo"}
-                                                loading="lazy"
-                                                decoding="async"
-                                            />
-                                        </ImageListItem>
-                                    ))}
-                                </ImageList>
-                            </Box>
-                        </Box>
-                    </Box>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                            <PlaceOutlinedIcon sx={{ color: myTheme.palette.green }} />
+                            <Typography>{joinProgram?.location || 'Location to be announced'}</Typography>
+                        </Stack>
+                    </Stack>
+                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} justifyContent="center" sx={{ mt: 3 }}>
+                        <Button component={Link} href="/appointment" variant="contained" sx={{ bgcolor: myTheme.palette.green, fontWeight: 700, px: 3, boxShadow: 'none', '&:hover': { bgcolor: '#65a116', boxShadow: 'none' } }}>
+                            Book an appointment
+                        </Button>
+                        <Button component={Link} href="/volunteer" variant="outlined" sx={{ borderColor: myTheme.palette.green, color: '#4d7c0f', fontWeight: 700 }}>
+                            Volunteer with us
+                        </Button>
+                    </Stack>
                 </Container>
+
+                {/* Section B: the original full-width photo gallery */}
+                <Box sx={{
+                    '--gallery-h': { xs: '320px', md: '450px' },
+                    height: 'var(--gallery-h)',
+                    overflow: "hidden",
+                    position: "relative"
+                }}
+                    onMouseEnter={() => setHoverVar(true)}
+                    onMouseLeave={() => setHoverVar(false)}
+                >
+                    {hoverVar && <Box sx={{
+                        position: "absolute",
+                        inset: 0,
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        zIndex: 2
+                    }}>
+                        <BtnUrlChange btnDetails={{ btnTitle: "join our program", url: "/appointment" }} />
+                    </Box>}
+                    <Container sx={{
+                        animation: "autoScroll 10s ease-in-out infinite alternate",
+                        "@keyframes autoScroll": {
+                            "0%": { transform: "translateY(0%)" },
+                            "100%": { transform: "translateY(calc(-85% + var(--gallery-h)))" },
+                        },
+                        "@media (prefers-reduced-motion: reduce)": { animation: 'none' },
+                    }}>
+                        <ImageList
+                            variant="masonry"
+                            cols={4}
+                            gap={8}
+                            sx={{ columnCount: { xs: '2 !important', sm: '3 !important', md: '4 !important' } }}
+                        >
+                            {gallery.map((item, index) => (
+                                <ImageListItem key={item.id || index}>
+                                    <img
+                                        style={{ filter: "grayscale(100%)" }}
+                                        src={item.thumb_url || item.url}
+                                        alt={item.alt_text || "Foundation programme photo"}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </ImageListItem>
+                            ))}
+                        </ImageList>
+                    </Container>
+                </Box>
             </Box>
 
 
@@ -361,7 +344,7 @@ const CommunityHomepage = ({ siteImages = {}, events = {}, topNews = [] }) => {
                             <Box sx={{ p: { xs: 2, md: 5 } }}>
                                 <Typography variant="h6" sx={{ mb: 2, fontWeight: 600, color: "white" }}>A man who dedicated his life to serving the community</Typography>
                                 <Typography sx={{ fontSize: ".9rem", color: "white" }}>
-                                    Amzad Ali Memorial Foundation was established to honor the memory of Amzad Ali Miah, a man who dedicated his life to serving the community. Inspired by his humanitarian values, the foundation focuses on education, healthcare, social welfare, and community development. Since 2007, it has been working to bring positive change to rural communities in Mymensingh and beyond.
+                                    Amzad Ali Memorial Foundation was established to honor the memory of Amzad Ali Miah, a man who dedicated his life to serving the community. Inspired by his humanitarian values, the foundation focuses on education, healthcare, social welfare, and community development. Since 2005, it has been working to bring positive change to rural communities in Mymensingh and beyond.
                                 </Typography>
 
                                 <Divider sx={{ my: 4, bgcolor: "white" }} />
