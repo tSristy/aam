@@ -101,7 +101,7 @@ export function TagsInput({ label, hint, error, options, value, onChange, placeh
 }
 
 /** Calendar date picker. Value and onChange use "YYYY-MM-DD" strings (or ''). */
-export function DateInput({ label, required, hint, error, value, onChange, disabled, minDate, views, format = 'DD MMM YYYY' }) {
+export function DateInput({ label, required, hint, error, value, onChange, disabled, minDate, views, format = 'DD MMM YYYY', size, ariaLabel, clearable }) {
   return (
     <Field label={label} required={required} hint={hint} error={error}>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -112,7 +112,10 @@ export function DateInput({ label, required, hint, error, value, onChange, disab
           minDate={minDate ? dayjs(minDate) : undefined}
           views={views}
           format={format}
-          slotProps={{ textField: { fullWidth: true, error: Boolean(error), inputProps: { 'aria-label': label } } }}
+          slotProps={{
+            textField: { fullWidth: true, size, error: Boolean(error), inputProps: { 'aria-label': label || ariaLabel } },
+            field: clearable ? { clearable: true } : undefined
+          }}
         />
       </LocalizationProvider>
     </Field>

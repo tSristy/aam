@@ -1,7 +1,8 @@
 import { Op } from 'sequelize';
 import { DEPARTMENTS, isValidDepartment } from '../config/departments.js';
 import { Patient } from '../models/index.js';
-import { APP_TIMEZONE } from '../utils/dates.js';
+import ExcelJS from 'exceljs';
+import { APP_TIMEZONE, isValidDateOnly, zoneOffsetMinutes } from '../utils/dates.js';
 import { badRequest, cleanString, escapeLike, normalizeBdMobile, notFound, pageMeta, pagination } from '../utils/http.js';
 
 export function formatPatientId(id) {
@@ -82,11 +83,12 @@ export async function registerPatient(req, res) {
   });
 }
 
-export async function listPatients(req, res) {
-  const pageInfo = pagination(req.query, { defaultLimit: 20, maxLimit: 100 });
+/** Shared filters for the list and the Excel export. */
+function patientFilters(query) {
   const where = {};
+  const and = [];
 
-  const search = cleanString(req.query.search, 120);
+  const search = cleanString(query.search, 120);
   if (search) {
     const like = `%${escapeLike(search)}%`;
     const digits = search.replace(/\D/g, '');
@@ -101,22 +103,105 @@ export async function listPatients(req, res) {
     where[Op.or] = or;
   }
 
-  const department = cleanString(req.query.department, 120);
+  const department = cleanString(query.department, 120);
   if (department) where.department = department;
 
-  const order = String(req.query.order).toLowerCase() === 'asc' ? 'ASC' : 'DESC';
-  const sortable = { registered_at: 'registered_at', name: 'name', id: 'id', age: 'age' };
-  const sortBy = sortable[req.query.sort] || 'registered_at';
+  // from / to are calendar dates (YYYY-MM-DD) in Bangladesh time, inclusive.
+  const range = {};
+  if (isValidDateOnly(query.from)) range[Op.gte] = dhakaDayStart(query.from);
+  if (isValidDateOnly(query.to)) {
+    const end = dhakaDayStart(query.to);
+    end.setUTCDate(end.getUTCDate() + 1);
+    range[Op.lt] = end;
+  }
+  if (Object.getOwnPropertySymbols(range).length) and.push({ registered_at: range });
+  if (and.length) where[Op.and] = and;
+  return where;
+}
 
+function dhakaDayStart(dateOnly) {
+  const [y, m, d] = dateOnly.split('-').map(Number);
+  const utcMidnight = Date.UTC(y, m - 1, d);
+  return new Date(utcMidnight - zoneOffsetMinutes(new Date(utcMidnight)) * 60000);
+}
+
+function patientOrder(query) {
+  const order = String(query.order).toLowerCase() === 'asc' ? 'ASC' : 'DESC';
+  const sortable = { registered_at: 'registered_at', name: 'name', id: 'id', age: 'age' };
+  const sortBy = sortable[query.sort] || 'registered_at';
+  return [[sortBy, order], ['id', order]];
+}
+
+export async function listPatients(req, res) {
+  const pageInfo = pagination(req.query, { defaultLimit: 20, maxLimit: 100 });
   const { rows, count } = await Patient.findAndCountAll({
-    where,
-    order: [[sortBy, order], ['id', order]],
+    where: patientFilters(req.query),
+    order: patientOrder(req.query),
     limit: pageInfo.limit,
     offset: pageInfo.offset
   });
 
   res.set('Cache-Control', 'no-store');
   res.json({ data: rows.map(dto), meta: pageMeta(pageInfo, count) });
+}
+
+const EXPORT_LIMIT = 100000;
+
+/**
+ * GET /api/admin/patients/export — Excel (.xlsx) of the records matching the
+ * same filters as the list (search, department, from, to, sort, order).
+ */
+export async function exportPatients(req, res) {
+  const where = patientFilters(req.query);
+  const total = await Patient.count({ where });
+  if (total > EXPORT_LIMIT) {
+    throw badRequest(`Too many records (${total}). Narrow the date range to export at most ${EXPORT_LIMIT} at a time.`);
+  }
+
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: APP_TIMEZONE, day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true
+  });
+  const stamp = new Intl.DateTimeFormat('en-CA', { timeZone: APP_TIMEZONE }).format(new Date());
+
+  const workbook = new ExcelJS.stream.xlsx.WorkbookWriter({ stream: res, useStyles: true });
+  workbook.creator = 'AAM Foundation admin panel';
+  const sheet = workbook.addWorksheet('Patients', { views: [{ state: 'frozen', ySplit: 1 }] });
+  sheet.columns = [
+    { header: 'Patient ID', key: 'patient_id', width: 13 },
+    { header: 'Patient name', key: 'name', width: 28 },
+    { header: 'Mobile number', key: 'mobile', width: 16 },
+    { header: 'Age', key: 'age', width: 7 },
+    { header: 'Address', key: 'address', width: 42 },
+    { header: 'Department', key: 'department', width: 24 },
+    { header: 'Registration date (Bangladesh time)', key: 'registered', width: 30 },
+    { header: 'Registered via', key: 'source', width: 14 }
+  ];
+  sheet.getRow(1).font = { bold: true };
+  sheet.getRow(1).commit();
+
+  res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  res.setHeader('Content-Disposition', `attachment; filename="aamf-patient-records-${stamp}.xlsx"`);
+  res.setHeader('Cache-Control', 'no-store');
+
+  // Stream in batches so large exports never sit in memory at once.
+  const batch = 1000;
+  for (let offset = 0; offset < total; offset += batch) {
+    const rows = await Patient.findAll({ where, order: patientOrder(req.query), limit: batch, offset, raw: true });
+    for (const p of rows) {
+      sheet.addRow({
+        patient_id: formatPatientId(p.id),
+        name: p.name,
+        mobile: p.mobile,
+        age: p.age,
+        address: p.address,
+        department: p.department,
+        registered: fmt.format(new Date(p.registered_at)),
+        source: p.source === 'admin' ? 'Admin panel' : 'Website'
+      }).commit();
+    }
+  }
+  sheet.commit();
+  await workbook.commit();
 }
 
 export async function getPatient(req, res) {

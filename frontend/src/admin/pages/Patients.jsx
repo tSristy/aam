@@ -9,14 +9,15 @@ import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import LocalHospitalOutlinedIcon from '@mui/icons-material/LocalHospitalOutlined';
-import { apiFetch } from '../../api/api';
+import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
+import { API_BASE_URL, apiFetch, getToken, qs } from '../../api/api';
 import { PERMS, useAuth } from '../../context/AuthContext';
 import { formatDateTime } from '../../lib/format';
 import { RequirePermission } from '../ProtectedRoute';
 import { tokens } from '../theme';
 import { DataTable, SearchField, useServerList } from '../ui/DataTable';
 import { EmptyState, ErrorBlock, LoadingBlock, useFeedback } from '../ui/Feedback';
-import { FormGrid, SelectInput, TextInput } from '../ui/Fields';
+import { DateInput, FormGrid, SelectInput, TextInput } from '../ui/Fields';
 import { Card, DetailList, PageHeader, StatusChip } from '../ui/Layout';
 
 export function useDepartments() {
@@ -42,6 +43,27 @@ function useDeletePatient(onDone) {
     });
 }
 
+/** Downloads the Excel file for the current filters (auth header → blob). */
+async function downloadPatientsExcel(params) {
+  const response = await fetch(`${API_BASE_URL}/admin/patients/export${qs(params)}`, {
+    headers: { Authorization: `Bearer ${getToken()}` }
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    throw new Error(data.message || 'Export failed.');
+  }
+  const blob = await response.blob();
+  const name = /filename="([^"]+)"/.exec(response.headers.get('Content-Disposition') || '')?.[1] || 'aamf-patient-records.xlsx';
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 // ---------------- list ----------------
 
 function PatientListInner() {
@@ -52,6 +74,20 @@ function PatientListInner() {
   const list = useServerList('/admin/patients', { initialSort: 'registered_at', initialOrder: 'desc' });
   const { setSearch, filters, setFilters } = list;
   const remove = useDeletePatient(list.reload);
+  const { notify } = useFeedback();
+  const [exporting, setExporting] = useState(false);
+
+  const exportExcel = async () => {
+    setExporting(true);
+    try {
+      await downloadPatientsExcel({ ...filters, search: list.search.trim(), sort: list.sort.by, order: list.sort.order });
+      notify('Excel file downloaded.');
+    } catch (err) {
+      notify(err.message, 'error');
+    } finally {
+      setExporting(false);
+    }
+  };
 
   // Accept ?search= from the top bar.
   const urlSearch = params.get('search') || '';
@@ -60,7 +96,7 @@ function PatientListInner() {
   }, [urlSearch, setSearch]);
 
   const columns = [
-    { key: 'id', label: 'Patient ID', sortable: true, render: (r) => <Typography variant="body2" sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{r.patient_id}</Typography> },
+    { key: 'id', label: 'Patient ID', sortable: true, render: (r) => <Typography variant="body2" sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{r.patient_id}</Typography> },
     { key: 'name', label: 'Patient name', sortable: true, render: (r) => <Typography variant="body2" sx={{ fontWeight: 600 }}>{r.name}</Typography> },
     { key: 'mobile', label: 'Mobile', render: (r) => <Box component="span" sx={{ fontVariantNumeric: 'tabular-nums' }}>{r.mobile}</Box> },
     { key: 'age', label: 'Age', sortable: true, hideOn: 'md', width: 70 },
@@ -87,7 +123,14 @@ function PatientListInner() {
       <PageHeader
         title="Patient Records"
         subtitle="Every appointment is a separate record. Repeat visits by the same person appear as separate rows."
-        actions={can(PERMS.PATIENTS_CREATE) && <Button variant="contained" component={Link} href="/admin/patients/new" startIcon={<AddRoundedIcon />}>Add patient</Button>}
+        actions={
+          <>
+            <Button variant="outlined" onClick={exportExcel} disabled={exporting} startIcon={exporting ? <CircularProgress size={16} /> : <FileDownloadOutlinedIcon />}>
+              {exporting ? 'Preparing…' : 'Export to Excel'}
+            </Button>
+            {can(PERMS.PATIENTS_CREATE) && <Button variant="contained" component={Link} href="/admin/patients/new" startIcon={<AddRoundedIcon />}>Add patient</Button>}
+          </>
+        }
       />
       <DataTable
         list={list}
@@ -108,7 +151,14 @@ function PatientListInner() {
               <MenuItem value="">All departments</MenuItem>
               {departments.map((d) => <MenuItem key={d} value={d}>{d}</MenuItem>)}
             </TextField>
-            {(list.search || filters.department) && (
+            <Box sx={{ width: { xs: '100%', md: 165 } }}>
+              <DateInput label="" ariaLabel="Registered from" size="small" clearable format="DD/MM/YYYY" value={filters.from || ''} onChange={(v) => setFilters((f) => ({ ...f, from: v }))} />
+            </Box>
+            <Typography variant="body2" color="text.secondary" sx={{ display: { xs: 'none', md: 'block' } }}>to</Typography>
+            <Box sx={{ width: { xs: '100%', md: 165 } }}>
+              <DateInput label="" ariaLabel="Registered until" size="small" clearable format="DD/MM/YYYY" value={filters.to || ''} onChange={(v) => setFilters((f) => ({ ...f, to: v }))} />
+            </Box>
+            {(list.search || filters.department || filters.from || filters.to) && (
               <Button size="small" onClick={() => { setSearch(''); setFilters({}); router.replace('/admin/patients'); }}>Clear filters</Button>
             )}
           </>
@@ -116,7 +166,7 @@ function PatientListInner() {
         empty={
           <EmptyState
             icon={LocalHospitalOutlinedIcon}
-            title={list.search || filters.department ? 'No matching records' : 'No patient records yet'}
+            title={list.search || filters.department || filters.from || filters.to ? 'No matching records' : 'No patient records yet'}
             message={list.search || filters.department ? 'Try another name, mobile number or department.' : 'Appointments submitted on the website will appear here.'}
           />
         }

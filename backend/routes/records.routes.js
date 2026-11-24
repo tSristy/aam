@@ -7,6 +7,7 @@ import {
   deletePatient,
   getPatient,
   listDepartments,
+  exportPatients,
   listPatients,
   registerPatient,
   updatePatient
@@ -51,6 +52,8 @@ router.get('/site-images', h(listPublicSiteImages));
 router.get('/admin/dashboard', auth, perm(P.DASHBOARD_VIEW), h(getDashboard));
 
 router.get('/admin/patients', auth, perm(P.PATIENTS_VIEW), h(listPatients));
+// Must come before /admin/patients/:id.
+router.get('/admin/patients/export', auth, perm(P.PATIENTS_VIEW), h(exportPatients));
 router.post('/admin/patients', auth, perm(P.PATIENTS_CREATE), h(createPatient));
 router.get('/admin/patients/:id', auth, perm(P.PATIENTS_VIEW), h(getPatient));
 router.put('/admin/patients/:id', auth, perm(P.PATIENTS_UPDATE), h(updatePatient));
