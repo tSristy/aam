@@ -96,4 +96,28 @@ export async function getDepartments() {
   }
 }
 
+const EMPTY_SITE = { settings: {}, stats: [], timeline: [], programs: [], people: [], partners: [] };
+
+/**
+ * Everything the About / Our Work / programme pages and the footer need,
+ * edited in the admin panel under "Website Pages". Cached for 30 s.
+ */
+export async function getSite() {
+  try {
+    const { data } = await serverFetch('/site', { revalidate: 30 });
+    const withImages = (rows = []) => rows.map((r) => ({ ...r, images: (r.images || []).map(normalizeImage) }));
+    return {
+      settings: data.settings || {},
+      stats: data.stats || [],
+      timeline: withImages(data.timeline),
+      programs: withImages(data.programs),
+      people: withImages(data.people),
+      partners: withImages(data.partners)
+    };
+  } catch (error) {
+    console.error('Unable to load site content:', error.message);
+    return EMPTY_SITE;
+  }
+}
+
 export { API_BASE_URL };

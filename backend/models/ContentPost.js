@@ -2,7 +2,8 @@ import { DataTypes } from 'sequelize';
 import { sequelize } from '../config/db.js';
 import { Admin } from './Admin.js';
 
-export const PLACEMENTS = Object.freeze(['food_distribution', 'clothing_distribution', 'social_works']);
+// Articles and moments can be shown on these programme pages.
+export const PLACEMENTS = Object.freeze(['healthcare', 'eye_operations', 'relief_welfare']);
 
 export const ContentPost = sequelize.define(
   'ContentPost',

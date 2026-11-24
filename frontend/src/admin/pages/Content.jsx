@@ -193,7 +193,7 @@ function ContentListInner({ type }) {
 // ---------------- editor ----------------
 
 const EMPTY_NEWS = { title: '', category: '', tags: [], source: '', content: '', is_top_news: false, placements: [], status: 'published' };
-const EMPTY_MOMENT = { title: '', location: '', moment_date: '', category: '', status: 'published' };
+const EMPTY_MOMENT = { title: '', location: '', moment_date: '', category: '', placements: [], status: 'published' };
 
 function ContentEditorInner({ type }) {
   const cfg = CONFIG[type];
@@ -219,7 +219,7 @@ function ContentEditorInner({ type }) {
         setForm(
           type === 'news'
             ? { title: data.title, category: data.category || '', tags: data.tags || [], source: data.source || '', content: data.content || '', is_top_news: data.is_top_news, placements: data.placements || [], status: data.status }
-            : { title: data.title, location: data.location || '', moment_date: data.moment_date || (data.year && /^\d{4}$/.test(data.year) ? `${data.year}-01-01` : ''), category: data.category || '', status: data.status }
+            : { title: data.title, location: data.location || '', moment_date: data.moment_date || (data.year && /^\d{4}$/.test(data.year) ? `${data.year}-01-01` : ''), category: data.category || '', placements: data.placements || [], status: data.status }
         );
       })
       .catch((err) => setLoadError(err.message))
@@ -265,6 +265,7 @@ function ContentEditorInner({ type }) {
       body.append('location', form.location);
       body.append('moment_date', form.moment_date);
       body.append('category', form.category);
+      body.append('placements', JSON.stringify(form.placements));
     }
     appendImagePayload(body, images);
 
@@ -341,7 +342,7 @@ function ContentEditorInner({ type }) {
               <Card title="Where it appears" subtitle="Every published article appears on the News & Articles page.">
                 <Stack spacing={2}>
                   <SwitchRow label="Add to Top News" description="Featured in the Top News section and on /top-news." checked={form.is_top_news} onChange={set('is_top_news')} />
-                  <CheckboxGroup label="Community sections" value={form.placements} onChange={set('placements')} options={PLACEMENT_OPTIONS} hint="Choose any number of sections." />
+                  <CheckboxGroup label="Programme pages" value={form.placements} onChange={set('placements')} options={PLACEMENT_OPTIONS} hint="Choose any number. The article appears in the Stories section of each page." />
                 </Stack>
               </Card>
               {post?.excerpt && (
@@ -367,6 +368,9 @@ function ContentEditorInner({ type }) {
             </Card>
             <Card title="Photos">
               <ImageManager items={images} onChange={setImages} error={errors.images} label="Photos" />
+            </Card>
+            <Card title="Programme pages" subtitle="Optional. The photos also appear in the gallery of the chosen programme pages.">
+              <CheckboxGroup value={form.placements} onChange={set('placements')} options={PLACEMENT_OPTIONS} />
             </Card>
           </Stack>
         )}

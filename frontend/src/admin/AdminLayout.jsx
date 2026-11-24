@@ -33,6 +33,12 @@ import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import InsightsOutlinedIcon from '@mui/icons-material/InsightsOutlined';
+import TimelineOutlinedIcon from '@mui/icons-material/TimelineOutlined';
+import WorkspacesOutlinedIcon from '@mui/icons-material/WorkspacesOutlined';
+import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
+import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { PERMS, useAuth } from '../context/AuthContext';
 import { adminTheme, tokens } from './theme';
 import { FeedbackProvider } from './ui/Feedback';
@@ -55,6 +61,17 @@ const NAV = [
       { label: 'Articles', href: '/admin/news', icon: ArticleOutlinedIcon, perm: PERMS.ARTICLES },
       { label: 'Moments', href: '/admin/moments', icon: PhotoLibraryOutlinedIcon, perm: PERMS.MOMENTS },
       { label: 'Image Management', href: '/admin/images', icon: ImageOutlinedIcon, perm: PERMS.IMAGES }
+    ]
+  },
+  {
+    group: 'Website Pages',
+    items: [
+      { label: 'Impact Numbers', href: '/admin/site/stats', icon: InsightsOutlinedIcon, perm: PERMS.SITE_CONTENT },
+      { label: 'Timeline', href: '/admin/site/timeline', icon: TimelineOutlinedIcon, perm: PERMS.SITE_CONTENT },
+      { label: 'Programmes', href: '/admin/site/programs', icon: WorkspacesOutlinedIcon, perm: PERMS.SITE_CONTENT },
+      { label: 'People', href: '/admin/site/people', icon: GroupsOutlinedIcon, perm: PERMS.SITE_CONTENT },
+      { label: 'Partners', href: '/admin/site/partners', icon: HandshakeOutlinedIcon, perm: PERMS.SITE_CONTENT },
+      { label: 'Foundation Info', href: '/admin/site/info', icon: InfoOutlinedIcon, perm: PERMS.SITE_CONTENT }
     ]
   },
   {

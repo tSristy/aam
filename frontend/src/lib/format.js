@@ -41,7 +41,7 @@ export function weekday(value) {
 }
 
 export const PLACEMENT_OPTIONS = [
-  { value: 'food_distribution', label: 'Food Distribution', slug: 'food-distribution', description: 'Show in the Food Distribution section of the Community page.' },
-  { value: 'clothing_distribution', label: 'Clothing Distribution', slug: 'clothing-distribution', description: 'Show in the Clothing Distribution section of the Community page.' },
-  { value: 'social_works', label: 'Social Works', slug: 'social-works', description: 'Show in the Social Works section of the Community page.' }
+  { value: 'healthcare', label: 'Healthcare', slug: 'healthcare', description: 'Show on the Healthcare programme page.' },
+  { value: 'eye_operations', label: 'Free Eye Operations', slug: 'free-eye-operations', description: 'Show on the Free Eye Operations programme page.' },
+  { value: 'relief_welfare', label: 'Relief & Welfare', slug: 'relief-and-welfare', description: 'Show on the Relief & Welfare programme page (food, clothing, blankets).' }
 ];

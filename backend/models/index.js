@@ -4,6 +4,7 @@ import { runMigrations } from '../migrations/runner.js';
 import { Admin } from './Admin.js';
 import { ContentImage, ContentPlacement, ContentPost, ContentTag, PLACEMENTS } from './ContentPost.js';
 import { EVENT_KEYS, Event, Patient, SiteImage, Volunteer } from './Records.js';
+import { EntityImage, ImpactStat, Partner, Person, Program, SiteSetting, TimelineEntry } from './SiteContent.js';
 
 export {
   sequelize,
@@ -17,7 +18,14 @@ export {
   Volunteer,
   Event,
   EVENT_KEYS,
-  SiteImage
+  SiteImage,
+  ImpactStat,
+  TimelineEntry,
+  Program,
+  Person,
+  Partner,
+  SiteSetting,
+  EntityImage
 };
 
 async function ensureInitialAdmin() {

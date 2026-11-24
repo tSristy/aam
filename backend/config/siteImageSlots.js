@@ -20,7 +20,8 @@ export const SITE_IMAGE_SLOTS = Object.freeze([
   { key: 'about.banner', label: 'About page banner', page: 'About', multiple: false, legacy: ['Embaded/9.jpg'] },
   { key: 'about.founder', label: 'About: founder portrait', page: 'About', multiple: false, legacy: ['Embaded/dada.png'] },
   { key: 'about.family', label: 'About: family photo', page: 'About', multiple: false, legacy: ['Embaded/family.png'] },
-  { key: 'community.banner', label: 'Community page banner', page: 'Community', multiple: false, legacy: ['Embaded/12.jpg'] },
+  { key: 'about.certificate', label: 'About: registration certificate', page: 'About', multiple: false, legacy: ['Embaded/certificate.png'] },
+  { key: 'community.banner', label: 'Our Work page banner', page: 'Our Work', multiple: false, legacy: ['Embaded/12.jpg'] },
   { key: 'moments.banner', label: 'Moments page banner', page: 'Moments', multiple: false, legacy: ['Embaded/family.png'] },
   { key: 'contact.banner', label: 'Contact page banner', page: 'Contact', multiple: false, legacy: ['Embaded/4.jpg'] }
 ]);

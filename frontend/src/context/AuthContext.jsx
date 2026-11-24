@@ -98,6 +98,7 @@ export const PERMS = {
   ARTICLES: 'articles.manage',
   MOMENTS: 'moments.manage',
   IMAGES: 'images.manage',
+  SITE_CONTENT: 'site_content.manage',
   ADMINS: 'admins.manage',
   PASSWORD: 'account.password'
 };

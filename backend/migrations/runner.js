@@ -5,11 +5,13 @@ import m001 from './001-admin-auth-columns.js';
 import m002 from './002-content-post-columns.js';
 import m003 from './003-backfill-content.js';
 import m004 from './004-seed-events.js';
+import m005 from './005-program-placements.js';
+import m006 from './006-seed-site-content.js';
 
 // Ordered list. Never edit or reorder a migration that has shipped; add a new one.
 // phase "schema": runs BEFORE sequelize.sync() (alters existing tables)
 // phase "data":   runs AFTER sequelize.sync() (new tables exist)
-export const MIGRATIONS = [m001, m002, m003, m004];
+export const MIGRATIONS = [m001, m002, m003, m004, m005, m006];
 
 async function ensureMigrationsTable() {
   const qi = sequelize.getQueryInterface();

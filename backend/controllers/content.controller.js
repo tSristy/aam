@@ -242,7 +242,8 @@ function readFields(body, type, existing = null) {
   const tags = type === 'news'
     ? [...new Set(toStringArray(body.tags).map((t) => t.slice(0, 80)))].slice(0, MAX_TAGS)
     : [];
-  const placements = type === 'news' ? [...new Set(toStringArray(body.placements))] : [];
+  // Articles and moments can both be shown on programme pages.
+  const placements = [...new Set(toStringArray(body.placements))];
   const invalidPlacement = placements.find((p) => !PLACEMENTS.includes(p));
   if (invalidPlacement) errors.placements = `Unknown placement "${invalidPlacement}".`;
 

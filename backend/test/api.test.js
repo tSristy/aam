@@ -188,7 +188,7 @@ test('API end-to-end', { skip }, async (t) => {
     form.append('category', 'Health');
     form.append('source', 'Community Voice');
     form.append('tags', JSON.stringify(['News', 'My Custom Tag']));
-    form.append('placements', JSON.stringify(['food_distribution', 'social_works']));
+    form.append('placements', JSON.stringify(['relief_welfare', 'healthcare']));
     form.append('is_top_news', 'true');
     form.append('content', `<h2>Title</h2><p><strong>Bold</strong> <u>u</u></p><script>alert(1)</script><p>${'lorem ipsum '.repeat(40)}</p>`);
     if (IMAGE) {
@@ -200,7 +200,7 @@ test('API end-to-end', { skip }, async (t) => {
     articleId = r.json.data.id;
     articleSlug = r.json.data.slug;
     assert.deepEqual(r.json.data.tags, ['News', 'My Custom Tag']);
-    assert.deepEqual([...r.json.data.placements].sort(), ['food_distribution', 'social_works']);
+    assert.deepEqual([...r.json.data.placements].sort(), ['healthcare', 'relief_welfare']);
     assert.ok(r.json.data.excerpt.endsWith('…'));
     assert.ok(!r.json.data.excerpt.includes('<'));
     assert.ok(!r.json.data.content.includes('<script'));
@@ -221,9 +221,9 @@ test('API end-to-end', { skip }, async (t) => {
     const top = await call('/content?type=news&top_news=1');
     assert.ok(top.json.data.some((a) => a.id === articleId));
     assert.ok(top.json.data.every((a) => a.is_top_news));
-    const food = await call('/content?type=news&placement=food_distribution');
+    const food = await call('/content?type=news&placement=relief_welfare');
     assert.ok(food.json.data.some((a) => a.id === articleId));
-    const clothing = await call('/content?type=news&placement=clothing_distribution');
+    const clothing = await call('/content?type=news&placement=eye_operations');
     assert.ok(!clothing.json.data.some((a) => a.id === articleId));
     const all = await call('/content?type=news&limit=50');
     const dates = all.json.data.map((a) => new Date(a.published_at).getTime());
@@ -237,7 +237,7 @@ test('API end-to-end', { skip }, async (t) => {
     const form = new FormData();
     form.append('title', 'ZZ Test Article edited');
     form.append('content', '<p>Now short.</p>');
-    form.append('placements', JSON.stringify(['clothing_distribution']));
+    form.append('placements', JSON.stringify(['eye_operations']));
     form.append('is_top_news', 'false');
     const order = [];
     if (IMAGE && current.images.length === 2) {
@@ -249,7 +249,7 @@ test('API end-to-end', { skip }, async (t) => {
     const r = await call(`/admin/content/${articleId}`, { method: 'PUT', token: superToken, form });
     assert.equal(r.status, 200, JSON.stringify(r.json));
     assert.equal(r.json.data.excerpt, 'Now short.');
-    assert.deepEqual(r.json.data.placements, ['clothing_distribution']);
+    assert.deepEqual(r.json.data.placements, ['eye_operations']);
     assert.equal(r.json.data.is_top_news, false);
     assert.equal(r.json.data.slug, articleSlug); // URL stays stable
     if (IMAGE && current.images.length === 2) {
@@ -328,6 +328,72 @@ test('API end-to-end', { skip }, async (t) => {
     assert.ok(!('articles_total' in a.json.data.stats));
     const s = await call('/admin/dashboard', { token: superToken });
     assert.ok('articles_total' in s.json.data.stats && 'volunteers_total' in s.json.data.stats);
+  });
+
+  await t.test('site content: public payload, super-admin CRUD, regular admin blocked', async () => {
+    const pub = await call('/site');
+    assert.equal(pub.status, 200);
+    assert.ok(pub.json.data.settings && Array.isArray(pub.json.data.stats) && Array.isArray(pub.json.data.programs));
+    assert.ok(!('auto_since' in (pub.json.data.stats[0] || {}))); // internals not exposed
+    for (const res of ['stats', 'timeline', 'programs', 'people', 'partners']) {
+      assert.equal((await call(`/admin/site/${res}`, { token: adminToken })).status, 403, res);
+      assert.equal((await call(`/admin/site/${res}`, { token: superToken })).status, 200, res);
+    }
+    assert.equal((await call('/admin/site/settings', { token: adminToken, method: 'PUT', body: { phone: '1' } })).status, 403);
+
+    // timeline entry with an image, then delete
+    const form = new FormData();
+    form.append('year', '2026');
+    form.append('title', 'ZZ Test milestone');
+    form.append('is_milestone', 'true');
+    form.append('is_published', 'true');
+    if (IMAGE) form.append('images', imageBlob(), 't.jpg');
+    const created = await call('/admin/site/timeline', { method: 'POST', token: superToken, form });
+    assert.equal(created.status, 201, JSON.stringify(created.json));
+    assert.equal(created.json.data.is_milestone, true);
+    if (IMAGE) assert.equal(created.json.data.images.length, 1);
+    const bad = new FormData();
+    bad.append('year', '1700');
+    bad.append('title', '');
+    const badRes = await call('/admin/site/timeline', { method: 'POST', token: superToken, form: bad });
+    assert.equal(badRes.status, 400);
+    assert.ok(badRes.json.errors.year && badRes.json.errors.title);
+    assert.equal((await call(`/admin/site/timeline/${created.json.data.id}`, { method: 'DELETE', token: superToken })).status, 200);
+
+    // programmes cannot be created or deleted
+    const progs = (await call('/admin/site/programs', { token: superToken })).json.data;
+    assert.equal((await call('/admin/site/programs', { method: 'POST', token: superToken, form: new FormData() })).status, 400);
+    assert.equal((await call(`/admin/site/programs/${progs[0].id}`, { method: 'DELETE', token: superToken })).status, 400);
+
+    // settings validation and round trip
+    const before = (await call('/admin/site/settings', { token: superToken })).json.data;
+    assert.equal((await call('/admin/site/settings', { method: 'PUT', token: superToken, body: { email: 'not-an-email' } })).status, 400);
+    const saved = await call('/admin/site/settings', { method: 'PUT', token: superToken, body: { phone: before.phone || '01761102062' } });
+    assert.equal(saved.status, 200);
+  });
+
+  await t.test('impact numbers: automatic patient counting adds new records', async () => {
+    const stats = (await call('/admin/site/stats', { token: superToken })).json.data;
+    const auto = stats.find((s) => s.auto_source === 'patients');
+    if (!auto) return;
+    const before = auto.display_value;
+    const r = await call('/patients', { method: 'POST', body: { name: 'ZZ Test Counter', mobile: '01712000000', address: 'Phulpur', age: 30, department: 'Medicine' } });
+    const after = (await call('/site')).json.data.stats.find((s) => s.id === auto.id).display_value;
+    assert.equal(after, before + 1);
+    const id = Number(r.json.data.patient_id.replace(/\D/g, ''));
+    await call(`/admin/patients/${id}`, { method: 'DELETE', token: adminToken });
+  });
+
+  await t.test('patients: Excel export (both roles) honours filters', async () => {
+    const res = await fetch(`${API}/admin/patients/export?department=Medicine`, { headers: { Authorization: `Bearer ${adminToken}` } });
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type'), /spreadsheetml/);
+    assert.match(res.headers.get('content-disposition') || '', /aamf-patient-records-\d{4}-\d{2}-\d{2}\.xlsx/);
+    const buf = Buffer.from(await res.arrayBuffer());
+    assert.equal(buf.subarray(0, 2).toString(), 'PK'); // xlsx = zip
+    assert.equal((await fetch(`${API}/admin/patients/export`)).status, 401);
+    const ranged = await call('/admin/patients?from=2000-01-01&to=2000-01-02', { token: adminToken });
+    assert.equal(ranged.json.meta.total, 0);
   });
 
   await t.test('cleanup', async () => {

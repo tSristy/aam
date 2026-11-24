@@ -8,6 +8,7 @@ import multer from 'multer';
 import authRoutes from './routes/auth.routes.js';
 import contentRoutes from './routes/content.routes.js';
 import recordsRoutes from './routes/records.routes.js';
+import siteRoutes from './routes/site.routes.js';
 import { INVALID_TYPE_MESSAGE } from './middleware/upload.js';
 import { UPLOAD_ROOT } from './config/storage.js';
 import { HttpError } from './utils/http.js';
@@ -52,6 +53,8 @@ app.use(
       return callback(new Error('Origin is not allowed by CORS.'));
     },
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    // Lets the admin panel read the Excel export's file name.
+    exposedHeaders: ['Content-Disposition'],
     allowedHeaders: ['Content-Type', 'Authorization']
   })
 );
@@ -96,6 +99,7 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api', contentRoutes);
 app.use('/api', recordsRoutes);
+app.use('/api', siteRoutes);
 
 app.use('/api', (_req, res) => {
   res.status(404).json({ message: 'API route not found.' });
