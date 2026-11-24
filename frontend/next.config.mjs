@@ -19,8 +19,11 @@ const nextConfig = {
     return [
       { source: '/about-us', destination: '/about', permanent: true },
       { source: '/contact-us', destination: '/contact', permanent: true },
-      { source: '/product/aac-blocks', destination: '/community', permanent: true },
-      { source: '/product/aac-panels', destination: '/community', permanent: true },
+      { source: '/product/aac-blocks', destination: '/our-work', permanent: true },
+      { source: '/product/aac-panels', destination: '/our-work', permanent: true },
+      // "Community" became "Our Work".
+      { source: '/community', destination: '/our-work', permanent: true },
+      { source: '/community/:path*', destination: '/our-work', permanent: true },
     ];
   },
 

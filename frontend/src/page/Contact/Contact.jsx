@@ -9,7 +9,21 @@ import { myTheme } from '../../assets/Theme/myTheme';
 import Banner from '../../assets/Banner/Banner';
 import { siteImage } from '../../lib/media';
 
-const Contact = ({ siteImages = {} }) => {
+const Contact = ({ siteImages = {}, settings = {} }) => {
+    // Contact details are edited in Admin → Foundation Info; ContactData is the fallback.
+    const icon = (title) => ContactData.find((c) => c.title === title)?.icon || ContactData[0]?.icon;
+    const contactItems = [
+        ...(settings.offices || []).map((o) => ({
+            title: o.label || 'Office',
+            icon: icon('Address'),
+            description: o.address,
+            href: o.map_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}`,
+            hrefLabel: 'Open in Google Maps',
+        })),
+        settings.phone && { title: 'Phone', icon: icon('Mobile'), description: settings.phone, href: `tel:${settings.phone.replace(/[^\d+]/g, '')}` },
+        settings.email && { title: 'Email', icon: icon('Email'), description: settings.email, href: `mailto:${settings.email}` },
+    ].filter(Boolean);
+    const items = contactItems.length ? contactItems : ContactData;
     const [subject, setSubject] = useState('');
 
     const handleSubjectChange = (event) => {
@@ -99,14 +113,23 @@ const Contact = ({ siteImages = {} }) => {
                     <Grid size={{ xs: 12, md: 6 }}>
                         <Box component="form" noValidate autoComplete="off">
                             <List >
-                                {ContactData.map((item, index) => (
-                                    <ListItem key={index} sx={{ py: 1 }}>
+                                {items.map((item, index) => (
+                                    <ListItem key={index} sx={{ py: 1, alignItems: 'flex-start' }}>
                                         <ListItemAvatar>
                                             <Avatar sx={{ bgcolor: myTheme.palette.blue }}>
                                                 {item.icon}
                                             </Avatar>
                                         </ListItemAvatar>
-                                        <ListItemText primary={item.title} secondary={item.description} sx={{ overflowWrap: 'anywhere' }} />
+                                        <ListItemText
+                                            primary={item.title}
+                                            secondary={item.href ? (
+                                                <>
+                                                    <Box component={item.hrefLabel ? 'span' : 'a'} href={item.hrefLabel ? undefined : item.href} sx={{ color: 'inherit', display: 'block' }}>{item.description}</Box>
+                                                    {item.hrefLabel && <Box component="a" href={item.href} target="_blank" rel="noopener noreferrer" sx={{ color: myTheme.palette.blue, fontSize: '.85rem' }}>{item.hrefLabel}</Box>}
+                                                </>
+                                            ) : item.description}
+                                            sx={{ overflowWrap: 'anywhere' }}
+                                        />
                                     </ListItem>
                                 ))}
                             </List>

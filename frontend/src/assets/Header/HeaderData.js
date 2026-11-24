@@ -29,8 +29,8 @@ export const mainBarData = [
     },
     {
         icon: '',
-        title: 'Community',
-        url: '/community'
+        title: 'Our Work',
+        url: '/our-work'
     },
     {
         icon: '',

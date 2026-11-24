@@ -1,5 +1,5 @@
 import Contact from '@/page/Contact/Contact';
-import { getSiteImages } from '@/lib/api-server';
+import { getSite, getSiteImages } from '@/lib/api-server';
 import { createPageMetadata, jsonLd, siteConfig } from '@/lib/site';
 
 export const metadata = createPageMetadata({
@@ -11,7 +11,7 @@ export const metadata = createPageMetadata({
 export const dynamic = 'force-dynamic';
 
 export default async function ContactPage() {
-  const siteImages = await getSiteImages();
+  const [siteImages, site] = await Promise.all([getSiteImages(), getSite()]);
   const contactSchema = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
@@ -28,7 +28,7 @@ export default async function ContactPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(contactSchema) }} />
-      <Contact siteImages={siteImages} />
+      <Contact siteImages={siteImages} settings={site.settings} />
     </>
   );
 }

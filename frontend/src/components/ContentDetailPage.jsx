@@ -15,9 +15,9 @@ function formatDate(value) {
 }
 
 const PLACEMENT_LINKS = {
-  food_distribution: { label: 'Food Distribution', href: '/community/food-distribution' },
-  clothing_distribution: { label: 'Clothing Distribution', href: '/community/clothing-distribution' },
-  social_works: { label: 'Social Works', href: '/community/social-works' },
+  healthcare: { label: 'Healthcare', href: '/our-work/healthcare' },
+  eye_operations: { label: 'Free Eye Operations', href: '/our-work/free-eye-operations' },
+  relief_welfare: { label: 'Relief & Welfare', href: '/our-work/relief-and-welfare' },
 };
 
 /** Article detail. `item.content` is HTML sanitised by the API (allow-list). */

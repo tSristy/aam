@@ -1,5 +1,5 @@
 import CommunityAboutPage from '@/page/About/CommunityAboutPage';
-import { getSiteImages } from '@/lib/api-server';
+import { getSite, getSiteImages } from '@/lib/api-server';
 import { createPageMetadata } from '@/lib/site';
 
 export const metadata = createPageMetadata({
@@ -11,6 +11,6 @@ export const metadata = createPageMetadata({
 export const dynamic = 'force-dynamic';
 
 export default async function AboutPage() {
-  const siteImages = await getSiteImages();
-  return <CommunityAboutPage siteImages={siteImages} />;
+  const [site, siteImages] = await Promise.all([getSite(), getSiteImages()]);
+  return <CommunityAboutPage site={site} siteImages={siteImages} />;
 }
