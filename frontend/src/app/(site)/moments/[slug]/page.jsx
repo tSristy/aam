@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
-import MomentDetail from '@/page/Moments/MomentDetail';
-import { getPublicPost } from '@/lib/api-server';
+import { MomentDetail } from '@/components/site/content/DetailPages';
+import { getContentPage, getPublicPost } from '@/lib/api-server';
 import { safeDecode } from '@/lib/media';
 import { absoluteUrl, jsonLd, siteConfig, truncate } from '@/lib/site';
 
@@ -54,6 +54,10 @@ export default async function MomentDetailPage({ params }) {
     url: absoluteUrl(`/moments/${encodeURIComponent(item.slug || slug)}`),
   };
 
+  const more = await getContentPage({ type: 'moment', limit: 4 })
+    .then((r) => r.items.filter((o) => o.id !== item.id).slice(0, 3))
+    .catch(() => []);
+
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -68,7 +72,7 @@ export default async function MomentDetailPage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(contentSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
-      <MomentDetail item={item} />
+      <MomentDetail item={item} more={more} />
     </>
   );
 }

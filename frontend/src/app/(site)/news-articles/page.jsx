@@ -1,4 +1,5 @@
-import NewsArticlesPage from '@/page/News_articles/NewsArticlesPage';
+import { NewsListPage } from '@/components/site/content/ListPages';
+import { PROGRAM_LABELS } from '@/lib/site-data';
 import { getContentPage } from '@/lib/api-server';
 import { createPageMetadata, jsonLd, siteConfig } from '@/lib/site';
 
@@ -14,16 +15,14 @@ export async function generateMetadata({ searchParams }) {
 }
 
 export default async function NewsPage({ searchParams }) {
-  const page = Math.max(Number((await searchParams)?.page) || 1, 1);
-  let topNews = [];
+  const params = (await searchParams) || {};
+  const page = Math.max(Number(params.page) || 1, 1);
+  const topic = PROGRAM_LABELS[params.topic] ? params.topic : '';
   let list = { items: [], meta: { page, total_pages: 1, total: 0 } };
   let error = '';
 
   try {
-    [list, topNews] = await Promise.all([
-      getContentPage({ type: 'news', page, limit: 12 }),
-      page === 1 ? getContentPage({ type: 'news', top_news: 1, limit: 3 }).then((r) => r.items) : Promise.resolve([]),
-    ]);
+    list = await getContentPage({ type: 'news', page, limit: 12, placement: topic || undefined });
   } catch (err) {
     console.error('Unable to load public news:', err);
     error = 'News is temporarily unavailable. Please try again shortly.';
@@ -49,7 +48,7 @@ export default async function NewsPage({ searchParams }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(collectionSchema) }} />
-      <NewsArticlesPage topNews={topNews} items={list.items} meta={list.meta} error={error} />
+      <NewsListPage items={list.items} meta={list.meta} topic={topic} error={error} />
     </>
   );
 }

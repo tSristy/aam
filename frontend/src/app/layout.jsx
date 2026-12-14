@@ -1,11 +1,10 @@
 import '@/index.css';
-import ThemeRegistry from '@/providers/ThemeRegistry';
 import { jsonLd, siteConfig } from '@/lib/site';
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Healthcare, Education & Community Welfare`,
+    default: `${siteConfig.name} | Free Healthcare, Eye Operations & Relief`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -94,7 +93,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd(siteSchema) }}
         />
-        <ThemeRegistry>{children}</ThemeRegistry>
+        {children}
       </body>
     </html>
   );

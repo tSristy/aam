@@ -1,4 +1,4 @@
-import ArticleCollectionPage from '@/components/public/ArticleCollectionPage';
+import { TopNewsListPage } from '@/components/site/content/ListPages';
 import { getContentPage } from '@/lib/api-server';
 import { createPageMetadata } from '@/lib/site';
 
@@ -23,15 +23,5 @@ export default async function TopNewsPage({ searchParams }) {
     console.error('Unable to load top news:', err);
     error = 'Top News is temporarily unavailable. Please try again shortly.';
   }
-  return (
-    <ArticleCollectionPage
-      title="Top News"
-      description="Featured stories and announcements, newest first."
-      items={data.items}
-      meta={data.meta}
-      basePath="/top-news"
-      error={error}
-      crumbs={[{ label: 'News & Articles', href: '/news-articles' }]}
-    />
-  );
+  return <TopNewsListPage items={data.items} meta={data.meta} error={error} />;
 }

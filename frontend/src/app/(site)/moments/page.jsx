@@ -1,28 +1,29 @@
-import CommunityMomentsPage from '@/page/Moments/CommunityMomentsPage';
-import { getContentPage, getSiteImages } from '@/lib/api-server';
+import { MomentsListPage } from '@/components/site/content/ListPages';
+import { getContentPage } from '@/lib/api-server';
+import { PROGRAM_LABELS } from '@/lib/site-data';
 import { createPageMetadata, jsonLd, siteConfig } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata = createPageMetadata({
-  title: 'Moments of Compassion — Community Impact Gallery',
-  description: 'Explore photographs from AAMF healthcare, education, relief, welfare and community programs in Bangladesh.',
+  title: 'Moments — Photos From Our Work',
+  description: 'Photos from Amzad Ali Memorial Foundation health camps, free eye operations, relief distributions and community events in Mymensingh.',
   path: '/moments',
 });
 
 export default async function MomentsPage({ searchParams }) {
-  const page = Math.max(Number((await searchParams)?.page) || 1, 1);
+  const params = (await searchParams) || {};
+  const page = Math.max(Number(params.page) || 1, 1);
+  const topic = PROGRAM_LABELS[params.topic] ? params.topic : '';
   let data = { items: [], meta: { page, total_pages: 1 } };
   let error = '';
-  const siteImagesPromise = getSiteImages();
 
   try {
-    data = await getContentPage({ type: 'moment', page, limit: 24 });
+    data = await getContentPage({ type: 'moment', page, limit: 24, placement: topic || undefined });
   } catch (err) {
     console.error('Unable to load public moments:', err);
     error = 'Moments are temporarily unavailable. Please try again shortly.';
   }
-  const siteImages = await siteImagesPromise;
 
   const collectionSchema = {
     '@context': 'https://schema.org',
@@ -44,7 +45,7 @@ export default async function MomentsPage({ searchParams }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(collectionSchema) }} />
-      <CommunityMomentsPage items={data.items} meta={data.meta} error={error} siteImages={siteImages} />
+      <MomentsListPage items={data.items} meta={data.meta} topic={topic} error={error} />
     </>
   );
 }

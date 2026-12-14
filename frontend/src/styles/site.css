@@ -1,0 +1,133 @@
+/* Public website styles: Tailwind CSS v4.
+   Loaded only by the public site layout (src/app/(site)/layout.jsx) and the
+   404 page; the admin panel keeps its MUI theme. */
+@import "tailwindcss";
+
+/* Only scan the public website code for class names. */
+@source not "../admin";
+
+@theme {
+  --font-display: "Outfit Variable", "Outfit", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Deep navy surfaces used by the dark bands. */
+  --color-navy-800: #0c213d;
+  --color-navy-850: #0a1d37;
+  --color-navy-900: #091e3a;
+  --color-navy-950: #061326;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Anchored sections should not hide under the sticky header. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-700);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Article bodies written in the admin rich-text editor. */
+@layer components {
+  .rich-text {
+    color: var(--color-slate-700);
+    font-size: 1rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+  .rich-text > * + * {
+    margin-top: 1.1em;
+  }
+  .rich-text h2,
+  .rich-text h3 {
+    color: var(--color-slate-950);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-top: 1.8em;
+  }
+  .rich-text h2 {
+    font-size: 1.5rem;
+  }
+  .rich-text h3 {
+    font-size: 1.2rem;
+  }
+  .rich-text a {
+    color: var(--color-blue-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .rich-text ul,
+  .rich-text ol {
+    padding-left: 1.4em;
+  }
+  .rich-text ul {
+    list-style: disc;
+  }
+  .rich-text ol {
+    list-style: decimal;
+  }
+  .rich-text li + li {
+    margin-top: 0.35em;
+  }
+  .rich-text blockquote {
+    border-left: 3px solid var(--color-blue-700);
+    padding-left: 1rem;
+    color: var(--color-slate-600);
+  }
+  .rich-text strong {
+    color: var(--color-slate-900);
+  }
+  .rich-text hr {
+    border-color: var(--color-slate-200);
+  }
+  .rich-text img {
+    border-radius: 0.5rem;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

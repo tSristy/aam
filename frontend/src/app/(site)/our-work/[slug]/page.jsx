@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import ProgramPage from '@/page/OurWork/ProgramPage';
+import ProgramPage from '@/components/site/work/ProgramPage';
 import { getContentPage, getEvents, getSite } from '@/lib/api-server';
 import { absoluteUrl, createPageMetadata } from '@/lib/site';
 import { safeDecode } from '@/lib/media';
@@ -40,25 +40,20 @@ export default async function Page({ params }) {
 
   const [events, stories, moments] = await Promise.all([
     getEvents(),
-    getContentPage({ type: 'news', placement: key, limit: 6 }).then((r) => r.items).catch(() => []),
-    getContentPage({ type: 'moment', placement: key, limit: 12 }).then((r) => r.items).catch(() => []),
+    getContentPage({ type: 'news', placement: key, limit: 3 }).then((r) => r.items).catch(() => []),
+    getContentPage({ type: 'moment', placement: key, limit: 4 }).then((r) => r.items).catch(() => []),
   ]);
-
-  const others = site.programs.filter((p) => p.program_key !== key);
-  const otherStats = Object.fromEntries(
-    others.map((p) => [p.program_key, site.stats.find((s) => s.program_key === p.program_key && s.is_featured) || site.stats.find((s) => s.program_key === p.program_key)])
-  );
 
   return (
     <ProgramPage
       program={program}
+      programs={site.programs}
       stats={site.stats.filter((s) => s.program_key === key)}
       timeline={site.timeline.filter((t) => t.program_key === key)}
-      events={PROGRAM_EVENTS[key].map((k) => events[k]).filter(Boolean)}
-      photos={moments.flatMap((m) => m.images || [])}
+      events={(PROGRAM_EVENTS[key] || []).map((k) => events[k]).filter(Boolean)}
+      moments={moments.slice(0, 4)}
       stories={stories}
-      others={others}
-      otherStats={otherStats}
+      areas={site.settings.areas_served || []}
     />
   );
 }

@@ -121,3 +121,13 @@ export async function getSite() {
 }
 
 export { API_BASE_URL };
+
+/** Topics offered on the Contact form. */
+export async function getMessageTopics() {
+  try {
+    const result = await serverFetch('/message-topics', { revalidate: 300 });
+    return result.data || [];
+  } catch {
+    return [];
+  }
+}

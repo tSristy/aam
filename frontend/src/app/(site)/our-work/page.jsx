@@ -1,6 +1,8 @@
-import OurWorkPage from '@/page/OurWork/OurWorkPage';
+import OurWorkPage from '@/components/site/work/OurWorkPage';
 import { getSite, getSiteImages } from '@/lib/api-server';
+import { siteImage } from '@/lib/media';
 import { createPageMetadata, jsonLd, siteConfig } from '@/lib/site';
+import heroImg from '@/img/Embaded/12.jpg';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,7 +24,7 @@ export default async function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
-      <OurWorkPage site={site} siteImages={siteImages} />
+      <OurWorkPage site={site} heroImage={siteImage(siteImages, 'community.banner', heroImg)} />
     </>
   );
 }

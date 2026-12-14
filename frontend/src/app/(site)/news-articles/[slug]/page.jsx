@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
-import ContentDetailPage from '@/components/ContentDetailPage';
-import { getPublicPost } from '@/lib/api-server';
+import { ArticleDetail } from '@/components/site/content/DetailPages';
+import { getContentPage, getPublicPost } from '@/lib/api-server';
 import { safeDecode } from '@/lib/media';
 import { absoluteUrl, jsonLd, plainText, siteConfig, truncate } from '@/lib/site';
 
@@ -56,6 +56,9 @@ export default async function NewsDetailPage({ params }) {
   if (!item) notFound();
   if (item.slug && slug !== item.slug) permanentRedirect(`/news-articles/${encodeURIComponent(item.slug)}`);
 
+  const more = await getContentPage({ type: 'news', limit: 4 })
+    .then((r) => r.items.filter((o) => o.id !== item.id).slice(0, 3))
+    .catch(() => []);
   const canonical = absoluteUrl(`/news-articles/${encodeURIComponent(item.slug || slug)}`);
   const contentSchema = {
     '@context': 'https://schema.org',
@@ -91,7 +94,7 @@ export default async function NewsDetailPage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(contentSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
-      <ContentDetailPage item={item} shareUrl={canonical} />
+      <ArticleDetail item={item} shareUrl={canonical} more={more} />
     </>
   );
 }
