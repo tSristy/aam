@@ -76,3 +76,26 @@ Restart the backend (creates the `contact_messages` table), then the frontend.
   "(already held)". It could instead move to next month's first Friday.
 - The homepage photo gallery slot is no longer shown; the homepage shows the
   latest Moments instead, as in the design.
+
+---
+
+# Update 4 — Admin panel restyle
+
+Applies on top of Update 3.
+
+- **Look:** the admin now matches the website (navy sidebar, blue buttons,
+  Plus Jakarta Sans text, Outfit headings). The wide letter spacing on every
+  label and table cell is gone.
+- **Sidebar:** grouped as Overview, Records (Patients, Volunteers, Messages with
+  an unread count), Website content, Website pages and Account.
+- **Dashboard:** registered today (vs yesterday), last 7 days, all records,
+  unread messages and volunteers; a 14-day registrations chart; latest
+  registrations; programme dates that have passed or have no date; latest
+  unread messages; page photos still to upload; top departments. Each person
+  only sees the parts their role allows.
+- **Image Management:** the homepage gallery (16 images) and the Moments
+  banner are no longer listed, because the new design doesn't use them.
+  Images already uploaded there are not deleted.
+
+Checks: backend tests 31/31, `next build` OK, ESLint clean; dashboard checked
+in the browser as Super Admin and as regular Admin.
