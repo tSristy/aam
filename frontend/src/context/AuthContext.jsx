@@ -99,6 +99,7 @@ export const PERMS = {
   MOMENTS: 'moments.manage',
   IMAGES: 'images.manage',
   SITE_CONTENT: 'site_content.manage',
+  MESSAGES: 'messages.manage',
   ADMINS: 'admins.manage',
   PASSWORD: 'account.password'
 };

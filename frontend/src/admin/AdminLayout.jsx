@@ -39,6 +39,7 @@ import WorkspacesOutlinedIcon from '@mui/icons-material/WorkspacesOutlined';
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
 import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded';
 import { PERMS, useAuth } from '../context/AuthContext';
 import { adminTheme, tokens } from './theme';
 import { FeedbackProvider } from './ui/Feedback';
@@ -52,7 +53,8 @@ const NAV = [
       { label: 'Dashboard', href: '/admin', icon: GridViewRoundedIcon },
       { label: 'Patient Records', href: '/admin/patients', icon: LocalHospitalOutlinedIcon, perm: PERMS.PATIENTS_VIEW },
       { label: 'Volunteer Records', href: '/admin/volunteers', icon: VolunteerActivismOutlinedIcon, perm: PERMS.VOLUNTEERS },
-      { label: 'Event Management', href: '/admin/events', icon: EventNoteOutlinedIcon, perm: PERMS.EVENTS_VIEW }
+      { label: 'Event Management', href: '/admin/events', icon: EventNoteOutlinedIcon, perm: PERMS.EVENTS_VIEW },
+      { label: 'Messages', href: '/admin/messages', icon: MailOutlineRoundedIcon, perm: PERMS.MESSAGES }
     ]
   },
   {

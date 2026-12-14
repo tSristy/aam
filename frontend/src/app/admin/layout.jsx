@@ -1,3 +1,4 @@
+import ThemeRegistry from '@/providers/ThemeRegistry';
 import { AuthProvider } from '@/context/AuthContext';
 import { AdminThemeProvider } from '@/admin/AdminLayout';
 
@@ -8,8 +9,11 @@ export const metadata = {
 
 export default function AdminRootLayout({ children }) {
   return (
-    <AuthProvider>
-      <AdminThemeProvider>{children}</AdminThemeProvider>
-    </AuthProvider>
+    // MUI (Emotion) is only used by the admin panel; the public site uses Tailwind.
+    <ThemeRegistry>
+      <AuthProvider>
+        <AdminThemeProvider>{children}</AdminThemeProvider>
+      </AuthProvider>
+    </ThemeRegistry>
   );
 }
