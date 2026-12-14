@@ -1,18 +1,15 @@
 // Page images that used to be bundled inside the frontend and are now managed
 // through the backend. Each slot is a named place on the website. "multiple"
-// slots (such as the homepage gallery) hold an ordered list of images.
+// slots hold an ordered list of images.
+//
+// Update 4: the homepage gallery (home.gallery) and Moments banner
+// (moments.banner) were removed with the new design. Images already uploaded
+// to them stay in the database and in /uploads; they are just no longer listed.
 //
 // `legacy` lists the frontend files migrated into the slot by
 // scripts/migrate-static-images.js (paths relative to frontend/src/img/).
 export const SITE_IMAGE_SLOTS = Object.freeze([
   { key: 'home.banner', label: 'Homepage banner', page: 'Home', multiple: false, legacy: ['Embaded/DSC04953.jpg'] },
-  {
-    key: 'home.gallery',
-    label: 'Homepage "Join our program" gallery',
-    page: 'Home',
-    multiple: true,
-    legacy: Array.from({ length: 15 }, (_, i) => `Embaded/${i + 1}.jpg`)
-  },
   { key: 'home.welfare.visually_impaired', label: 'Welfare: Visually Impaired Support', page: 'Home', multiple: false, legacy: ['Embaded/15.jpg'] },
   { key: 'home.welfare.flood_relief', label: 'Welfare: Flood & Disaster Relief', page: 'Home', multiple: false, legacy: ['Embaded/12.jpg'] },
   { key: 'home.welfare.winter_clothing', label: 'Welfare: Winter Clothing', page: 'Home', multiple: false, legacy: ['Embaded/5.jpg'] },
@@ -23,7 +20,6 @@ export const SITE_IMAGE_SLOTS = Object.freeze([
   { key: 'about.certificate', label: 'About: registration certificate', page: 'About', multiple: false, legacy: ['Embaded/certificate.png'] },
   { key: 'about.purpose', label: 'About: mission, vision & values photo', page: 'About', multiple: false, legacy: [] },
   { key: 'community.banner', label: 'Our Work page banner', page: 'Our Work', multiple: false, legacy: ['Embaded/12.jpg'] },
-  { key: 'moments.banner', label: 'Moments page banner', page: 'Moments', multiple: false, legacy: ['Embaded/family.png'] },
   { key: 'forms.photo', label: 'Appointment & volunteer pages photo', page: 'Forms', multiple: false, legacy: [] },
   { key: 'contact.banner', label: 'Contact page banner', page: 'Contact', multiple: false, legacy: ['Embaded/4.jpg'] }
 ]);
