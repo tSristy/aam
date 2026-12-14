@@ -53,38 +53,39 @@ export function Card({ title, subtitle, action, children, padding = true, sx }) 
   );
 }
 
-const PASTELS = ['peach', 'mint', 'lavender', 'aqua', 'rose'];
-
-export function StatCard({ label, value, hint, tone = 0, icon: Icon, href }) {
-  const bg = tokens.pastel[PASTELS[tone % PASTELS.length]];
+/** Number tile: label, big value, small note; links through when href is set. */
+export function StatCard({ label, value, hint, icon: Icon, href, highlight = false }) {
   const content = (
     <Box
       sx={{
         p: 2.25,
         borderRadius: `${tokens.radius}px`,
-        bgcolor: bg,
+        bgcolor: highlight ? tokens.accent : tokens.surface,
+        border: `1px solid ${highlight ? tokens.accent : tokens.border}`,
         height: '100%',
-        minHeight: 118,
+        minHeight: 112,
         display: 'flex',
         flexDirection: 'column',
-        transition: 'transform .15s ease',
-        ...(href ? { '&:hover': { transform: 'translateY(-2px)' } } : {})
+        transition: 'border-color .15s ease, box-shadow .15s ease',
+        ...(href ? { '&:hover': { borderColor: highlight ? tokens.accentHover : tokens.borderStrong, boxShadow: '0 1px 3px rgba(15,23,42,.06)' } } : {})
       }}
     >
-      <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
-        <Typography variant="body2" sx={{ color: tokens.text, fontWeight: 500 }}>{label}</Typography>
-        {Icon && <Icon sx={{ fontSize: 20, color: 'rgba(21,23,28,.45)' }} />}
+      <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={1}>
+        <Typography variant="body2" sx={{ color: highlight ? 'rgba(255,255,255,.85)' : tokens.muted, fontWeight: 500 }}>{label}</Typography>
+        {Icon && (
+          <Box sx={{ width: 32, height: 32, borderRadius: 2, display: 'grid', placeItems: 'center', bgcolor: highlight ? 'rgba(255,255,255,.15)' : tokens.accentSoft, flexShrink: 0 }}>
+            <Icon sx={{ fontSize: 18, color: highlight ? '#fff' : tokens.accent }} />
+          </Box>
+        )}
       </Stack>
-      <Typography sx={{ fontSize: '1.75rem', fontWeight: 700, color: tokens.ink, mt: 1, lineHeight: 1.1 }}>{value ?? '—'}</Typography>
-      {hint && (
-        <Box sx={{ mt: 'auto', pt: 1.25 }}>
-          <Chip size="small" label={hint} sx={{ bgcolor: 'rgba(255,255,255,.75)', height: 22, fontSize: '.72rem' }} />
-        </Box>
-      )}
+      <Typography sx={{ fontFamily: '"Outfit Variable", Outfit, sans-serif', fontSize: '1.9rem', fontWeight: 700, color: highlight ? '#fff' : tokens.ink, mt: 0.5, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' }}>
+        {value ?? '—'}
+      </Typography>
+      {hint && <Typography variant="caption" sx={{ mt: 'auto', pt: 1, color: highlight ? 'rgba(255,255,255,.8)' : tokens.muted }}>{hint}</Typography>}
     </Box>
   );
   return href ? (
-    <Box component={Link} href={href} sx={{ textDecoration: 'none', display: 'block', height: '100%' }}>
+    <Box component={Link} href={href} sx={{ textDecoration: 'none', display: 'block', height: '100%', borderRadius: `${tokens.radius}px`, '&:focus-visible': { outline: `2px solid ${tokens.accent}`, outlineOffset: 2 } }}>
       {content}
     </Box>
   ) : (
@@ -107,14 +108,14 @@ export function DetailList({ items }) {
 }
 
 const STATUS_STYLES = {
-  published: { bg: '#e8f5e9', fg: '#2e7d32' },
+  published: { bg: '#DCFCE7', fg: '#15803D' },
   draft: { bg: '#f3f4f6', fg: '#4b5563' },
   new: { bg: '#e8f0fe', fg: '#1a56db' },
   contacted: { bg: '#fff4e5', fg: '#b45309' },
-  active: { bg: '#e8f5e9', fg: '#2e7d32' },
+  active: { bg: '#DCFCE7', fg: '#15803D' },
   inactive: { bg: '#f3f4f6', fg: '#6b7280' },
   auto: { bg: '#eef1fb', fg: '#4338ca' },
-  manual: { bg: '#e8f5e9', fg: '#2e7d32' },
+  manual: { bg: '#DCFCE7', fg: '#15803D' },
   none: { bg: '#f3f4f6', fg: '#6b7280' },
   website: { bg: '#eef1fb', fg: '#4338ca' },
   admin: { bg: '#fdf1e7', fg: '#b45309' }

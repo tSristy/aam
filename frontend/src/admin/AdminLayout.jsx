@@ -1,8 +1,11 @@
 'use client';
 
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/plus-jakarta-sans';
+
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Avatar,
   Box,
@@ -40,6 +43,7 @@ import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
 import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded';
+import { apiFetch } from '../api/api';
 import { PERMS, useAuth } from '../context/AuthContext';
 import { adminTheme, tokens } from './theme';
 import { FeedbackProvider } from './ui/Feedback';
@@ -48,25 +52,28 @@ const SIDEBAR_WIDTH = 248;
 
 const NAV = [
   {
-    group: 'General',
+    group: 'Overview',
+    items: [{ label: 'Dashboard', href: '/admin', icon: GridViewRoundedIcon }]
+  },
+  {
+    group: 'Records',
     items: [
-      { label: 'Dashboard', href: '/admin', icon: GridViewRoundedIcon },
-      { label: 'Patient Records', href: '/admin/patients', icon: LocalHospitalOutlinedIcon, perm: PERMS.PATIENTS_VIEW },
-      { label: 'Volunteer Records', href: '/admin/volunteers', icon: VolunteerActivismOutlinedIcon, perm: PERMS.VOLUNTEERS },
-      { label: 'Event Management', href: '/admin/events', icon: EventNoteOutlinedIcon, perm: PERMS.EVENTS_VIEW },
-      { label: 'Messages', href: '/admin/messages', icon: MailOutlineRoundedIcon, perm: PERMS.MESSAGES }
+      { label: 'Patients', href: '/admin/patients', icon: LocalHospitalOutlinedIcon, perm: PERMS.PATIENTS_VIEW },
+      { label: 'Volunteers', href: '/admin/volunteers', icon: VolunteerActivismOutlinedIcon, perm: PERMS.VOLUNTEERS },
+      { label: 'Messages', href: '/admin/messages', icon: MailOutlineRoundedIcon, perm: PERMS.MESSAGES, badge: 'messages' }
     ]
   },
   {
-    group: 'Content Management',
+    group: 'Website content',
     items: [
+      { label: 'Event Management', href: '/admin/events', icon: EventNoteOutlinedIcon, perm: PERMS.EVENTS_VIEW },
       { label: 'Articles', href: '/admin/news', icon: ArticleOutlinedIcon, perm: PERMS.ARTICLES },
       { label: 'Moments', href: '/admin/moments', icon: PhotoLibraryOutlinedIcon, perm: PERMS.MOMENTS },
       { label: 'Image Management', href: '/admin/images', icon: ImageOutlinedIcon, perm: PERMS.IMAGES }
     ]
   },
   {
-    group: 'Website Pages',
+    group: 'Website pages',
     items: [
       { label: 'Impact Numbers', href: '/admin/site/stats', icon: InsightsOutlinedIcon, perm: PERMS.SITE_CONTENT },
       { label: 'Timeline', href: '/admin/site/timeline', icon: TimelineOutlinedIcon, perm: PERMS.SITE_CONTENT },
@@ -82,6 +89,22 @@ const NAV = [
   }
 ];
 
+/** Unread Contact-page messages, refreshed when the page changes. */
+function useUnreadMessages(enabled, pathname) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!enabled) return undefined;
+    let alive = true;
+    apiFetch('/admin/messages?status=unread&limit=1')
+      .then((res) => alive && setCount(res.meta?.unread || 0))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [enabled, pathname]);
+  return count;
+}
+
 function initials(name = '') {
   return name
     .split(/\s+/)
@@ -95,16 +118,17 @@ function Sidebar({ onNavigate }) {
   const pathname = usePathname();
   const router = useRouter();
   const { can, logout } = useAuth();
+  const unread = useUnreadMessages(can(PERMS.MESSAGES), pathname);
 
   const isActive = (href) => (href === '/admin' ? pathname === '/admin' : pathname.startsWith(href));
 
   return (
     <Stack sx={{ height: '100%', bgcolor: tokens.sidebar, color: tokens.sidebarText, px: 1.5, py: 2.5 }}>
-      <Stack direction="row" spacing={1.25} alignItems="center" sx={{ px: 1.25, mb: 3.5 }}>
-        <Box component="img" src="/aamf-logo.svg" alt="" sx={{ width: 32, height: 32, borderRadius: 1.5, bgcolor: '#fff', p: 0.4 }} />
+      <Stack direction="row" spacing={1.25} alignItems="center" sx={{ px: 1.25, mb: 3 }}>
+        <Box component="img" src="/aamf-logo.svg" alt="" sx={{ width: 34, height: 34, borderRadius: 1.5, bgcolor: '#fff', p: 0.4 }} />
         <Box>
-          <Typography sx={{ color: '#fff', fontWeight: 700, fontSize: '1.02rem', lineHeight: 1.1 }}>AAM Foundation</Typography>
-          <Typography sx={{ color: tokens.sidebarMuted, fontSize: '.72rem' }}>Admin Panel</Typography>
+          <Typography sx={{ color: '#fff', fontFamily: '"Outfit Variable", Outfit, sans-serif', fontWeight: 700, fontSize: '1.05rem', lineHeight: 1.1 }}>AAM Foundation</Typography>
+          <Typography sx={{ color: tokens.sidebarMuted, fontSize: '.72rem', mt: 0.25 }}>Admin panel</Typography>
         </Box>
       </Stack>
 
@@ -113,7 +137,7 @@ function Sidebar({ onNavigate }) {
           const items = section.items.filter((item) => !item.perm || can(item.perm));
           if (!items.length) return null;
           return (
-            <Box key={section.group} sx={{ mb: 2.5 }}>
+            <Box key={section.group} sx={{ mb: 1.75 }}>
               <Typography sx={{ px: 1.25, mb: 0.75, fontSize: '.7rem', letterSpacing: '.08em', textTransform: 'uppercase', color: tokens.sidebarMuted, fontWeight: 600 }}>
                 {section.group}
               </Typography>
@@ -132,7 +156,7 @@ function Sidebar({ onNavigate }) {
                       alignItems: 'center',
                       gap: 1.5,
                       px: 1.25,
-                      py: 1,
+                      py: 0.8,
                       mb: 0.25,
                       borderRadius: 2,
                       textDecoration: 'none',
@@ -145,8 +169,13 @@ function Sidebar({ onNavigate }) {
                       '&:focus-visible': { outline: '2px solid #fff', outlineOffset: -2 }
                     }}
                   >
-                    <Icon sx={{ fontSize: 20, opacity: active ? 1 : 0.8 }} />
-                    {item.label}
+                    <Icon sx={{ fontSize: 20, opacity: active ? 1 : 0.8, color: active ? tokens.sidebarIndicator : 'inherit' }} />
+                    <Box component="span" sx={{ flex: 1 }}>{item.label}</Box>
+                    {item.badge === 'messages' && unread > 0 && (
+                      <Box component="span" aria-label={`${unread} unread`} sx={{ minWidth: 20, height: 20, px: 0.75, borderRadius: 10, bgcolor: tokens.accent, color: '#fff', fontSize: '.7rem', fontWeight: 700, display: 'grid', placeItems: 'center' }}>
+                        {unread > 99 ? '99+' : unread}
+                      </Box>
+                    )}
                   </Box>
                 );
               })}
@@ -199,7 +228,7 @@ function TopBar({ onMenu, showMenu }) {
       direction="row"
       alignItems="center"
       spacing={1.5}
-      sx={{ position: 'sticky', top: 0, zIndex: 5, height: 68, px: { xs: 2, md: 3.5 }, bgcolor: 'rgba(255,255,255,.92)', backdropFilter: 'blur(8px)', borderBottom: `1px solid ${tokens.border}` }}
+      sx={{ position: 'sticky', top: 0, zIndex: 5, height: 64, px: { xs: 2, md: 3.5 }, bgcolor: 'rgba(255,255,255,.94)', backdropFilter: 'blur(8px)', borderBottom: `1px solid ${tokens.border}` }}
     >
       {showMenu && (
         <IconButton onClick={onMenu} aria-label="Open navigation" edge="start">
@@ -298,7 +327,7 @@ export default function AdminLayout({ children }) {
 
       <Box sx={{ ml: isDesktop ? `${SIDEBAR_WIDTH}px` : 0, minWidth: 0 }}>
         <TopBar showMenu={!isDesktop} onMenu={() => setOpen(true)} />
-        <Box component="main" sx={{ px: { xs: 2, md: 3.5 }, py: { xs: 2.5, md: 3.5 }, maxWidth: 1400 }}>
+        <Box component="main" sx={{ px: { xs: 2, md: 4 }, py: { xs: 2.5, md: 4 }, maxWidth: 1440 }}>
           {children}
         </Box>
       </Box>

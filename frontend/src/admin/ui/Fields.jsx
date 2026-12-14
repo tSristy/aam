@@ -129,7 +129,7 @@ export function SwitchRow({ label, description, checked, onChange, disabled }) {
         <Typography variant="body2" sx={{ fontWeight: 600 }}>{label}</Typography>
         {description && <Typography variant="caption" color="text.secondary">{description}</Typography>}
       </Box>
-      <Switch checked={checked} onChange={(e) => onChange(e.target.checked)} disabled={disabled} color="secondary" inputProps={{ 'aria-label': label }} />
+      <Switch checked={checked} onChange={(e) => onChange(e.target.checked)} disabled={disabled} color="primary" inputProps={{ 'aria-label': label }} />
     </Stack>
   );
 }
@@ -142,7 +142,7 @@ export function CheckboxGroup({ label, hint, options, value, onChange }) {
         {options.map((o) => (
           <FormControlLabel
             key={o.value}
-            control={<Checkbox checked={value.includes(o.value)} onChange={() => toggle(o.value)} color="secondary" />}
+            control={<Checkbox checked={value.includes(o.value)} onChange={() => toggle(o.value)} color="primary" />}
             label={
               <Box>
                 <Typography variant="body2" sx={{ fontWeight: 600 }}>{o.label}</Typography>

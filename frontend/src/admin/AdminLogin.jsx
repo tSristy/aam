@@ -52,10 +52,10 @@ export default function AdminLogin() {
       <Box sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column', justifyContent: 'space-between', p: 5, bgcolor: tokens.sidebar, color: '#fff' }}>
         <Stack direction="row" spacing={1.25} alignItems="center">
           <Box component="img" src="/aamf-logo.svg" alt="" sx={{ width: 36, height: 36, borderRadius: 1.5, bgcolor: '#fff', p: 0.4 }} />
-          <Typography sx={{ fontWeight: 700 }}>AAM Foundation</Typography>
+          <Typography sx={{ fontFamily: '"Outfit Variable", Outfit, sans-serif', fontWeight: 700, fontSize: '1.1rem' }}>AAM Foundation</Typography>
         </Stack>
         <Box>
-          <Typography sx={{ fontSize: '2rem', fontWeight: 700, lineHeight: 1.2, maxWidth: 420 }}>
+          <Typography sx={{ fontFamily: '"Outfit Variable", Outfit, sans-serif', fontSize: '2.2rem', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.2, maxWidth: 420 }}>
             Manage patients, events and stories in one place.
           </Typography>
           <Typography sx={{ color: tokens.sidebarText, mt: 1.5, maxWidth: 420 }}>
