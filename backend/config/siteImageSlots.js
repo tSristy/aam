@@ -21,8 +21,10 @@ export const SITE_IMAGE_SLOTS = Object.freeze([
   { key: 'about.founder', label: 'About: founder portrait', page: 'About', multiple: false, legacy: ['Embaded/dada.png'] },
   { key: 'about.family', label: 'About: family photo', page: 'About', multiple: false, legacy: ['Embaded/family.png'] },
   { key: 'about.certificate', label: 'About: registration certificate', page: 'About', multiple: false, legacy: ['Embaded/certificate.png'] },
+  { key: 'about.purpose', label: 'About: mission, vision & values photo', page: 'About', multiple: false, legacy: [] },
   { key: 'community.banner', label: 'Our Work page banner', page: 'Our Work', multiple: false, legacy: ['Embaded/12.jpg'] },
   { key: 'moments.banner', label: 'Moments page banner', page: 'Moments', multiple: false, legacy: ['Embaded/family.png'] },
+  { key: 'forms.photo', label: 'Appointment & volunteer pages photo', page: 'Forms', multiple: false, legacy: [] },
   { key: 'contact.banner', label: 'Contact page banner', page: 'Contact', multiple: false, legacy: ['Embaded/4.jpg'] }
 ]);
 

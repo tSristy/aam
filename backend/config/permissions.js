@@ -27,6 +27,7 @@ export const PERMISSIONS = Object.freeze({
   MOMENTS_MANAGE: 'moments.manage',
   IMAGES_MANAGE: 'images.manage',
   SITE_CONTENT_MANAGE: 'site_content.manage',
+  MESSAGES_MANAGE: 'messages.manage',
 
   ADMINS_MANAGE: 'admins.manage',
   ACCOUNT_PASSWORD: 'account.password'

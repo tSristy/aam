@@ -112,3 +112,33 @@ Admin.hasMany(Patient, { foreignKey: 'created_by', as: 'createdPatients', onDele
 Patient.belongsTo(Admin, { foreignKey: 'created_by', as: 'creator', onDelete: 'SET NULL' });
 Admin.hasMany(Event, { foreignKey: 'updated_by', as: 'updatedEvents', onDelete: 'SET NULL' });
 Event.belongsTo(Admin, { foreignKey: 'updated_by', as: 'editor', onDelete: 'SET NULL' });
+
+// Messages sent from the public Contact page. Read in the admin panel
+// (Messages); nothing is emailed.
+export const MESSAGE_TOPICS = Object.freeze([
+  'General inquiry',
+  'Healthcare and medicine',
+  'Free eye operations',
+  'Relief and welfare',
+  'Partnership or donation'
+]);
+
+export const ContactMessage = sequelize.define(
+  'ContactMessage',
+  {
+    id: { type: DataTypes.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
+    name: { type: DataTypes.STRING(120), allowNull: false },
+    phone: { type: DataTypes.STRING(20), allowNull: true },
+    email: { type: DataTypes.STRING(190), allowNull: true },
+    topic: { type: DataTypes.STRING(60), allowNull: false },
+    message: { type: DataTypes.TEXT, allowNull: false },
+    is_read: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false }
+  },
+  {
+    tableName: 'contact_messages',
+    timestamps: true,
+    createdAt: 'created_at',
+    updatedAt: 'updated_at',
+    indexes: [{ fields: ['is_read', 'created_at'] }, { fields: ['created_at'] }]
+  }
+);

@@ -26,6 +26,7 @@ import {
   registerVolunteer,
   updateVolunteer
 } from '../controllers/volunteer.controller.js';
+import { deleteMessage, listMessages, listTopics, sendMessage, updateMessage } from '../controllers/message.controller.js';
 import { requireAdmin, requirePermission as perm } from '../middleware/auth.js';
 import { rateLimit } from '../middleware/rate-limit.js';
 import { uploadImage, uploadImages } from '../middleware/upload.js';
@@ -47,9 +48,15 @@ router.post('/patients', formLimiter, h(registerPatient));
 router.post('/volunteers', formLimiter, uploadImage.single('photo'), h(registerVolunteer));
 router.get('/events', h(listPublicEvents));
 router.get('/site-images', h(listPublicSiteImages));
+router.get('/message-topics', h(listTopics));
+router.post('/messages', formLimiter, h(sendMessage));
 
 // ---- admin ----
 router.get('/admin/dashboard', auth, perm(P.DASHBOARD_VIEW), h(getDashboard));
+
+router.get('/admin/messages', auth, perm(P.MESSAGES_MANAGE), h(listMessages));
+router.patch('/admin/messages/:id', auth, perm(P.MESSAGES_MANAGE), h(updateMessage));
+router.delete('/admin/messages/:id', auth, perm(P.MESSAGES_MANAGE), h(deleteMessage));
 
 router.get('/admin/patients', auth, perm(P.PATIENTS_VIEW), h(listPatients));
 // Must come before /admin/patients/:id.

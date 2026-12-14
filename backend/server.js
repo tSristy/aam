@@ -52,7 +52,7 @@ app.use(
       }
       return callback(new Error('Origin is not allowed by CORS.'));
     },
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     // Lets the admin panel read the Excel export's file name.
     exposedHeaders: ['Content-Disposition'],
     allowedHeaders: ['Content-Type', 'Authorization']

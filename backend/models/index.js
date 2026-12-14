@@ -3,7 +3,7 @@ import { ensureDatabase, ensureUtf8mb4Tables, sequelize } from '../config/db.js'
 import { runMigrations } from '../migrations/runner.js';
 import { Admin } from './Admin.js';
 import { ContentImage, ContentPlacement, ContentPost, ContentTag, PLACEMENTS } from './ContentPost.js';
-import { EVENT_KEYS, Event, Patient, SiteImage, Volunteer } from './Records.js';
+import { ContactMessage, EVENT_KEYS, Event, MESSAGE_TOPICS, Patient, SiteImage, Volunteer } from './Records.js';
 import { EntityImage, ImpactStat, Partner, Person, Program, SiteSetting, TimelineEntry } from './SiteContent.js';
 
 export {
@@ -19,6 +19,8 @@ export {
   Event,
   EVENT_KEYS,
   SiteImage,
+  ContactMessage,
+  MESSAGE_TOPICS,
   ImpactStat,
   TimelineEntry,
   Program,

@@ -396,6 +396,31 @@ test('API end-to-end', { skip }, async (t) => {
     assert.equal(ranged.json.meta.total, 0);
   });
 
+  await t.test('contact messages: public send, super-admin inbox, regular admin blocked', async () => {
+    const bad = await call('/messages', { method: 'POST', body: { name: 'Z', contact: 'nope', topic: 'Other', message: '' } });
+    assert.equal(bad.status, 400);
+    assert.ok(bad.json.errors?.contact && bad.json.errors?.topic && bad.json.errors?.message);
+    const topics = (await call('/message-topics')).json.data;
+    const ok = await call('/messages', { method: 'POST', body: { name: 'ZZ Test Sender', contact: 'ZZ@Example.com', topic: topics[0], message: 'Hello\nsecond line' } });
+    assert.equal(ok.status, 201);
+    const viaPhone = await call('/messages', { method: 'POST', body: { name: 'ZZ Test Sender', contact: '+8801712345678', topic: topics[1], message: 'Phone message' } });
+    assert.equal(viaPhone.status, 201);
+    assert.equal((await call('/admin/messages', { token: adminToken })).status, 403);
+    assert.equal((await call('/admin/messages')).status, 401);
+    const list = await call('/admin/messages?search=ZZ%20Test%20Sender', { token: superToken });
+    assert.equal(list.status, 200);
+    assert.equal(list.json.data.length, 2);
+    const emailMsg = list.json.data.find((m) => m.email);
+    assert.equal(emailMsg.email, 'zz@example.com');
+    assert.equal(emailMsg.message, 'Hello\nsecond line');
+    assert.equal(list.json.data.find((m) => m.phone).phone, '01712345678');
+    assert.equal((await call(`/admin/messages/${emailMsg.id}`, { method: 'PATCH', token: adminToken, body: { is_read: true } })).status, 403);
+    const read = await call(`/admin/messages/${emailMsg.id}`, { method: 'PATCH', token: superToken, body: { is_read: true } });
+    assert.equal(read.json.data.is_read, true);
+    assert.equal((await call(`/admin/messages/${emailMsg.id}`, { method: 'DELETE', token: adminToken })).status, 403);
+    for (const m of list.json.data) assert.equal((await call(`/admin/messages/${m.id}`, { method: 'DELETE', token: superToken })).status, 200);
+  });
+
   await t.test('cleanup', async () => {
     assert.equal((await call(`/admin/content/${articleId}`, { method: 'DELETE', token: superToken })).status, 200);
     if (momentId) assert.equal((await call(`/admin/content/${momentId}`, { method: 'DELETE', token: superToken })).status, 200);
