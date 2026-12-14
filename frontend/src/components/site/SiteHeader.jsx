@@ -41,10 +41,11 @@ export default function SiteHeader({ programs = [] }) {
         Skip to content
       </a>
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink rounded-md">
-          <LogoMark className="w-8 h-8 sm:w-9 sm:h-9" />
-          <span className="font-display text-sm sm:text-base lg:text-[17px] font-bold tracking-[-0.02em] text-slate-950 truncate">
-            Amzad Ali Memorial Foundation
+        <Link href="/" className="flex items-center gap-2.5 min-w-0 shrink rounded-md" aria-label="The Amzad Ali Memorial Foundation — home">
+          <LogoMark className="w-9 h-9 sm:w-10 sm:h-10" />
+          <span className="flex flex-col min-w-0 leading-none" style={{ fontFamily: 'Arial, "Liberation Sans", Helvetica, sans-serif' }} aria-hidden="true">
+            <span className="text-[22px] sm:text-[25px] font-bold tracking-[0.02em] text-[#1B368B]">AAM</span>
+            <span className="mt-1 text-[8.5px] sm:text-[9.5px] tracking-[0.06em] uppercase text-[#172554] leading-[1.2] max-w-[118px] sm:max-w-none sm:whitespace-nowrap">The Amzad Ali Memorial Foundation</span>
           </span>
         </Link>
 

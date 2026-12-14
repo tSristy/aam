@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, CalendarCheck, Mail, MapPin, Phone } from 'lucide-react';
 import { DonateButton } from './Donate';
-import { ButtonLink, Container, Eyebrow, LogoMark, SectionHeader } from './ui';
+import { ButtonLink, Container, Eyebrow, SectionHeader } from './ui';
 
 const QUICK_LINKS = [
   ['Home', '/'],
@@ -28,9 +28,8 @@ export default function SiteFooter({ settings = {}, programs = [] }) {
       <Container className="py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
-            <Link href="/" className="flex items-center gap-3 w-fit">
-              <LogoMark className="w-9 h-9" onDark />
-              <span className="font-display text-lg font-bold tracking-[-0.02em] text-white">Amzad Ali Memorial Foundation</span>
+            <Link href="/" className="block w-fit rounded-md" aria-label="The Amzad Ali Memorial Foundation — home">
+              <img src="/aamf-logo-full-white.svg" alt="The Amzad Ali Memorial Foundation — Humanitarian Foundation, Estd. 2005" width="286" height="100" className="h-[72px] sm:h-[84px] w-auto" />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-slate-400 max-w-xs">
               Serving rural communities in Mymensingh since {founded} through free healthcare, eye operations and relief.

@@ -62,12 +62,42 @@ export const adminTheme = createTheme({
     MuiCssBaseline: {
       styleOverrides: { body: { backgroundColor: tokens.canvas, letterSpacing: 'normal' } }
     },
+    // Same buttons as the public website: 6px corners, semibold 14px text,
+    // blue fill or white with a slate border, no ripple or shadow.
+    MuiButtonBase: { defaultProps: { disableRipple: true } },
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
-        root: { borderRadius: 8, minHeight: 40, paddingInline: 16, letterSpacing: 'normal' },
-        sizeSmall: { minHeight: 32, paddingInline: 12 },
-        outlined: { borderColor: tokens.borderStrong, color: tokens.text, backgroundColor: '#fff', '&:hover': { borderColor: tokens.muted, background: tokens.subtle } }
+        root: {
+          borderRadius: 6,
+          minHeight: 40,
+          paddingInline: 18,
+          fontSize: '.875rem',
+          fontWeight: 600,
+          letterSpacing: 'normal',
+          lineHeight: 1.25,
+          transition: 'background-color .15s, border-color .15s, color .15s',
+          '&:focus-visible': { outline: `2px solid ${tokens.accent}`, outlineOffset: 2 }
+        },
+        sizeSmall: { minHeight: 34, paddingInline: 14, fontSize: '.8125rem' },
+        sizeLarge: { minHeight: 46, paddingInline: 22, fontSize: '.9375rem' },
+        containedPrimary: { backgroundColor: tokens.accent, '&:hover': { backgroundColor: tokens.accentHover } },
+        containedSecondary: { backgroundColor: tokens.ink, '&:hover': { backgroundColor: tokens.accentHover } },
+        outlined: {
+          borderColor: tokens.borderStrong,
+          color: tokens.ink,
+          backgroundColor: '#fff',
+          '&:hover': { borderColor: tokens.borderStrong, backgroundColor: tokens.canvas }
+        },
+        outlinedError: { color: '#B91C1C', borderColor: '#FECACA', '&:hover': { borderColor: '#FCA5A5', backgroundColor: '#FEF2F2' } },
+        text: { '&:hover': { backgroundColor: tokens.subtle } },
+        startIcon: { marginRight: 6 },
+        endIcon: { marginLeft: 6 }
+      }
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: { borderRadius: 6, '&:hover': { backgroundColor: tokens.subtle }, '&:focus-visible': { outline: `2px solid ${tokens.accent}`, outlineOffset: 1 } }
       }
     },
     MuiPaper: {

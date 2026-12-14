@@ -2,9 +2,10 @@
 // through the backend. Each slot is a named place on the website. "multiple"
 // slots hold an ordered list of images.
 //
-// Update 4: the homepage gallery (home.gallery) and Moments banner
-// (moments.banner) were removed with the new design. Images already uploaded
-// to them stay in the database and in /uploads; they are just no longer listed.
+// Update 4: the homepage gallery (home.gallery), the Moments banner
+// (moments.banner) and the registration certificate (about.certificate) were
+// removed with the new design. Images already uploaded to them stay in the database and in /uploads;
+// they are just no longer listed.
 //
 // `legacy` lists the frontend files migrated into the slot by
 // scripts/migrate-static-images.js (paths relative to frontend/src/img/).
@@ -17,7 +18,6 @@ export const SITE_IMAGE_SLOTS = Object.freeze([
   { key: 'about.banner', label: 'About page banner', page: 'About', multiple: false, legacy: ['Embaded/9.jpg'] },
   { key: 'about.founder', label: 'About: founder portrait', page: 'About', multiple: false, legacy: ['Embaded/dada.png'] },
   { key: 'about.family', label: 'About: family photo', page: 'About', multiple: false, legacy: ['Embaded/family.png'] },
-  { key: 'about.certificate', label: 'About: registration certificate', page: 'About', multiple: false, legacy: ['Embaded/certificate.png'] },
   { key: 'about.purpose', label: 'About: mission, vision & values photo', page: 'About', multiple: false, legacy: [] },
   { key: 'community.banner', label: 'Our Work page banner', page: 'Our Work', multiple: false, legacy: ['Embaded/12.jpg'] },
   { key: 'forms.photo', label: 'Appointment & volunteer pages photo', page: 'Forms', multiple: false, legacy: [] },

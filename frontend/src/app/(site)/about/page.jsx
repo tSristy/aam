@@ -6,7 +6,6 @@ import bannerImg from '@/img/Embaded/9.jpg';
 import founderImg from '@/img/Embaded/dada.png';
 import familyImg from '@/img/Embaded/family.png';
 import purposeImg from '@/img/Embaded/1.jpg';
-import certificateImg from '@/img/Embaded/certificate.png';
 
 export const metadata = createPageMetadata({
   title: 'About Us — Our Story, Mission & Team',
@@ -23,7 +22,6 @@ export default async function Page() {
     founder: siteImage(siteImages, 'about.founder', founderImg),
     family: siteImage(siteImages, 'about.family', familyImg),
     purpose: siteImage(siteImages, 'about.purpose', purposeImg),
-    certificate: siteImage(siteImages, 'about.certificate', certificateImg),
   };
   return <AboutPage site={site} images={images} />;
 }

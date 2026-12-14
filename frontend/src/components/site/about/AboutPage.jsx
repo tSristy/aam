@@ -5,6 +5,25 @@ import { MilestoneSwitcher, TeamDirectory } from './AboutWidgets';
 import { areaCounts, findStat, splitAuthority, splitRegistration, statValue, yearsOfService } from '@/lib/site-data';
 import { formatDate } from '@/lib/format';
 
+/** Round "REG. NO." seal built from the registration number (no image). */
+function RegistrationSeal({ number }) {
+  const parts = String(number || '').split('/').map((x) => x.trim()).filter(Boolean);
+  const short = parts.length >= 2 ? `${parts[parts.length - 2]} / ${parts[parts.length - 1]}` : parts[0] || '';
+  if (!short) return null;
+  return (
+    <svg viewBox="0 0 80 80" fill="none" className="w-16 h-16 shrink-0" role="img" aria-label={`Registration number ${short}`}>
+      <circle cx="40" cy="40" r="37" stroke="#1D4ED8" strokeWidth="1.25" strokeDasharray="3 2" />
+      <circle cx="40" cy="40" r="30" stroke="#1E3A8A" strokeWidth="1.25" />
+      <text x="40" y="37" textAnchor="middle" fill="#090D16" fontSize="8.5" fontWeight="600" fontFamily="var(--font-mono)">
+        REG. NO.
+      </text>
+      <text x="40" y="49" textAnchor="middle" fill="#1D4ED8" fontSize="10" fontWeight="700" fontFamily="var(--font-mono)">
+        {short}
+      </text>
+    </svg>
+  );
+}
+
 function BookPlate({ book, year }) {
   return (
     <div className="relative w-36 sm:w-44 shrink-0 select-none" aria-hidden="true">
@@ -186,11 +205,7 @@ export default function AboutPage({ site, images }) {
                         Registered non-profit{registeredYear ? ` since ${registeredYear}` : ''}
                       </h2>
                     </div>
-                    {images.certificate?.url && (
-                      <a href={images.certificate.url} target="_blank" rel="noopener noreferrer" className="shrink-0 group" title="View the registration certificate">
-                        <img src={images.certificate.thumb_url || images.certificate.url} alt="Registration certificate" loading="lazy" className="w-16 h-20 object-cover rounded border border-slate-200 group-hover:border-blue-500" />
-                      </a>
-                    )}
+                    <RegistrationSeal number={reg.primary} />
                   </div>
                   <dl className="mt-5 divide-y divide-slate-200/80 text-sm">
                     {authority.primary && (

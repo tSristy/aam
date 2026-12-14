@@ -125,7 +125,6 @@ function FoundationInfoInner() {
               <TextInput id="fi-regauth" label="Registering authority" value={form.registration.authority} onChange={setIn('registration', 'authority')} />
               <DateInput label="Registration date" value={form.registration.date} onChange={setIn('registration', 'date')} error={errors.registration} />
             </FormGrid>
-            <Typography variant="caption" color="text.secondary">Upload the certificate scan in Image Management (About: registration certificate).</Typography>
           </Stack>
         </Card>
 
