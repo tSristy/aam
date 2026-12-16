@@ -18,23 +18,46 @@ export function ScrollReveal() {
   useIsoLayoutEffect(() => {
     if (prefersReducedMotion() || !('IntersectionObserver' in window)) return undefined;
     const root = document.documentElement;
-    const items = Array.from(document.querySelectorAll('[data-reveal]:not(.is-revealed)'));
-    const fold = window.innerHeight * 0.92;
-    for (const el of items) if (el.getBoundingClientRect().top < fold) el.classList.add('is-revealed');
-    root.classList.add('reveal-ready');
-    const observer = new IntersectionObserver(
+    const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-revealed');
-            observer.unobserve(entry.target);
+            io.unobserve(entry.target);
           }
         }
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
     );
-    for (const el of items) if (!el.classList.contains('is-revealed')) observer.observe(el);
-    return () => observer.disconnect();
+    // Content already on screen is shown at once; the rest waits for scroll.
+    const track = (els) => {
+      const fold = window.innerHeight * 0.92;
+      for (const el of els) {
+        if (el.classList.contains('is-revealed')) continue;
+        if (el.getBoundingClientRect().top < fold) el.classList.add('is-revealed');
+        else io.observe(el);
+      }
+    };
+    track(document.querySelectorAll('[data-reveal]'));
+    root.classList.add('reveal-ready');
+
+    // Pick up rows added later, such as a filtered list, so they never stay hidden.
+    const mo = new MutationObserver((mutations) => {
+      const added = [];
+      for (const m of mutations) {
+        for (const node of m.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          if (node.matches('[data-reveal]')) added.push(node);
+          added.push(...node.querySelectorAll('[data-reveal]'));
+        }
+      }
+      if (added.length) track(added);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
   }, [pathname]);
   return null;
 }
