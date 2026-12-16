@@ -4,7 +4,7 @@ import { siteImage } from '@/lib/media';
 import { createPageMetadata } from '@/lib/site';
 import bannerImg from '@/img/Embaded/9.jpg';
 import founderImg from '@/img/Embaded/dada.png';
-import familyImg from '@/img/Embaded/family.png';
+import familyImg from '@/img/Embaded/dadadadi.png';
 import purposeImg from '@/img/Embaded/1.jpg';
 
 export const metadata = createPageMetadata({

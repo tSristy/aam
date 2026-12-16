@@ -4,7 +4,7 @@ import { siteImage } from '@/lib/media';
 import { createPageMetadata } from '@/lib/site';
 import bannerImg from '@/img/Embaded/DSC04953.jpg';
 import eyeImg from '@/img/Embaded/15.jpg';
-import floodImg from '@/img/Embaded/12.jpg';
+import floodImg from '@/img/Embaded/10.jpg';
 import winterImg from '@/img/Embaded/5.jpg';
 import founderImg from '@/img/Embaded/dada.png';
 

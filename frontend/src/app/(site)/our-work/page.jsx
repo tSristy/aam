@@ -2,7 +2,7 @@ import OurWorkPage from '@/components/site/work/OurWorkPage';
 import { getSite, getSiteImages } from '@/lib/api-server';
 import { siteImage } from '@/lib/media';
 import { createPageMetadata, jsonLd, siteConfig } from '@/lib/site';
-import heroImg from '@/img/Embaded/12.jpg';
+import heroImg from '@/img/Embaded/10.jpg';
 
 export const dynamic = 'force-dynamic';
 
