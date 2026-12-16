@@ -58,17 +58,17 @@ export default function SiteHeader({ programs = [] }) {
       className={cx(
         'top-0 z-40 transition-[background-color,border-color,box-shadow] duration-300',
         isHome ? 'fixed inset-x-0' : 'sticky',
-        clear ? 'bg-gradient-to-b bg-origin-border from-black/45 to-transparent border-b border-transparent' : 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-[0_1px_0_rgba(15,23,42,0.02)]'
+        clear ? 'bg-gradient-to-b bg-origin-border from-black/45 to-transparent border-b border-transparent' : 'bg-white border-b border-slate-200 shadow-[0_1px_0_rgba(15,23,42,0.02)]'
       )}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:px-3 focus:py-2 focus:rounded-md focus:bg-white focus:text-slate-950 focus:shadow">
         Skip to content
       </a>
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink rounded-md">
+        <Link href="/" aria-label="Amzad Ali Memorial Foundation, home" className="flex items-center gap-2.5 min-w-0 shrink rounded-md">
           <LogoMark className="w-9 h-9 sm:w-10 sm:h-10" />
-          <span className={cx('font-display text-[15px] sm:text-lg font-bold tracking-[-0.01em] leading-tight transition-colors', clear ? 'text-white' : 'text-slate-950')}>
-            Amzad Ali Memorial Foundation
+          <span aria-hidden="true" className={cx('font-display text-2xl sm:text-[1.7rem] font-bold tracking-[-0.02em] leading-none transition-colors', clear ? 'text-white' : 'text-slate-950')}>
+            AAM
           </span>
         </Link>
 

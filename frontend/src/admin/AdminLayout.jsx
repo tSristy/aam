@@ -125,7 +125,7 @@ function Sidebar({ onNavigate }) {
   return (
     <Stack sx={{ height: '100%', bgcolor: tokens.sidebar, color: tokens.sidebarText, px: 1.5, py: 2.5 }}>
       <Stack direction="row" spacing={1.25} alignItems="center" sx={{ px: 1.25, mb: 3 }}>
-        <Box component="img" src="/aamf-logo.svg" alt="" sx={{ width: 34, height: 34, borderRadius: 1.5, bgcolor: '#fff', p: 0.4 }} />
+        <Box component="img" src="/aamf-mark.svg" alt="" sx={{ width: 34, height: 34, borderRadius: 1.5, bgcolor: '#fff', p: 0.4 }} />
         <Box>
           <Typography sx={{ color: '#fff', fontFamily: '"Outfit Variable", Outfit, sans-serif', fontWeight: 700, fontSize: '1.05rem', lineHeight: 1.1 }}>AAM Foundation</Typography>
           <Typography sx={{ color: tokens.sidebarMuted, fontSize: '.72rem', mt: 0.25 }}>Admin panel</Typography>

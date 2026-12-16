@@ -84,7 +84,7 @@ export function TextLink({ href, children, className, dark = false }) {
 export function LogoMark({ className = 'w-9 h-9', onDark = false }) {
   return (
     <span className={cx('inline-flex items-center justify-center shrink-0 rounded-md', onDark && 'bg-white p-1', className)}>
-      <img src="/aamf-logo.svg" alt="" width={36} height={36} className="w-full h-full object-contain" />
+      <img src="/aamf-mark.svg" alt="" width={36} height={36} className="w-full h-full object-contain" />
     </span>
   );
 }

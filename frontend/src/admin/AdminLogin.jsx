@@ -51,7 +51,7 @@ export default function AdminLogin() {
     <Box sx={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
       <Box sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column', justifyContent: 'space-between', p: 5, bgcolor: tokens.sidebar, color: '#fff' }}>
         <Stack direction="row" spacing={1.25} alignItems="center">
-          <Box component="img" src="/aamf-logo.svg" alt="" sx={{ width: 36, height: 36, borderRadius: 1.5, bgcolor: '#fff', p: 0.4 }} />
+          <Box component="img" src="/aamf-mark.svg" alt="" sx={{ width: 36, height: 36, borderRadius: 1.5, bgcolor: '#fff', p: 0.4 }} />
           <Typography sx={{ fontFamily: '"Outfit Variable", Outfit, sans-serif', fontWeight: 700, fontSize: '1.1rem' }}>AAM Foundation</Typography>
         </Stack>
         <Box>
