@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { DonateButton } from './Donate';
-import { LogoMark, cx } from './ui';
+import { cx } from './ui';
 
 const PRIMARY = [
   { label: 'Home', href: '/' },
@@ -65,11 +65,10 @@ export default function SiteHeader({ programs = [] }) {
         Skip to content
       </a>
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
-        <Link href="/" aria-label="Amzad Ali Memorial Foundation, home" className="flex items-center gap-2.5 min-w-0 shrink rounded-md">
-          <LogoMark className="w-9 h-9 sm:w-10 sm:h-10" />
-          <span aria-hidden="true" className={cx('font-display text-2xl sm:text-[1.7rem] font-bold tracking-[-0.02em] leading-none transition-colors', clear ? 'text-white' : 'text-slate-950')}>
-            AAM
-          </span>
+        <Link href="/" aria-label="Amzad Ali Memorial Foundation, home" className="relative flex items-center shrink-0 rounded-md">
+          {/* Full logo: white version while the homepage header sits over the photo. */}
+          <img src="/aamf-logo-full.svg" alt="" width={715} height={250} className={cx('h-11 sm:h-12 w-auto transition-opacity duration-300', clear ? 'opacity-0' : 'opacity-100')} />
+          <img src="/aamf-logo-full-white.svg" alt="" width={715} height={250} className={cx('absolute left-0 top-1/2 -translate-y-1/2 h-11 sm:h-12 w-auto transition-opacity duration-300', clear ? 'opacity-100' : 'opacity-0')} />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-6 xl:gap-7 h-full" aria-label="Main">
