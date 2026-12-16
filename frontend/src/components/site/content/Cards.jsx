@@ -9,7 +9,6 @@ export function PostMeta({ item, className = '' }) {
   return (
     <p className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-sm ${className}`}>
       <span className={`inline-flex items-center gap-1.5 font-semibold ${tone.text}`}>
-        <span className={`w-2 h-2 rounded-full ${tone.bg}`} aria-hidden="true" />
         {postCategory(item)}
       </span>
       <time className="text-slate-500 tabular-nums" dateTime={item.published_at || item.created_at}>
@@ -98,8 +97,7 @@ export function MomentCard({ item }) {
       </Photo>
       <span className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         <span className={`inline-flex items-center gap-1.5 font-semibold ${tone.text}`}>
-          <span className={`w-2 h-2 rounded-full ${tone.bg}`} aria-hidden="true" />
-          {postCategory(item)}
+            {postCategory(item)}
         </span>
         <span className="text-slate-500">{[item.location, year].filter(Boolean).join(', ')}</span>
       </span>

@@ -3,9 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, MapPin, Users } from 'lucide-react';
-import { PROGRAM_LABELS, programTone } from '@/lib/site-data';
-
-const tone = (p) => programTone(p.program_key);
+import { PROGRAM_LABELS } from '@/lib/site-data';
 import { Photo, buttonClass, cx } from '../ui';
 import { CountUp } from '../Motion';
 
@@ -22,8 +20,8 @@ export function ProgrammeExplorer({ programs }) {
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5" role="tablist" aria-label="Programmes">
-        {programs.map((p) => {
+      <div className="grid grid-cols-1 md:grid-cols-3 border-t border-slate-200" role="tablist" aria-label="Programmes">
+        {programs.map((p, i) => {
           const selected = p.id === active.id;
           return (
             <button
@@ -35,22 +33,30 @@ export function ProgrammeExplorer({ programs }) {
               aria-controls="programme-panel"
               onClick={() => setActiveId(p.id)}
               className={cx(
-                'text-left rounded-lg border p-6 flex flex-col justify-between transition-colors',
-                selected ? cx('bg-white border-2', tone(p).border) : 'bg-white border-slate-200 hover:border-slate-400'
+                'group relative text-left pt-7 pb-6 md:px-7 flex flex-col justify-between border-b md:border-b-0 border-slate-200 transition-colors',
+                i > 0 && 'md:border-l',
+                i === 0 && 'md:pl-0'
               )}
             >
+              <span
+                aria-hidden="true"
+                className={cx(
+                  'absolute -top-px left-0 h-[3px] transition-all duration-300',
+                  i === 0 ? 'md:left-0' : 'md:left-7',
+                  selected ? 'w-16 bg-blue-700' : 'w-0 bg-slate-300 group-hover:w-8'
+                )}
+              />
               <span>
-                <span className={cx('flex items-center gap-2 text-sm font-semibold', tone(p).text)}>
-                  <span className={cx('w-2.5 h-2.5 rounded-full', tone(p).bg)} aria-hidden="true" />
-                  {p.since ? `Since ${p.since}` : 'Programme'}
-                </span>
-                <span className="block font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-slate-950 mt-3">{p.name}</span>
-                {p.tagline && <span className="block mt-2.5 text-sm text-slate-600 leading-relaxed">{p.tagline}</span>}
+                <span className="block text-sm text-slate-500 tabular-nums">{p.since ? `Since ${p.since}` : 'Programme'}</span>
+                <span className={cx('block font-display text-xl sm:text-[1.4rem] font-bold tracking-[-0.02em] mt-1.5 transition-colors', selected ? 'text-slate-950' : 'text-slate-700 group-hover:text-slate-950')}>{p.name}</span>
+                {p.tagline && <span className="block mt-2 text-sm text-slate-500 leading-relaxed max-w-xs">{p.tagline}</span>}
               </span>
               {p.stat && (
-                <span className="mt-6 pt-4 border-t border-slate-200 flex items-baseline justify-between gap-3">
-                  <span className={cx('font-display text-3xl font-bold tabular-nums', tone(p).text)}><CountUp value={p.stat.value} /></span>
-                  <span className="text-xs text-slate-500 text-right">{p.stat.label}</span>
+                <span className="mt-7 block">
+                  <span className={cx('block font-display text-4xl sm:text-[2.6rem] font-bold tracking-[-0.03em] tabular-nums leading-none transition-colors', 'text-slate-950')}>
+                    <CountUp value={p.stat.value} />
+                  </span>
+                  <span className="block mt-2 text-sm text-slate-500">{p.stat.label}</span>
                 </span>
               )}
             </button>
@@ -63,7 +69,7 @@ export function ProgrammeExplorer({ programs }) {
         role="tabpanel"
         aria-labelledby={`programme-tab-${active.id}`}
         key={active.id}
-        className="mt-6 bg-slate-50 rounded-lg border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch motion-safe:animate-[fadeUp_.22s_ease-out]"
+        className="mt-8 bg-slate-50 rounded-lg border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch motion-safe:animate-[fadeUp_.22s_ease-out]"
       >
         <Photo image={active.image} alt={active.name} sizes="(min-width: 1024px) 40vw, 100vw" className="lg:col-span-5 min-h-[260px] lg:min-h-[380px] border-b lg:border-b-0 lg:border-r border-slate-200">
           <div className="absolute inset-x-0 bottom-0 px-5 py-4 border-t border-slate-200 bg-white/95">
@@ -108,23 +114,44 @@ export function ProgrammeExplorer({ programs }) {
   );
 }
 
+/**
+ * Rows with the same title (a recurring activity, such as yearly camp
+ * outreach) are shown once, with each year's figure listed together.
+ */
+function groupRepeats(entries) {
+  const groups = [];
+  const byTitle = new Map();
+  for (const e of entries) {
+    const key = `${String(e.title || '').trim().toLowerCase()}|${e.program_key || ''}`;
+    const found = byTitle.get(key);
+    if (found && !e.is_milestone && !found.is_milestone) {
+      found.items.push(e);
+      continue;
+    }
+    const group = { ...e, items: [e] };
+    groups.push(group);
+    byTitle.set(key, group);
+  }
+  return groups;
+}
+
 /** Year-by-year record with programme filters. */
 export function TimelineFilter({ entries }) {
   const [filter, setFilter] = useState('all');
   const keys = Object.keys(PROGRAM_LABELS).filter((k) => entries.some((e) => e.program_key === k));
   const tabs = [
-    { value: 'all', label: 'All years', count: entries.length },
-    ...keys.map((k) => ({ value: k, label: PROGRAM_LABELS[k], count: entries.filter((e) => e.program_key === k).length })),
-    { value: 'milestones', label: 'Milestones', count: entries.filter((e) => e.is_milestone).length },
+    { value: 'all', label: 'All years' },
+    ...keys.map((k) => ({ value: k, label: PROGRAM_LABELS[k] })),
+    { value: 'milestones', label: 'Milestones' },
   ];
   const shown = useMemo(
-    () => entries.filter((e) => filter === 'all' || (filter === 'milestones' ? e.is_milestone : e.program_key === filter)),
+    () => groupRepeats(entries.filter((e) => filter === 'all' || (filter === 'milestones' ? e.is_milestone : e.program_key === filter))),
     [entries, filter]
   );
 
   return (
-    <>
-      <div className="flex items-center gap-1 p-1 bg-slate-200/75 border border-slate-200 rounded-lg w-fit max-w-full overflow-x-auto mb-8" role="group" aria-label="Filter the timeline">
+    <div className="max-w-3xl mx-auto">
+      <div className="flex items-center gap-x-6 gap-y-2 flex-wrap border-b border-slate-200 mb-10" role="group" aria-label="Filter the timeline">
         {tabs.map((t) => {
           const selected = filter === t.value;
           return (
@@ -134,42 +161,49 @@ export function TimelineFilter({ entries }) {
               aria-pressed={selected}
               onClick={() => setFilter(t.value)}
               className={cx(
-                'px-3.5 py-2 rounded-md text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 border',
-                selected ? 'bg-white text-slate-950 border-slate-200/80 font-semibold' : 'text-slate-600 hover:text-slate-950 border-transparent font-medium'
+                '-mb-px py-3 text-sm border-b-2 transition-colors whitespace-nowrap',
+                selected ? 'border-blue-700 text-slate-950 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-950 font-medium'
               )}
             >
-              <span>{t.label}</span>
-              <span className={cx('text-xs tabular-nums', selected ? 'text-blue-700 font-semibold' : 'text-slate-400')}>{t.count}</span>
+              {t.label}
             </button>
           );
         })}
       </div>
 
-      <ol className="border-y border-slate-200 divide-y divide-slate-200">
-        {shown.map((e) => (
-          <li key={e.id} className="py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center hover:bg-white transition-colors px-3 -mx-3">
-            <div className="md:col-span-2 flex md:flex-col items-baseline md:items-start gap-3 md:gap-0.5">
-              <span className={cx('font-display text-2xl sm:text-[1.75rem] font-bold tabular-nums', e.program_key ? tone(e).text : 'text-slate-950')}>{e.year}</span>
-              {e.is_milestone && <span className="text-sm font-semibold text-slate-500">Milestone</span>}
-            </div>
-            <div className="md:col-span-7">
-              <h3 className="font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-slate-950 leading-snug">{e.title}</h3>
-              {(e.location || e.program_key) && (
-                <p className="mt-1.5 text-xs sm:text-sm text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
-                  {e.location && <span>{e.location}</span>}
-                  
-                  {e.program_key && <span className={cx('inline-flex items-center gap-1.5 font-semibold', tone(e).text)}><span className={cx('w-2 h-2 rounded-full', tone(e).bg)} aria-hidden="true" />{PROGRAM_LABELS[e.program_key]}</span>}
-                </p>
-              )}
-              {e.description && <p className="mt-2 text-sm text-slate-600 leading-relaxed whitespace-pre-line">{e.description}</p>}
-            </div>
-            <div className="md:col-span-3 md:text-right">
-              {e.numbers && <span className="text-xs sm:text-sm font-semibold text-blue-700 tabular-nums">{e.numbers}</span>}
-            </div>
-          </li>
-        ))}
+      <ol className="relative">
+        {shown.map((g, i) => {
+          const years = g.items.map((x) => x.year);
+          const last = i === shown.length - 1;
+          const meta = [g.location, g.program_key ? PROGRAM_LABELS[g.program_key] : null].filter(Boolean).join(', ');
+          return (
+            <li key={g.id} data-reveal className="grid grid-cols-[3.5rem_1.5rem_minmax(0,1fr)] sm:grid-cols-[5rem_2rem_minmax(0,1fr)] gap-x-2 sm:gap-x-3">
+              <span className="font-display text-lg sm:text-xl font-bold text-slate-950 tabular-nums text-right leading-7">{years[0]}</span>
+              <span className="relative flex justify-center" aria-hidden="true">
+                {!last && <span className="absolute top-3 -bottom-0 w-px bg-slate-200" />}
+                <span className={cx('relative mt-[9px] w-2.5 h-2.5 rounded-full', g.is_milestone ? 'bg-blue-700 ring-4 ring-blue-100' : 'bg-white border-2 border-slate-400')} />
+              </span>
+              <div className={cx(last ? 'pb-2' : 'pb-9')}>
+                <h3 className="font-display text-base sm:text-lg font-bold tracking-[-0.015em] text-slate-950 leading-7">{g.title}</h3>
+                {g.items.length > 1 ? (
+                  <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1">
+                    {g.items.map((x) => (
+                      <li key={x.id} className="text-sm tabular-nums">
+                        <span className="text-slate-500">{x.year}</span> <span className="font-semibold text-blue-700">{x.numbers || 'Held'}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  g.numbers && <p className="mt-0.5 text-sm font-semibold text-blue-700 tabular-nums">{g.numbers}</p>
+                )}
+                {meta && <p className="mt-1 text-sm text-slate-500">{meta}</p>}
+                {g.items.length === 1 && g.description && <p className="mt-2 text-sm text-slate-600 leading-relaxed whitespace-pre-line">{g.description}</p>}
+              </div>
+            </li>
+          );
+        })}
       </ol>
-    </>
+    </div>
   );
 }
 

@@ -160,13 +160,9 @@ export function postProgramKey(item) {
 
 // Each programme has one of the logo's colours (see styles/site.css).
 // Full class names so Tailwind can find them.
-export const PROGRAM_TONES = {
-  healthcare: { text: 'text-leaf', bg: 'bg-leaf', soft: 'bg-leaf-soft', border: 'border-leaf' },
-  eye_operations: { text: 'text-sky', bg: 'bg-sky', soft: 'bg-sky-soft', border: 'border-sky' },
-  relief_welfare: { text: 'text-clay', bg: 'bg-clay', soft: 'bg-clay-soft', border: 'border-clay' },
-};
-const DEFAULT_TONE = { text: 'text-blue-700', bg: 'bg-blue-700', soft: 'bg-blue-50', border: 'border-blue-700' };
+// One accent for every programme: they are told apart by name, not colour.
+const PROGRAM_TONE = { text: 'text-blue-700', bg: 'bg-blue-700', soft: 'bg-blue-50', border: 'border-blue-700' };
 
-export function programTone(key) {
-  return PROGRAM_TONES[key] || DEFAULT_TONE;
+export function programTone() {
+  return PROGRAM_TONE;
 }

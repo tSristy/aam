@@ -105,7 +105,7 @@ export default function OurWorkPage({ site, heroImage }) {
       {timeline.length > 0 && (
         <section id="timeline" className="bg-slate-50 border-b border-slate-200">
           <Container className="py-16 sm:py-20">
-            <SectionHeader eyebrow={`From ${founded} to today`} title="Our work so far" aside="What we have done, year by year." className="pb-6" />
+            <SectionHeader eyebrow={`From ${founded} to today`} title="Our work so far" aside="What we have done, year by year." className="pb-10" />
             <TimelineFilter entries={timeline} />
           </Container>
         </section>
