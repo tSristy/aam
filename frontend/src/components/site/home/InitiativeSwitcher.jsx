@@ -30,7 +30,7 @@ export default function InitiativeSwitcher({ items }) {
               onClick={() => setActiveId(item.id)}
               className={cx('text-left py-6 px-5 border-b border-white/15 transition-colors flex items-start gap-4', selected ? 'bg-white/[0.08]' : 'hover:bg-white/[0.04]')}
             >
-              <span className={cx('w-10 h-10 rounded-md flex items-center justify-center shrink-0 transition-colors', selected ? 'bg-blue-400 text-navy-950' : 'bg-white/10 text-blue-300')}>
+              <span className={cx('w-10 h-10 rounded-md flex items-center justify-center shrink-0 transition-colors', selected ? 'bg-white text-blue-700' : 'bg-white/10 text-blue-300')}>
                 <Icon className="w-5 h-5" aria-hidden="true" />
               </span>
               <span className="min-w-0">

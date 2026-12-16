@@ -22,7 +22,7 @@ export function Eyebrow({ children, dark = false, className }) {
 /** Section header: eyebrow + title on the left, optional text/action on the right. */
 export function SectionHeader({ eyebrow, title, aside, dark = false, as: Heading = 'h2', id, className, rule = false }) {
   return (
-    <div className={cx('flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8', rule && 'border-b border-slate-200 mb-8 sm:mb-10', className)}>
+    <div data-reveal className={cx('flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8', rule && 'border-b border-slate-200 mb-8 sm:mb-10', className)}>
       <div className="max-w-2xl">
         <Heading id={id} className={cx('font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] mt-2', dark ? 'text-white' : 'text-slate-950')}>
           {title}
@@ -49,7 +49,8 @@ const BUTTON_BASE = 'inline-flex items-center justify-center gap-2 rounded-md te
 const BUTTON_SIZES = { md: 'px-5 py-3', sm: 'px-4 py-2.5', xs: 'px-3.5 py-2 text-xs' };
 export const BUTTON_VARIANTS = {
   primary: 'bg-blue-700 hover:bg-blue-800 text-white',
-  bright: 'bg-blue-400 hover:bg-blue-300 text-navy-950',
+  bright: 'bg-blue-600 hover:bg-blue-500 text-white',
+  donate: 'bg-leaf hover:bg-leaf-dark text-white',
   dark: 'bg-slate-950 hover:bg-blue-800 text-white',
   outline: 'border border-slate-300 bg-white hover:bg-slate-50 text-slate-900',
   white: 'bg-white hover:bg-blue-50 text-slate-950',

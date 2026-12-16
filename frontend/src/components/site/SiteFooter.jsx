@@ -24,7 +24,7 @@ export default function SiteFooter({ settings = {}, programs = [] }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-navy-950 text-slate-300 border-t border-white/10">
+    <footer className="bg-slate-950 text-slate-300 border-t border-white/10">
       <Container className="py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
@@ -55,7 +55,7 @@ export default function SiteFooter({ settings = {}, programs = [] }) {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-xs font-semibold text-blue-400 font-sans">Quick links</h2>
+            <h2 className="text-sm font-semibold text-white font-sans">Quick links</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
               {QUICK_LINKS.map(([label, href]) => (
                 <li key={href}>
@@ -68,7 +68,7 @@ export default function SiteFooter({ settings = {}, programs = [] }) {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="text-xs font-semibold text-blue-400 font-sans">Programmes</h2>
+            <h2 className="text-sm font-semibold text-white font-sans">Programmes</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {programs.map((p) => (
                 <li key={p.slug}>
@@ -81,7 +81,7 @@ export default function SiteFooter({ settings = {}, programs = [] }) {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-xs font-semibold text-blue-400 font-sans">Reach us</h2>
+            <h2 className="text-sm font-semibold text-white font-sans">Reach us</h2>
             <ul className="mt-4 space-y-3 text-sm text-slate-400">
               {offices[0] && (
                 <li className="flex items-start gap-2.5">

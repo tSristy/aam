@@ -7,6 +7,7 @@ import { PROGRAM_LABELS, programTone } from '@/lib/site-data';
 
 const tone = (p) => programTone(p.program_key);
 import { Photo, buttonClass, cx } from '../ui';
+import { CountUp } from '../Motion';
 
 /**
  * Programme cards; choosing one shows its details below.
@@ -48,7 +49,7 @@ export function ProgrammeExplorer({ programs }) {
               </span>
               {p.stat && (
                 <span className="mt-6 pt-4 border-t border-slate-200 flex items-baseline justify-between gap-3">
-                  <span className={cx('font-display text-3xl font-bold tabular-nums', tone(p).text)}>{p.stat.value}</span>
+                  <span className={cx('font-display text-3xl font-bold tabular-nums', tone(p).text)}><CountUp value={p.stat.value} /></span>
                   <span className="text-xs text-slate-500 text-right">{p.stat.label}</span>
                 </span>
               )}

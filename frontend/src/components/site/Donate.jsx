@@ -23,11 +23,11 @@ export function DonateProvider({ phone, registration, children }) {
   );
 }
 
-/** A button that opens the donation popup. */
-export function DonateButton({ variant = 'primary', size = 'md', className, children = 'Donate', icon = true }) {
+/** A button that opens the donation popup. Always green, wherever it is. */
+export function DonateButton({ size = 'md', className, children = 'Donate', icon = true }) {
   const { open } = useDonate();
   return (
-    <button type="button" onClick={open} className={buttonClass(variant, size, className)}>
+    <button type="button" onClick={open} className={buttonClass('donate', size, className)}>
       {icon && <HeartHandshake className="w-4 h-4 shrink-0" aria-hidden="true" />}
       <span>{children}</span>
     </button>

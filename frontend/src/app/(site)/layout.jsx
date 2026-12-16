@@ -1,8 +1,10 @@
-import '@fontsource-variable/anek-bangla/wdth.css';
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/plus-jakarta-sans';
 import '@/styles/site.css';
 import SiteHeader from '@/components/site/SiteHeader';
 import SiteFooter from '@/components/site/SiteFooter';
 import { DonateProvider } from '@/components/site/Donate';
+import { ScrollReveal } from '@/components/site/Motion';
 import { getSite } from '@/lib/api-server';
 import { splitRegistration } from '@/lib/site-data';
 
@@ -19,6 +21,7 @@ export default async function SiteLayout({ children }) {
           {children}
         </main>
         <SiteFooter settings={settings} programs={programLinks} />
+        <ScrollReveal />
       </DonateProvider>
     </div>
   );

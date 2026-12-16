@@ -3,6 +3,7 @@ import { CalendarCheck, CalendarDays, Droplets, GraduationCap, MapPin, MoonStar,
 import { DonateButton } from '../Donate';
 import { ButtonLink, Container, Eyebrow, Photo, SectionHeader, TextLink } from '../ui';
 import InitiativeSwitcher from './InitiativeSwitcher';
+import { CountUp } from '../Motion';
 import { PostMeta } from '../content/Cards';
 import {
   PROGRAM_LINKS,
@@ -68,18 +69,18 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
     <>
       {/* 1. Hero: full-width photo, then the next free camp right under it */}
       <section className="relative isolate overflow-hidden bg-navy-900 text-white">
-        <Photo image={images.banner} alt="" priority dark sizes="100vw" className="!absolute inset-0 -z-10" />
+        <Photo image={images.banner} alt="" priority dark sizes="100vw" className="!absolute inset-0 -z-10 animate-settle" />
         {/* Ink wash keeps the text readable on any photo. */}
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/90 via-navy-900/60 to-transparent" aria-hidden="true" />
-        <Container className="min-h-[30rem] sm:min-h-[34rem] lg:min-h-[38rem] flex items-end pt-16 pb-14 sm:pb-16">
+        <Container className="min-h-[32rem] sm:min-h-[36rem] lg:min-h-[40rem] flex items-end pt-28 pb-14 sm:pb-16">
           <div className="max-w-3xl">
-            <h1 className="font-display text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[0.98] tracking-[-0.02em] text-white">
+            <h1 className="font-display text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white animate-rise">
               Amzad Ali Memorial Foundation
             </h1>
-            <p className="mt-5 text-lg sm:text-xl text-white/90 leading-snug max-w-xl">
+            <p className="mt-5 text-lg sm:text-xl text-white/90 leading-snug max-w-xl animate-rise [animation-delay:150ms]">
               Serving humanity with compassion and dedication. Empowering society through education, health and development.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3 animate-rise [animation-delay:300ms]">
               <DonateButton variant="bright" />
               <ButtonLink href="/about" variant="ghostDark" className="bg-navy-950/30 backdrop-blur-sm">
                 Our story
@@ -129,7 +130,7 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
               </TextLink>
             </div>
 
-            <Link href={newsHref(lead)} className="group py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border-b border-slate-200">
+            <Link data-reveal href={newsHref(lead)} className="group py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border-b border-slate-200">
               <Photo image={lead.images?.[0]} alt={lead.title} className="lg:col-span-6 rounded-lg aspect-[16/10]" />
               <div className="lg:col-span-6">
                 <PostMeta item={lead} />
@@ -174,7 +175,7 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
         <Container className="py-16 sm:py-20">
           <SectionHeader eyebrow="Direct community support" title="Welfare Activities" aside="Working together to build a stronger, more compassionate community." rule />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div data-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <Photo image={images.eyeCare} alt="Eye care support for visually impaired people" className="lg:col-span-5 rounded-lg aspect-[4/3]" />
             <div className="lg:col-span-7">
               <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-slate-950">Support for Visually Impaired Individuals</h3>
@@ -200,7 +201,7 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
             </div>
           </div>
 
-          <div className="mt-16 pt-12 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
+          <div data-reveal className="mt-16 pt-12 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
             {[
               { title: events.flood_relief?.title || 'Flood and Disaster Relief Food Distribution', image: images.floodRelief, event: events.flood_relief, stat: findStat(stats, 'relief_families'), statLabel: 'Families helped' },
               { title: events.winter_clothing?.title || 'Winter Clothing Distribution', image: images.winterClothing, event: events.winter_clothing, stat: findStat(stats, 'relief_last_year'), statLabel: 'Families last year' },
@@ -221,7 +222,7 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
                   </div>
                   {card.stat && (
                     <div className="text-right shrink-0">
-                      <div className="font-display text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums">{statValue(card.stat)}</div>
+                      <CountUp value={statValue(card.stat)} className="block font-display text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums" />
                       <div className="text-xs text-slate-500 mt-0.5">{card.statLabel}</div>
                     </div>
                   )}
@@ -246,7 +247,7 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
               <DonateButton variant="primary" size="sm" className="mt-5" />
             </div>
           </div>
-          <ul className="pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10">
+          <ul data-reveal className="pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10">
             {PILLARS.map(({ title, text, Icon }) => (
               <li key={title}>
                 <Icon className="w-7 h-7 text-blue-700 mb-4" strokeWidth={1.75} aria-hidden="true" />
@@ -292,7 +293,7 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
 
           {moments.length > 0 && (
             <>
-              <div className="pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div data-reveal className="pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {moments.map((m) => (
                   <Link key={m.id} href={momentHref(m)} className="group flex flex-col">
                     <Photo image={m.images?.[0]} alt={m.title} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="rounded-lg aspect-[4/3]" />

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft, CalendarCheck, CalendarDays, CheckCircle2, MapPin, Users } from 'lucide-react';
 import { DonateButton } from '../Donate';
+import { CountUp } from '../Motion';
 import { ButtonLink, Container, Photo, SectionHeader, TextLink, cx } from '../ui';
 import { ArticleCard } from '../content/Cards';
 import { eventDateText, programTone, momentHref, postYear, programHref, statValue } from '@/lib/site-data';
@@ -71,7 +72,7 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
                   {headline && (
                     <div>
                       <span className="text-xs text-slate-500">So far</span>
-                      <div className={`font-display text-2xl sm:text-3xl font-bold ${tone.text} tabular-nums mt-0.5`}>{statValue(headline)}</div>
+                      <div className={`font-display text-2xl sm:text-3xl font-bold ${tone.text} tabular-nums mt-0.5`}><CountUp value={statValue(headline)} /></div>
                       <div className="text-xs font-medium text-slate-700 mt-0.5">{headline.label}</div>
                     </div>
                   )}
@@ -213,7 +214,7 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
       {(areas.length > 0 || moments.length > 0 || extraPhotos.length > 0) && (
         <section className="bg-white border-b border-slate-200">
           <Container className="py-16 sm:py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div data-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {areas.length > 0 && (
                 <div className={moments.length || extraPhotos.length ? 'lg:col-span-5' : 'lg:col-span-12'}>
                   <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-slate-950 mt-2">Districts &amp; areas served</h2>

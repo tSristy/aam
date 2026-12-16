@@ -1,5 +1,6 @@
 import { BookOpen, MapPin, ShieldCheck } from 'lucide-react';
 import { PreFooter } from '../SiteFooter';
+import { CountUp } from '../Motion';
 import { ButtonLink, Container, Eyebrow, Photo, PhotoCaption, SectionHeader } from '../ui';
 import { MilestoneSwitcher, TeamDirectory } from './AboutWidgets';
 import { areaCounts, findStat, splitAuthority, splitRegistration, statValue, yearsOfService } from '@/lib/site-data';
@@ -12,12 +13,12 @@ function RegistrationSeal({ number }) {
   if (!short) return null;
   return (
     <svg viewBox="0 0 80 80" fill="none" className="w-16 h-16 shrink-0" role="img" aria-label={`Registration number ${short}`}>
-      <circle cx="40" cy="40" r="37" stroke="#1B368B" strokeWidth="1.25" strokeDasharray="3 2" />
-      <circle cx="40" cy="40" r="30" stroke="#1E3A8A" strokeWidth="1.25" />
+      <circle cx="40" cy="40" r="37" stroke="#1D4ED8" strokeWidth="1.25" strokeDasharray="3 2" />
+      <circle cx="40" cy="40" r="30" stroke="#1D4ED8" strokeWidth="1.25" />
       <text x="40" y="37" textAnchor="middle" fill="#090D16" fontSize="8.5" fontWeight="600" fontFamily="var(--font-mono)">
         REG. NO.
       </text>
-      <text x="40" y="49" textAnchor="middle" fill="#1B368B" fontSize="10" fontWeight="700" fontFamily="var(--font-mono)">
+      <text x="40" y="49" textAnchor="middle" fill="#1D4ED8" fontSize="10" fontWeight="700" fontFamily="var(--font-mono)">
         {short}
       </text>
     </svg>
@@ -62,7 +63,7 @@ export default function AboutPage({ site, images }) {
     { value: founded, label: 'Year established', note: 'Village Imadpur, Phulpur' },
     registeredYear && { value: registeredYear, label: 'Government registered', note: 'Department of Social Services' },
     districts > 0 && { value: districts, label: 'Districts served', note: districtNames },
-    patients && { value: statValue(patients), label: patients.label, note: 'Free consultations and medicine' },
+    patients && { value: statValue(patients), label: patients.label, note: 'Free consultations and medicine', count: true },
   ].filter(Boolean);
 
   const pillars = [
@@ -101,7 +102,7 @@ export default function AboutPage({ site, images }) {
             {ledger.map((item) => (
               <div key={item.label} className="flex flex-col">
                 <dt className="text-sm font-semibold text-slate-800 mt-1 order-2">{item.label}</dt>
-                <dd className="font-display text-3xl sm:text-4xl font-bold text-slate-950 tabular-nums tracking-tight order-1">{item.value}</dd>
+                <dd className="font-display text-3xl sm:text-4xl font-bold text-slate-950 tabular-nums tracking-tight order-1">{item.count ? <CountUp value={item.value} /> : item.value}</dd>
                 {item.note && <dd className="text-xs text-slate-500 mt-0.5 order-3">{item.note}</dd>}
               </div>
             ))}
@@ -112,7 +113,7 @@ export default function AboutPage({ site, images }) {
       {/* Story + memorial */}
       <section id="story" className="bg-white border-b border-slate-200">
         <Container className="py-16 sm:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div data-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-7 bg-slate-50 rounded-lg border border-slate-200 p-6 sm:p-8 flex flex-col justify-between gap-8">
               <div>
                 <Eyebrow>Founded {founded}</Eyebrow>
@@ -187,7 +188,7 @@ export default function AboutPage({ site, images }) {
       {/* Registration + publication */}
       <section id="credentials" className="bg-slate-50 border-b border-slate-200">
         <Container className="py-16 sm:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div data-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {s.registration?.number && (
               <div className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-6 sm:p-8 flex flex-col justify-between">
                 <div>

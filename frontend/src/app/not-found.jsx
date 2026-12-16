@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import '@fontsource-variable/anek-bangla/wdth.css';
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/plus-jakarta-sans';
 import '@/styles/site.css';
 import { LogoMark, buttonClass } from '@/components/site/ui';
 

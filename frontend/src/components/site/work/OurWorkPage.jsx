@@ -1,5 +1,6 @@
 import { CalendarCheck } from 'lucide-react';
 import { DonateButton } from '../Donate';
+import { CountUp } from '../Motion';
 import { ButtonLink, Container, Photo, PhotoCaption, SectionHeader } from '../ui';
 import { DistrictExplorer, ProgrammeExplorer, TimelineFilter } from './OurWorkWidgets';
 import { PROGRAM_LABELS, areaCounts, featuredStats, programHref, programStat, statValue, yearsOfService } from '@/lib/site-data';
@@ -76,11 +77,11 @@ export default function OurWorkPage({ site, heroImage }) {
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
                 <span className="font-display text-base font-semibold text-slate-800">{years} years, in numbers</span>
               </div>
-              <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-6">
+              <dl data-reveal className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-6">
                 {stats.map((stat) => (
                   <div key={stat.id} className="flex flex-col">
                     <dt className="text-sm font-semibold text-slate-800 mt-1 order-2">{stat.label}</dt>
-                    <dd className="font-display text-3xl sm:text-[2.1rem] font-bold text-slate-950 tabular-nums tracking-tight order-1">{statValue(stat)}</dd>
+                    <dd className="font-display text-3xl sm:text-[2.1rem] font-bold text-slate-950 tabular-nums tracking-tight order-1"><CountUp value={statValue(stat)} /></dd>
                     {stat.program_key && <dd className="text-xs text-slate-500 mt-0.5 leading-snug order-3">{PROGRAM_LABELS[stat.program_key]}</dd>}
                   </div>
                 ))}

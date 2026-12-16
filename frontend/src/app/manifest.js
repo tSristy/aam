@@ -8,7 +8,7 @@ export default function manifest() {
     lang: 'en',
     display: 'standalone',
     background_color: '#ffffff',
-    theme_color: '#1B368B',
+    theme_color: '#1D4ED8',
     icons: [
       { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
