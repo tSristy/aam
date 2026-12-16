@@ -1,0 +1,6 @@
+
+# Update patches sent by email/chat (not part of the code)
+/patches/
+
+# Unzipped update folders
+/update-*/
