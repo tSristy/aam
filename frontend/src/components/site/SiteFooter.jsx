@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { ArrowUpRight, CalendarCheck, Mail, MapPin, Phone } from 'lucide-react';
+import { CalendarCheck, Mail, MapPin, Phone } from 'lucide-react';
 import { DonateButton } from './Donate';
-import { ButtonLink, Container, Eyebrow, SectionHeader } from './ui';
+import { ButtonLink, Container, SectionHeader } from './ui';
 
 const QUICK_LINKS = [
   ['Home', '/'],
@@ -24,7 +24,7 @@ export default function SiteFooter({ settings = {}, programs = [] }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-white/10">
+    <footer className="bg-navy-950 text-slate-300 border-t border-white/10">
       <Container className="py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
@@ -47,7 +47,6 @@ export default function SiteFooter({ settings = {}, programs = [] }) {
                   <li key={key}>
                     <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-slate-400 hover:text-white">
                       {SOCIAL_LABELS[key] || key}
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </li>
                 ))}
@@ -56,7 +55,7 @@ export default function SiteFooter({ settings = {}, programs = [] }) {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-blue-400 font-sans">Quick links</h2>
+            <h2 className="text-xs font-semibold text-blue-400 font-sans">Quick links</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
               {QUICK_LINKS.map(([label, href]) => (
                 <li key={href}>
@@ -69,7 +68,7 @@ export default function SiteFooter({ settings = {}, programs = [] }) {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-blue-400 font-sans">Programmes</h2>
+            <h2 className="text-xs font-semibold text-blue-400 font-sans">Programmes</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {programs.map((p) => (
                 <li key={p.slug}>
@@ -82,7 +81,7 @@ export default function SiteFooter({ settings = {}, programs = [] }) {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-blue-400 font-sans">Reach us</h2>
+            <h2 className="text-xs font-semibold text-blue-400 font-sans">Reach us</h2>
             <ul className="mt-4 space-y-3 text-sm text-slate-400">
               {offices[0] && (
                 <li className="flex items-start gap-2.5">
@@ -93,7 +92,7 @@ export default function SiteFooter({ settings = {}, programs = [] }) {
               {settings.phone && (
                 <li className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 shrink-0 text-blue-400" aria-hidden="true" />
-                  <a href={`tel:${settings.phone}`} className="font-mono hover:text-white transition-colors tabular-nums">
+                  <a href={`tel:${settings.phone}`} className="hover:text-white transition-colors tabular-nums">
                     {settings.phone}
                   </a>
                 </li>
@@ -158,7 +157,6 @@ export function PreFooter({ partners = [], futureVision }) {
         <Container className="py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <Eyebrow dark>Looking ahead</Eyebrow>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-[-0.03em] text-white mt-2 leading-tight">
                 Building for the next generation
               </h2>
@@ -167,7 +165,6 @@ export function PreFooter({ partners = [], futureVision }) {
             <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
               <ButtonLink href="/our-work" variant="white">
                 <span>See our work</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </ButtonLink>
               <DonateButton variant="bright" icon={false} />
               <ButtonLink href="/volunteer" variant="ghostDark">Volunteer</ButtonLink>

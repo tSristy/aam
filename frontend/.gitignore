@@ -24,3 +24,6 @@ pnpm-debug.log*
 .DS_Store
 .vscode/
 .idea/
+
+# Upload folder made by npm run build:cpanel
+/deploy/

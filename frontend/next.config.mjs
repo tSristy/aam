@@ -7,6 +7,9 @@ const backendOrigin = (process.env.BACKEND_ORIGIN || apiBaseUrl.replace(/\/api\/
 
 const nextConfig = {
   reactStrictMode: true,
+  // Self-contained server in .next/standalone (small upload, no npm install
+  // needed on the host). See docs/DEPLOY_NAMECHEAP.md.
+  output: 'standalone',
   poweredByHeader: false,
   compress: true,
 

@@ -83,7 +83,7 @@ export default function AppointmentForm({ departments = [] }) {
           <p>Thank you{result.name ? `, ${result.name}` : ''}. Please keep this Patient ID and bring it with you.</p>
           <div className="mt-4 rounded-md bg-white border border-blue-200 p-4">
             <p className="text-xs text-slate-500">Patient ID</p>
-            <p className="font-mono text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums tracking-wide">{result.patient_id}</p>
+            <p className="text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums tracking-wide">{result.patient_id}</p>
             <p className="mt-1 text-sm font-medium text-slate-800">{result.department}</p>
             <p className="text-xs text-slate-500">Registered {formatDateTime(result.registered_at)}</p>
           </div>

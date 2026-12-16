@@ -16,7 +16,7 @@ function Hero({ eyebrow, title, lead, aside, children }) {
       <Container className="pt-10 pb-10 sm:pt-14 sm:pb-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.06em] text-blue-700">{eyebrow}</p>
+            <p className="text-xs sm:text-[13px] font-semibold text-blue-700">{eyebrow}</p>
             <h1 className="font-display text-[clamp(2.2rem,4vw,3.5rem)] font-bold tracking-[-0.035em] leading-[1.06] text-slate-950 mt-2">{title}</h1>
             {lead && <p className="text-base text-slate-600 leading-relaxed max-w-2xl mt-3">{lead}</p>}
           </div>
@@ -39,7 +39,7 @@ export function NewsListPage({ items = [], meta, topic, error }) {
   return (
     <>
       <Hero
-        eyebrow="Updates from the foundation · Mymensingh"
+        eyebrow=""
         title="News & Articles"
         lead="Reports, programme news and notices from Amzad Ali Memorial Foundation."
         aside={<SegmentLinks label="News sections" items={NEWS_TABS('news')} />}
@@ -58,7 +58,7 @@ export function NewsListPage({ items = [], meta, topic, error }) {
           )}
           {lead && <FeaturedArticle item={lead} label={lead.is_top_news ? 'Top News' : 'Latest'} />}
           {rest.length > 0 && (
-            <div className={`${lead ? 'mt-8' : ''} grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6`}>
+            <div className={`${lead ? 'mt-8' : ''} grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12`}>
               {rest.map((item) => (
                 <ArticleCard key={item.id} item={item} />
               ))}
@@ -99,10 +99,10 @@ export function MomentsListPage({ items = [], meta, topic, error }) {
   return (
     <>
       <Hero
-        eyebrow="Photo stories from the field · Northern Mymensingh"
+        eyebrow=""
         title="Moments"
         lead="Photos from our health camps, eye operations, relief distributions and community events."
-        aside={meta?.total ? <span className="font-mono text-xs text-slate-500 tabular-nums">{meta.total} moments</span> : null}
+        aside={meta?.total ? <span className="text-xs text-slate-500 tabular-nums">{meta.total} moments</span> : null}
       >
         <SegmentLinks label="Filter by programme" items={topicLinks('/moments', topic)} className="mt-8" />
       </Hero>
@@ -116,7 +116,7 @@ export function MomentsListPage({ items = [], meta, topic, error }) {
               action={topic && <Link href="/moments" className={buttonClass('primary', 'sm')}>Show all moments</Link>}
             />
           )}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
             {items.map((item) => (
               <MomentCard key={item.id} item={item} />
             ))}

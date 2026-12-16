@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, CheckCircle2, MapPin, Users } from 'lucide-react';
-import { PROGRAM_LABELS } from '@/lib/site-data';
+import { CheckCircle2, MapPin, Users } from 'lucide-react';
+import { PROGRAM_LABELS, programTone } from '@/lib/site-data';
+
+const tone = (p) => programTone(p.program_key);
 import { Photo, buttonClass, cx } from '../ui';
 
 /**
@@ -20,7 +22,7 @@ export function ProgrammeExplorer({ programs }) {
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5" role="tablist" aria-label="Programmes">
-        {programs.map((p, idx) => {
+        {programs.map((p) => {
           const selected = p.id === active.id;
           return (
             <button
@@ -33,23 +35,20 @@ export function ProgrammeExplorer({ programs }) {
               onClick={() => setActiveId(p.id)}
               className={cx(
                 'text-left rounded-lg border p-6 flex flex-col justify-between transition-colors',
-                selected ? 'bg-slate-50 border-blue-700' : 'bg-white border-slate-200 hover:border-blue-400 hover:bg-slate-50/70'
+                selected ? cx('bg-white border-2', tone(p).border) : 'bg-white border-slate-200 hover:border-slate-400'
               )}
             >
               <span>
-                <span className="flex items-center justify-between gap-3 font-mono text-xs tabular-nums">
-                  <span className={selected ? 'text-blue-700 font-semibold' : 'text-slate-500'}>
-                    0{idx + 1}
-                    {p.since ? ` · Since ${p.since}` : ''}
-                  </span>
-                  <ArrowUpRight className={cx('w-4 h-4 shrink-0', selected ? 'text-blue-700' : 'text-slate-400')} aria-hidden="true" />
+                <span className={cx('flex items-center gap-2 text-sm font-semibold', tone(p).text)}>
+                  <span className={cx('w-2.5 h-2.5 rounded-full', tone(p).bg)} aria-hidden="true" />
+                  {p.since ? `Since ${p.since}` : 'Programme'}
                 </span>
                 <span className="block font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-slate-950 mt-3">{p.name}</span>
                 {p.tagline && <span className="block mt-2.5 text-sm text-slate-600 leading-relaxed">{p.tagline}</span>}
               </span>
               {p.stat && (
                 <span className="mt-6 pt-4 border-t border-slate-200 flex items-baseline justify-between gap-3">
-                  <span className="font-display text-2xl font-bold text-blue-700 tabular-nums">{p.stat.value}</span>
+                  <span className={cx('font-display text-3xl font-bold tabular-nums', tone(p).text)}>{p.stat.value}</span>
                   <span className="text-xs text-slate-500 text-right">{p.stat.label}</span>
                 </span>
               )}
@@ -67,7 +66,7 @@ export function ProgrammeExplorer({ programs }) {
       >
         <Photo image={active.image} alt={active.name} sizes="(min-width: 1024px) 40vw, 100vw" className="lg:col-span-5 min-h-[260px] lg:min-h-[380px] border-b lg:border-b-0 lg:border-r border-slate-200">
           <div className="absolute inset-x-0 bottom-0 px-5 py-4 border-t border-slate-200 bg-white/95">
-            {active.since && <p className="font-mono text-xs text-blue-700 font-semibold tabular-nums">Since {active.since}</p>}
+            {active.since && <p className="text-xs text-blue-700 font-semibold tabular-nums">Since {active.since}</p>}
             {active.frequency && <p className="font-display text-base font-bold text-slate-950 mt-0.5">{active.frequency}</p>}
           </div>
         </Photo>
@@ -91,7 +90,6 @@ export function ProgrammeExplorer({ programs }) {
           <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center gap-2.5">
             <Link href={active.href} className={buttonClass('dark', 'sm')}>
               <span>Open programme page</span>
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </Link>
             {medical && (
               <Link href="/appointment" className={buttonClass('primary', 'sm')}>
@@ -140,7 +138,7 @@ export function TimelineFilter({ entries }) {
               )}
             >
               <span>{t.label}</span>
-              <span className={cx('font-mono text-xs tabular-nums', selected ? 'text-blue-700 font-semibold' : 'text-slate-400')}>{t.count}</span>
+              <span className={cx('text-xs tabular-nums', selected ? 'text-blue-700 font-semibold' : 'text-slate-400')}>{t.count}</span>
             </button>
           );
         })}
@@ -150,22 +148,22 @@ export function TimelineFilter({ entries }) {
         {shown.map((e) => (
           <li key={e.id} className="py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center hover:bg-white transition-colors px-3 -mx-3">
             <div className="md:col-span-2 flex md:flex-col items-baseline md:items-start gap-3 md:gap-0.5">
-              <span className="font-mono text-2xl sm:text-[1.75rem] font-bold text-slate-950 tabular-nums">{e.year}</span>
-              {e.is_milestone && <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-blue-700">Milestone</span>}
+              <span className={cx('font-display text-2xl sm:text-[1.75rem] font-bold tabular-nums', e.program_key ? tone(e).text : 'text-slate-950')}>{e.year}</span>
+              {e.is_milestone && <span className="text-sm font-semibold text-slate-500">Milestone</span>}
             </div>
             <div className="md:col-span-7">
               <h3 className="font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-slate-950 leading-snug">{e.title}</h3>
               {(e.location || e.program_key) && (
                 <p className="mt-1.5 text-xs sm:text-sm text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
                   {e.location && <span>{e.location}</span>}
-                  {e.location && e.program_key && <span aria-hidden="true">·</span>}
-                  {e.program_key && <span className="font-medium text-slate-700">{PROGRAM_LABELS[e.program_key]}</span>}
+                  
+                  {e.program_key && <span className={cx('inline-flex items-center gap-1.5 font-semibold', tone(e).text)}><span className={cx('w-2 h-2 rounded-full', tone(e).bg)} aria-hidden="true" />{PROGRAM_LABELS[e.program_key]}</span>}
                 </p>
               )}
               {e.description && <p className="mt-2 text-sm text-slate-600 leading-relaxed whitespace-pre-line">{e.description}</p>}
             </div>
             <div className="md:col-span-3 md:text-right">
-              {e.numbers && <span className="font-mono text-xs sm:text-sm font-semibold text-blue-700 tabular-nums">{e.numbers}</span>}
+              {e.numbers && <span className="text-xs sm:text-sm font-semibold text-blue-700 tabular-nums">{e.numbers}</span>}
             </div>
           </li>
         ))}
@@ -210,9 +208,9 @@ export function DistrictExplorer({ areas }) {
       <div className="lg:col-span-5 bg-navy-950 text-white rounded-lg p-6 sm:p-7 flex flex-col justify-between border border-slate-900">
         <div>
           <div className="flex items-center justify-between gap-4">
-            <span className="text-xs font-semibold tracking-[0.08em] uppercase text-blue-300">Where we work</span>
-            <span className="font-mono text-xs text-blue-200/75 tabular-nums">
-              {districts.length} districts · {totalPlaces} areas
+            <span className="text-xs font-semibold text-blue-300">Where we work</span>
+            <span className="text-xs text-blue-200/75 tabular-nums">
+              {districts.length} districts, {totalPlaces} areas
             </span>
           </div>
           <div className="mt-5 rounded-md bg-white/[0.04] border border-white/10 p-4">
@@ -266,12 +264,12 @@ export function DistrictExplorer({ areas }) {
               type="button"
               aria-pressed={on}
               onClick={() => setActiveKey(d.key)}
-              className={cx('text-left rounded-lg border p-6 flex flex-col justify-between transition-colors', on ? 'bg-slate-50 border-blue-700' : 'bg-slate-50/60 border-slate-200 hover:border-blue-400 hover:bg-slate-50')}
+              className={cx('text-left rounded-lg border p-6 flex flex-col justify-between transition-colors', on ? 'bg-slate-50 border-blue-700' : 'bg-slate-50/60 border-slate-200 hover:border-blue-500 hover:bg-slate-50')}
             >
               <span className="w-full">
                 <span className="flex items-baseline justify-between gap-2 pb-3 border-b border-slate-200">
                   <span className="font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-slate-950">{d.district}</span>
-                  <span className="font-mono text-xs text-blue-700 font-semibold tabular-nums shrink-0">{areaWord(d.places?.length || 0)}</span>
+                  <span className="text-xs text-blue-700 font-semibold tabular-nums shrink-0">{areaWord(d.places?.length || 0)}</span>
                 </span>
                 <span className="mt-3 block divide-y divide-slate-200/70">
                   {(d.places || []).map((p) => (

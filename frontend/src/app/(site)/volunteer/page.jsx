@@ -19,7 +19,7 @@ export default async function VolunteerPage() {
   const volunteers = findStat(site.stats, 'volunteers');
   return (
     <FormLayout
-      eyebrow={volunteers ? `${statValue(volunteers)} volunteers · Doctors, engineers & community leaders` : 'Volunteer with us'}
+      eyebrow={volunteers ? `${statValue(volunteers)} volunteers so far` : 'Volunteer with us'}
       title="Become a volunteer"
       lead="Volunteers help run our monthly health camps, eye operation drives and relief distributions. Register once and our team will contact you before the next activity."
       aside={

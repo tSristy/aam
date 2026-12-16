@@ -13,7 +13,7 @@ export function Container({ className, children, narrow = false }) {
 
 export function Eyebrow({ children, dark = false, className }) {
   return (
-    <p className={cx('text-xs font-semibold tracking-[0.08em] uppercase', dark ? 'text-blue-300' : 'text-blue-700', className)}>
+    <p className={cx('text-sm font-semibold', dark ? 'text-blue-300' : 'text-blue-700', className)}>
       {children}
     </p>
   );
@@ -24,7 +24,6 @@ export function SectionHeader({ eyebrow, title, aside, dark = false, as: Heading
   return (
     <div className={cx('flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8', rule && 'border-b border-slate-200 mb-8 sm:mb-10', className)}>
       <div className="max-w-2xl">
-        {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
         <Heading id={id} className={cx('font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] mt-2', dark ? 'text-white' : 'text-slate-950')}>
           {title}
         </Heading>
@@ -38,7 +37,7 @@ export function SectionHeader({ eyebrow, title, aside, dark = false, as: Heading
 export function PageIntro({ eyebrow, title, lead, children, className }) {
   return (
     <div className={cx('max-w-2xl', className)}>
-      {eyebrow && <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.06em] text-blue-700">{eyebrow}</p>}
+      {eyebrow && <p className="text-xs sm:text-[13px] font-semibold text-blue-700">{eyebrow}</p>}
       <h1 className="font-display text-[clamp(2.1rem,4vw,3.5rem)] font-bold tracking-[-0.035em] leading-[1.06] text-slate-950 mt-2">{title}</h1>
       {lead && <p className="text-base sm:text-lg text-slate-600 leading-relaxed mt-3">{lead}</p>}
       {children}
@@ -50,7 +49,7 @@ const BUTTON_BASE = 'inline-flex items-center justify-center gap-2 rounded-md te
 const BUTTON_SIZES = { md: 'px-5 py-3', sm: 'px-4 py-2.5', xs: 'px-3.5 py-2 text-xs' };
 export const BUTTON_VARIANTS = {
   primary: 'bg-blue-700 hover:bg-blue-800 text-white',
-  bright: 'bg-blue-600 hover:bg-blue-500 text-white',
+  bright: 'bg-blue-400 hover:bg-blue-300 text-navy-950',
   dark: 'bg-slate-950 hover:bg-blue-800 text-white',
   outline: 'border border-slate-300 bg-white hover:bg-slate-50 text-slate-900',
   white: 'bg-white hover:bg-blue-50 text-slate-950',
@@ -128,7 +127,7 @@ export function PhotoCaption({ label, title, meta }) {
         {label && <p className="text-xs font-semibold text-blue-700">{label}</p>}
         {title && <p className="font-display text-sm sm:text-base font-bold text-slate-950 truncate">{title}</p>}
       </div>
-      {meta && <span className="font-mono text-xs text-slate-500 tabular-nums shrink-0">{meta}</span>}
+      {meta && <span className="text-xs text-slate-500 tabular-nums shrink-0">{meta}</span>}
     </div>
   );
 }
@@ -149,7 +148,7 @@ export function SegmentLinks({ items, label, className, tone = 'light' }) {
           )}
         >
           <span>{item.label}</span>
-          {item.count !== undefined && <span className={cx('font-mono text-xs tabular-nums', item.active ? 'text-blue-700 font-semibold' : 'text-slate-400')}>{item.count}</span>}
+          {item.count !== undefined && <span className={cx('text-xs tabular-nums', item.active ? 'text-blue-700 font-semibold' : 'text-slate-400')}>{item.count}</span>}
         </Link>
       ))}
     </nav>
@@ -168,24 +167,24 @@ export function Pagination({ meta, basePath, params = {} }) {
   );
   return (
     <nav aria-label="Pages" className="mt-12 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-      <span className="text-xs text-slate-500 font-mono tabular-nums">
+      <span className="text-xs text-slate-500 tabular-nums">
         Page {meta.page} of {meta.total_pages}
       </span>
       <div className="flex items-center gap-1.5">
-        {meta.page > 1 && <Link href={href(meta.page - 1)} className={buttonClass('outline', 'xs')}>← Previous</Link>}
+        {meta.page > 1 && <Link href={href(meta.page - 1)} className={buttonClass('outline', 'xs')}>Previous</Link>}
         {pages.map((p, i) => (
           <span key={p} className="flex items-center gap-1.5">
             {i > 0 && pages[i - 1] !== p - 1 && <span className="text-slate-400 text-xs">…</span>}
             <Link
               href={href(p)}
               aria-current={p === meta.page ? 'page' : undefined}
-              className={cx('min-w-9 h-9 px-2 inline-flex items-center justify-center rounded-md text-xs font-semibold font-mono tabular-nums border', p === meta.page ? 'bg-slate-950 text-white border-slate-950' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50')}
+              className={cx('min-w-9 h-9 px-2 inline-flex items-center justify-center rounded-md text-xs font-semibold tabular-nums border', p === meta.page ? 'bg-slate-950 text-white border-slate-950' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50')}
             >
               {p}
             </Link>
           </span>
         ))}
-        {meta.page < meta.total_pages && <Link href={href(meta.page + 1)} className={buttonClass('outline', 'xs')}>Next →</Link>}
+        {meta.page < meta.total_pages && <Link href={href(meta.page + 1)} className={buttonClass('outline', 'xs')}>Next</Link>}
       </div>
     </nav>
   );

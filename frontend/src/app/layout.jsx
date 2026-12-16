@@ -21,11 +21,21 @@ export const metadata = {
     siteName: siteConfig.name,
     title: siteConfig.name,
     description: siteConfig.description,
+    images: [siteConfig.ogImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: siteConfig.name,
     description: siteConfig.description,
+    images: [siteConfig.ogImage.url],
+  },
+  // Google Search Console: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION to the code
+  // from the "HTML tag" method.
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }],
   },
   robots: {
     index: true,
@@ -48,7 +58,9 @@ const siteSchema = {
       '@id': `${siteConfig.url}/#organization`,
       name: siteConfig.name,
       url: siteConfig.url,
-      logo: `${siteConfig.url}/icon.svg`,
+      logo: `${siteConfig.url}/aamf-logo-full.png`,
+      image: `${siteConfig.url}/og-image.png`,
+      alternateName: ['AAMF', 'AAM Foundation', 'The Amzad Ali Memorial Foundation'],
       description: siteConfig.description,
       foundingDate: '2005',
       foundingLocation: {
@@ -65,7 +77,8 @@ const siteSchema = {
         postalCode: '2250',
         addressCountry: 'BD',
       },
-      areaServed: { '@type': 'Country', name: 'Bangladesh' },
+      areaServed: ['Mymensingh', 'Sherpur', 'Netrokona', 'Kishoreganj'].map((name) => ({ '@type': 'AdministrativeArea', name: `${name} District, Bangladesh` })),
+      knowsAbout: ['Free health camps', 'Free eye operations', 'Cataract surgery', 'Disaster relief', 'Winter clothing distribution'],
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'general inquiries',

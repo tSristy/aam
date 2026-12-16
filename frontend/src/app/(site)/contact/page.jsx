@@ -50,7 +50,7 @@ export default async function ContactPage() {
               <div className="bg-white rounded-lg border border-slate-200 p-6 space-y-5">
                 {offices.map((o, i) => (
                   <div key={o.address} className={i ? 'pt-4 border-t border-slate-200' : ''}>
-                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-blue-700">{o.label || 'Office'}</p>
+                    <p className="text-xs font-semibold text-blue-700">{o.label || 'Office'}</p>
                     <p className="mt-1.5 text-sm font-medium text-slate-950 flex items-start gap-2">
                       <MapPin className="w-4 h-4 shrink-0 text-blue-700 mt-0.5" aria-hidden="true" />
                       <span>{o.address}</span>
@@ -64,7 +64,7 @@ export default async function ContactPage() {
                 ))}
                 <div className="pt-4 border-t border-slate-200 space-y-3 text-sm">
                   {s.phone && (
-                    <a href={`tel:${s.phone}`} className="flex items-center gap-2.5 font-mono font-semibold text-slate-950 hover:text-blue-700 tabular-nums">
+                    <a href={`tel:${s.phone}`} className="flex items-center gap-2.5 font-semibold text-slate-950 hover:text-blue-700 tabular-nums">
                       <Phone className="w-4 h-4 text-blue-700 shrink-0" aria-hidden="true" />
                       <span>{s.phone}</span>
                     </a>
@@ -82,9 +82,9 @@ export default async function ContactPage() {
                       <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0" aria-hidden="true" />
                       <span>Registered with the {authority.primary.split(',')[0] || 'Department of Social Services'}</span>
                     </div>
-                    <div className="font-mono tabular-nums break-words">
+                    <div className="tabular-nums break-words">
                       {reg.primary}
-                      {s.registration?.date ? ` · ${formatDate(s.registration.date)}` : ''}
+                      {s.registration?.date ? `, ${formatDate(s.registration.date)}` : ''}
                     </div>
                   </div>
                 )}

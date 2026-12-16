@@ -1,8 +1,4 @@
-import '@fontsource-variable/outfit';
-import '@fontsource-variable/plus-jakarta-sans';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/600.css';
-import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource-variable/anek-bangla/wdth.css';
 import '@/styles/site.css';
 import SiteHeader from '@/components/site/SiteHeader';
 import SiteFooter from '@/components/site/SiteFooter';

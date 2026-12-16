@@ -144,5 +144,29 @@ export function isPastEventDate(value, now = new Date()) {
 export function eventDateText(event, { prefix = '' } = {}) {
   const date = longEventDate(event?.effective_date);
   if (!date) return 'Date to be announced';
-  return isPastEventDate(event.effective_date) ? `${date} (already held)` : `${prefix}${date}`;
+  return isPastEventDate(event.effective_date) ? 'Next date to be announced' : `${prefix}${date}`;
+}
+
+/** "Last held on Friday, 4 December 2026" once a date has passed, else ''. */
+export function lastHeldText(event) {
+  if (!event?.effective_date || !isPastEventDate(event.effective_date)) return '';
+  return `Last held on ${longEventDate(event.effective_date)}`;
+}
+
+/** Programme key of a post (its first programme placement), if any. */
+export function postProgramKey(item) {
+  return (item?.placements || []).find((p) => PROGRAM_LABELS[p]) || '';
+}
+
+// Each programme has one of the logo's colours (see styles/site.css).
+// Full class names so Tailwind can find them.
+export const PROGRAM_TONES = {
+  healthcare: { text: 'text-leaf', bg: 'bg-leaf', soft: 'bg-leaf-soft', border: 'border-leaf' },
+  eye_operations: { text: 'text-sky', bg: 'bg-sky', soft: 'bg-sky-soft', border: 'border-sky' },
+  relief_welfare: { text: 'text-clay', bg: 'bg-clay', soft: 'bg-clay-soft', border: 'border-clay' },
+};
+const DEFAULT_TONE = { text: 'text-blue-700', bg: 'bg-blue-700', soft: 'bg-blue-50', border: 'border-blue-700' };
+
+export function programTone(key) {
+  return PROGRAM_TONES[key] || DEFAULT_TONE;
 }

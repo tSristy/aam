@@ -27,7 +27,7 @@ export function FormAside({ image, imageAlt, settings = {}, event, eventLabel = 
       <div className="bg-white rounded-lg border border-slate-200 p-6 space-y-4">
         {event && (
           <div className="pb-4 border-b border-slate-200">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-blue-700">{eventLabel}</p>
+            <p className="text-xs font-semibold text-blue-700">{eventLabel}</p>
             <p className="mt-1.5 font-display text-base font-bold text-slate-950">{event.title}</p>
             <p className="mt-1 text-sm text-slate-600 flex items-start gap-2">
               <CalendarDays className="w-4 h-4 shrink-0 text-blue-700 mt-0.5" aria-hidden="true" />
@@ -41,7 +41,7 @@ export function FormAside({ image, imageAlt, settings = {}, event, eventLabel = 
             )}
           </div>
         )}
-        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-blue-700">Our offices</p>
+        <p className="text-xs font-semibold text-blue-700">Our offices</p>
         <div className="space-y-3 text-sm text-slate-600">
           {offices.map((o) => (
             <div key={o.address} className="flex items-start gap-2.5">
@@ -53,7 +53,7 @@ export function FormAside({ image, imageAlt, settings = {}, event, eventLabel = 
             </div>
           ))}
           {settings.phone && (
-            <a href={`tel:${settings.phone}`} className="flex items-center gap-2.5 pt-2 border-t border-slate-200 font-mono font-semibold text-slate-950 hover:text-blue-700 tabular-nums">
+            <a href={`tel:${settings.phone}`} className="flex items-center gap-2.5 pt-2 border-t border-slate-200 font-semibold text-slate-950 hover:text-blue-700 tabular-nums">
               <Phone className="w-4 h-4 shrink-0 text-blue-700" aria-hidden="true" />
               {settings.phone}
             </a>
@@ -69,7 +69,7 @@ export function FormAside({ image, imageAlt, settings = {}, event, eventLabel = 
           <div className="pt-3 border-t border-slate-200 flex flex-wrap gap-x-4 gap-y-2">
             {links.map((l) => (
               <Link key={l.href} href={l.href} className="text-xs font-semibold text-blue-700 hover:text-blue-800">
-                {l.label} →
+                {l.label}
               </Link>
             ))}
           </div>

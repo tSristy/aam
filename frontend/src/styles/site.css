@@ -7,15 +7,53 @@
 @source not "../admin";
 
 @theme {
-  --font-display: "Outfit Variable", "Outfit", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  /* One family for Bangla and English. Headlines use its wide setting. */
+  --font-display: "Anek Bangla Variable", "Anek Bangla", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Anek Bangla Variable", "Anek Bangla", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-sans);
 
-  /* Deep navy surfaces used by the dark bands. */
-  --color-navy-800: #0c213d;
-  --color-navy-850: #0a1d37;
-  --color-navy-900: #091e3a;
-  --color-navy-950: #061326;
+  /* Colours come from the foundation's logo. "blue" is the ink blue of the
+     logo lettering; 300/400 are the logo's yellow, used as the highlight on
+     dark sections. */
+  --color-blue-50: #eef2fb;
+  --color-blue-100: #dce4f6;
+  --color-blue-200: #b9c8ec;
+  --color-blue-300: #f6d55c;
+  --color-blue-400: #f2c318;
+  --color-blue-500: #2c4fae;
+  --color-blue-600: #22419c;
+  --color-blue-700: #1b368b;
+  --color-blue-800: #152b70;
+  --color-blue-900: #0f1f52;
+
+  /* Dark sections: deep ink. */
+  --color-navy-800: #182f73;
+  --color-navy-850: #132662;
+  --color-navy-900: #0f1f52;
+  --color-navy-950: #0b173e;
+
+  /* Neutrals lean slightly green, like the paddy-field tint of the
+     alternate sections. */
+  --color-slate-50: #f3f6f0;
+  --color-slate-100: #e9ede5;
+  --color-slate-200: #dde2d8;
+  --color-slate-300: #c6cdc3;
+  --color-slate-400: #8f978d;
+  --color-slate-500: #636b66;
+  --color-slate-600: #4b5350;
+  --color-slate-700: #39403f;
+  --color-slate-800: #262c2e;
+  --color-slate-900: #1a1f27;
+  --color-slate-950: #131826;
+
+  /* Programme colours (the logo's four people). */
+  --color-leaf: #2f8a3b;
+  --color-leaf-soft: #e6f3e5;
+  --color-sky: #1b5fb4;
+  --color-sky-soft: #e4eefa;
+  --color-clay: #c2551a;
+  --color-clay-soft: #fbeadf;
+  --color-sun: #f2c318;
 }
 
 @layer base {
@@ -26,12 +64,21 @@
     text-rendering: optimizeLegibility;
   }
 
+  body {
+    font-size: 1.0625rem;
+  }
+
   h1,
   h2,
   h3,
   .font-display {
     font-family: var(--font-display);
+    font-stretch: 112%;
     text-wrap: balance;
+  }
+
+  h1 {
+    font-stretch: 118%;
   }
 
   /* Anchored sections should not hide under the sticky header. */

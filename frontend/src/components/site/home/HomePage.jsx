@@ -1,25 +1,15 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CalendarCheck,
-  CalendarDays,
-  Droplets,
-  GraduationCap,
-  MapPin,
-  MoonStar,
-  Stethoscope,
-  Users,
-  Wallet,
-} from 'lucide-react';
+import { CalendarCheck, CalendarDays, Droplets, GraduationCap, MapPin, MoonStar, Users, Wallet } from 'lucide-react';
 import { DonateButton } from '../Donate';
 import { ButtonLink, Container, Eyebrow, Photo, SectionHeader, TextLink } from '../ui';
 import InitiativeSwitcher from './InitiativeSwitcher';
+import { PostMeta } from '../content/Cards';
 import {
   PROGRAM_LINKS,
   areaCounts,
   findStat,
   eventDateText,
+  lastHeldText,
   momentHref,
   newsHref,
   postCategory,
@@ -27,12 +17,6 @@ import {
   postYear,
   statValue,
 } from '@/lib/site-data';
-
-const QUICK_ACTIONS = [
-  { title: 'Appointment', text: 'Register a patient for our free medical consultation', href: '/appointment', Icon: CalendarCheck },
-  { title: 'Volunteer', text: 'Feel good about helping people in need', href: '/volunteer', Icon: Users },
-  { title: 'Join our program', text: 'See the next programme date and how to take part', href: '/#join-our-program', Icon: Stethoscope },
-];
 
 const PILLARS = [
   { title: 'Scholarship', text: 'We help funding the education of struggling children, ensuring they have a brighter future.', Icon: GraduationCap },
@@ -82,50 +66,52 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
 
   return (
     <>
-      {/* 1. Hero: full-width photo with the text on top */}
+      {/* 1. Hero: full-width photo, then the next free camp right under it */}
       <section className="relative isolate overflow-hidden bg-navy-900 text-white">
         <Photo image={images.banner} alt="" priority dark sizes="100vw" className="!absolute inset-0 -z-10" />
-        {/* Navy wash keeps the text readable on any photo. */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/95 via-navy-900/70 to-navy-900/10" aria-hidden="true" />
-        <div className="absolute inset-x-0 bottom-0 h-24 -z-10 bg-gradient-to-t from-navy-950/60 to-transparent" aria-hidden="true" />
-        <Container className="min-h-[30rem] sm:min-h-[34rem] lg:min-h-[38rem] flex items-center pt-14 pb-24 sm:pt-20 sm:pb-28">
-          <div className="max-w-2xl">
-            <p className="text-xs sm:text-[13px] font-semibold text-blue-300 tracking-[0.04em] uppercase">Serving Humanity with Compassion and Dedication</p>
-            <h1 className="font-display text-[clamp(2.5rem,5vw,4.4rem)] font-bold tracking-[-0.035em] leading-[1.04] text-white mt-3">
+        {/* Ink wash keeps the text readable on any photo. */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/90 via-navy-900/60 to-transparent" aria-hidden="true" />
+        <Container className="min-h-[30rem] sm:min-h-[34rem] lg:min-h-[38rem] flex items-end pt-16 pb-14 sm:pb-16">
+          <div className="max-w-3xl">
+            <h1 className="font-display text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[0.98] tracking-[-0.02em] text-white">
               Amzad Ali Memorial Foundation
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-blue-50/90 leading-relaxed max-w-xl">
-              Empowering society through Education, Health &amp; Development.
+            <p className="mt-5 text-lg sm:text-xl text-white/90 leading-snug max-w-xl">
+              Serving humanity with compassion and dedication. Empowering society through education, health and development.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <DonateButton variant="bright" />
               <ButtonLink href="/about" variant="ghostDark" className="bg-navy-950/30 backdrop-blur-sm">
-                <span>Our Story</span>
-                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                Our story
               </ButtonLink>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* 2. Quick actions */}
-      <section className="bg-white">
-        <Container className="pb-6">
-          <div className="-mt-10 sm:-mt-11 relative z-20 grid grid-cols-1 md:grid-cols-3 border border-slate-200 rounded-lg bg-white divide-y md:divide-y-0 md:divide-x divide-slate-200 shadow-sm overflow-hidden">
-            {QUICK_ACTIONS.map(({ title, text, href, Icon }, idx) => (
-              <Link key={title} href={href} className="group text-left p-6 sm:p-7 hover:bg-slate-50 transition-colors flex items-start justify-between gap-4">
-                <span>
-                  <span className="flex items-center gap-2 text-blue-700 mb-3">
-                    <span className="font-mono text-xs font-semibold tabular-nums">0{idx + 1}</span>
-                    <span aria-hidden="true">·</span>
-                    <Icon className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <span className="block font-display text-lg font-bold tracking-[-0.02em] text-slate-950 group-hover:text-blue-700 transition-colors">{title}</span>
-                  <span className="block mt-1 text-sm text-slate-600 leading-relaxed">{text}</span>
-                </span>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-700 shrink-0 mt-1 transition-colors" aria-hidden="true" />
-              </Link>
-            ))}
+      <section className="bg-white border-b border-slate-200" aria-label="Next free health camp">
+        <Container className="py-6 sm:py-7">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
+            <div className="flex items-start gap-4 flex-1 min-w-0">
+              <span className="mt-1.5 w-3 h-3 rounded-full bg-leaf shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <p className="text-sm text-leaf font-semibold">Next free health camp</p>
+                <p className="font-display text-xl sm:text-2xl font-bold text-slate-950 leading-tight">
+                  {eventDateText(joinProgram)}
+                  {joinProgram?.location ? <span className="font-normal text-slate-600">, {joinProgram.location}</span> : null}
+                </p>
+                {lastHeldText(joinProgram) && <p className="mt-0.5 text-sm text-slate-500">{lastHeldText(joinProgram)}</p>}
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <ButtonLink href="/appointment" size="sm">
+                <CalendarCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Book a free appointment</span>
+              </ButtonLink>
+              <ButtonLink href="/volunteer" variant="outline" size="sm">
+                Volunteer at the camp
+              </ButtonLink>
+            </div>
           </div>
         </Container>
       </section>
@@ -136,28 +122,21 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
           <Container className="py-16 sm:py-20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200">
               <div>
-                <Eyebrow>Latest from the Foundation</Eyebrow>
                 <h2 id="top-news-heading" className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-slate-950 mt-1.5">Top News</h2>
               </div>
               <TextLink href="/top-news">
                 <span>See more</span>
-                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </TextLink>
             </div>
 
             <Link href={newsHref(lead)} className="group py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border-b border-slate-200">
               <Photo image={lead.images?.[0]} alt={lead.title} className="lg:col-span-6 rounded-lg aspect-[16/10]" />
               <div className="lg:col-span-6">
-                <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-blue-700">
-                  <span>{postCategory(lead)}</span>
-                  <span aria-hidden="true">·</span>
-                  <time className="font-mono tabular-nums" dateTime={lead.published_at}>{postDate(lead)}</time>
-                </p>
+                <PostMeta item={lead} />
                 <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-slate-950 mt-2.5 group-hover:text-blue-700 transition-colors leading-tight">{lead.title}</h3>
                 {lead.excerpt && <p className="mt-3.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">{lead.excerpt}</p>}
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-950 group-hover:text-blue-700 transition-colors">
                   <span>Read article</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </span>
               </div>
             </Link>
@@ -167,17 +146,12 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
                 {rest.map((item) => (
                   <Link key={item.id} href={newsHref(item)} className="group py-5 md:py-0 md:px-7 md:first:pl-0 md:last:pr-0 flex flex-col justify-between gap-4">
                     <span>
-                      <span className="flex items-center gap-2 text-xs font-semibold text-blue-700">
-                        <span>{postCategory(item)}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono tabular-nums">{postDate(item)}</span>
-                      </span>
+                      <PostMeta item={item} />
                       <span className="block font-display text-lg font-bold tracking-[-0.02em] text-slate-950 mt-2 group-hover:text-blue-700 transition-colors leading-snug">{item.title}</span>
                       {item.excerpt && <span className="block mt-2 text-sm text-slate-600 leading-relaxed line-clamp-2">{item.excerpt}</span>}
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-800 group-hover:text-blue-700">
                       <span>Read more</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
                   </Link>
                 ))}
@@ -207,21 +181,20 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
               <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
                 Our community organises and funds eye care initiatives for underprivileged individuals suffering from vision problems.
               </p>
-              <ol className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
-                {EYE_CARE_POINTS.map(([title, detail], idx) => (
-                  <li key={title} className="py-5 grid grid-cols-12 gap-3 items-start">
-                    <span className="col-span-2 sm:col-span-1 font-mono text-xs font-semibold text-blue-700 pt-0.5 tabular-nums">0{idx + 1}</span>
-                    <span className="col-span-10 sm:col-span-11">
+              <ul className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+                {EYE_CARE_POINTS.map(([title, detail]) => (
+                  <li key={title} className="py-5 flex gap-4 items-start">
+                    <span className="mt-2 w-2.5 h-2.5 rounded-full bg-sky shrink-0" aria-hidden="true" />
+                    <span>
                       <span className="block font-display text-base font-bold text-slate-950">{title}</span>
                       <span className="block mt-1 text-sm text-slate-600 leading-relaxed">{detail}</span>
                     </span>
                   </li>
                 ))}
-              </ol>
+              </ul>
               <div className="mt-6">
                 <ButtonLink href={PROGRAM_LINKS.eye_operations} variant="dark" size="sm">
                   <span>Explore Free Eye Operations</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </ButtonLink>
               </div>
             </div>
@@ -244,7 +217,6 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
                     <EventLine event={card.event} />
                     <TextLink href={PROGRAM_LINKS.relief_welfare} className="mt-4">
                       <span>Learn more</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                     </TextLink>
                   </div>
                   {card.stat && (
@@ -265,7 +237,6 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
         <Container className="py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 border-b border-slate-200">
             <div className="lg:col-span-6">
-              <Eyebrow>Support &amp; solidarity</Eyebrow>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-slate-950 mt-2">Donation, Eid Zakat &amp; Collaboration</h2>
             </div>
             <div className="lg:col-span-6">
@@ -275,15 +246,10 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
               <DonateButton variant="primary" size="sm" className="mt-5" />
             </div>
           </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-slate-200 bg-white divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
-            {PILLARS.map(({ title, text, Icon }, idx) => (
-              <li key={title} className="p-6 sm:p-7">
-                <div className="flex items-center justify-between gap-3 mb-5">
-                  <span className="w-10 h-10 rounded-md bg-slate-50 border border-slate-200 text-blue-700 flex items-center justify-center">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </span>
-                  <span className="font-mono text-xs font-semibold text-slate-400 tabular-nums">0{idx + 1}</span>
-                </div>
+          <ul className="pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10">
+            {PILLARS.map(({ title, text, Icon }) => (
+              <li key={title}>
+                <Icon className="w-7 h-7 text-blue-700 mb-4" strokeWidth={1.75} aria-hidden="true" />
                 <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-slate-950">{title}</h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{text}</p>
               </li>
@@ -327,20 +293,11 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
           {moments.length > 0 && (
             <>
               <div className="pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {moments.map((m, idx) => (
+                {moments.map((m) => (
                   <Link key={m.id} href={momentHref(m)} className="group flex flex-col">
-                    <Photo image={m.images?.[0]} alt={m.title} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="rounded-lg aspect-[4/3] border border-slate-200 group-hover:border-blue-500 transition-colors" />
+                    <Photo image={m.images?.[0]} alt={m.title} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="rounded-lg aspect-[4/3]" />
                     <span className="mt-3.5 flex items-center gap-2 text-xs text-slate-500 min-w-0">
-                      <span className="font-mono text-blue-700 font-semibold tabular-nums shrink-0">
-                        0{idx + 1}
-                        {postYear(m) ? ` · ${postYear(m)}` : ''}
-                      </span>
-                      {m.location && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="truncate">{m.location}</span>
-                        </>
-                      )}
+                      <span className="truncate">{[m.location, postYear(m)].filter(Boolean).join(', ')}</span>
                     </span>
                     <span className="font-display text-base font-bold tracking-[-0.015em] text-slate-950 mt-1 group-hover:text-blue-700 transition-colors leading-snug">{m.title}</span>
                   </Link>
@@ -349,7 +306,6 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
               <div className="mt-10 pt-6 border-t border-slate-200 flex justify-end">
                 <TextLink href="/moments">
                   <span>View all {momentsTotal || ''} Moments</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </TextLink>
               </div>
             </>
@@ -371,7 +327,6 @@ export default function HomePage({ images, events = {}, topNews = [], moments = 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <ButtonLink href="/about" variant="white">
                   <span>Learn more about us</span>
-                  <ArrowRight className="w-4 h-4 shrink-0 text-blue-700" aria-hidden="true" />
                 </ButtonLink>
                 {teamCount > 0 && (
                   <ButtonLink href="/about#team" variant="ghostDark">

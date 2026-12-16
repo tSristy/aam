@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BookOpen, MapPin, ShieldCheck } from 'lucide-react';
+import { BookOpen, MapPin, ShieldCheck } from 'lucide-react';
 import { PreFooter } from '../SiteFooter';
 import { ButtonLink, Container, Eyebrow, Photo, PhotoCaption, SectionHeader } from '../ui';
 import { MilestoneSwitcher, TeamDirectory } from './AboutWidgets';
@@ -12,12 +12,12 @@ function RegistrationSeal({ number }) {
   if (!short) return null;
   return (
     <svg viewBox="0 0 80 80" fill="none" className="w-16 h-16 shrink-0" role="img" aria-label={`Registration number ${short}`}>
-      <circle cx="40" cy="40" r="37" stroke="#1D4ED8" strokeWidth="1.25" strokeDasharray="3 2" />
+      <circle cx="40" cy="40" r="37" stroke="#1B368B" strokeWidth="1.25" strokeDasharray="3 2" />
       <circle cx="40" cy="40" r="30" stroke="#1E3A8A" strokeWidth="1.25" />
       <text x="40" y="37" textAnchor="middle" fill="#090D16" fontSize="8.5" fontWeight="600" fontFamily="var(--font-mono)">
         REG. NO.
       </text>
-      <text x="40" y="49" textAnchor="middle" fill="#1D4ED8" fontSize="10" fontWeight="700" fontFamily="var(--font-mono)">
+      <text x="40" y="49" textAnchor="middle" fill="#1B368B" fontSize="10" fontWeight="700" fontFamily="var(--font-mono)">
         {short}
       </text>
     </svg>
@@ -30,13 +30,13 @@ function BookPlate({ book, year }) {
       <div className="aspect-[3/4] rounded-r-lg rounded-l-xs bg-gradient-to-br from-navy-900 via-[#103460] to-[#051021] border border-blue-500/45 shadow-xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
         <div className="absolute inset-y-0 left-0 w-2.5 bg-gradient-to-r from-black/55 to-transparent" />
         <div className="pl-2">
-          <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-blue-300">AAMF{year ? ` · ${year}` : ''}</div>
+          <div className="text-[10px] text-blue-300">AAMF{year ? `, ${year}` : ''}</div>
           <div className="h-px w-8 bg-blue-400/60 my-3" />
           <div className="font-display text-xl leading-tight font-bold text-white">{book.title}</div>
         </div>
         <div className="pl-2 pt-3 border-t border-white/15">
           {book.author && <div className="text-[11px] text-white font-medium">{book.author}</div>}
-          {book.isbn && <div className="font-mono text-[10px] text-blue-300/85 mt-0.5 tabular-nums">ISBN {book.isbn}</div>}
+          {book.isbn && <div className="text-[10px] text-blue-300/85 mt-0.5 tabular-nums">ISBN {book.isbn}</div>}
         </div>
       </div>
     </div>
@@ -68,7 +68,7 @@ export default function AboutPage({ site, images }) {
   const pillars = [
     s.mission && { title: 'Mission', text: s.mission },
     s.vision && { title: 'Vision', text: s.vision },
-    values.length > 0 && { title: 'Values', text: values.join(' · '), sub: 'Strictly non-political, non-profit social welfare organisation.' },
+    values.length > 0 && { title: 'Values', text: values.join(', '), sub: 'Strictly non-political, non-profit social welfare organisation.' },
   ].filter(Boolean);
 
   return (
@@ -78,7 +78,7 @@ export default function AboutPage({ site, images }) {
         <Container className="pt-10 pb-12 sm:pt-14 sm:pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center py-2">
-              <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.06em] text-blue-700">About us · Since {founded} · Phulpur, Mymensingh</p>
+              <p className="text-xs sm:text-[13px] font-semibold text-blue-700">Phulpur, Mymensingh, since {founded}</p>
               <h1 className="font-display text-[clamp(2.25rem,4.1vw,3.6rem)] font-bold tracking-[-0.035em] leading-[1.05] text-slate-950 mt-3">
                 Amzad Ali Memorial Foundation — serving rural Mymensingh since {founded}.
               </h1>
@@ -86,11 +86,9 @@ export default function AboutPage({ site, images }) {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <ButtonLink href="#milestones">
                   <span>Explore milestones</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </ButtonLink>
                 <ButtonLink href="/volunteer" variant="outline">
                   <span>Become a volunteer</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0 text-blue-700" aria-hidden="true" />
                 </ButtonLink>
               </div>
             </div>
@@ -154,7 +152,6 @@ export default function AboutPage({ site, images }) {
         <section id="purpose" className="bg-slate-50 border-b border-slate-200">
           <Container className="py-16 sm:py-20">
             <div className="max-w-2xl">
-              <Eyebrow>What drives us</Eyebrow>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-slate-950 mt-2">Mission, vision and values</h2>
             </div>
             <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -162,10 +159,9 @@ export default function AboutPage({ site, images }) {
                 <PhotoCaption label="What we do" title="Free healthcare, eye operations & relief" />
               </Photo>
               <div className="lg:col-span-7 divide-y divide-slate-200 border-y border-slate-200 flex flex-col justify-center">
-                {pillars.map((p, idx) => (
-                  <div key={p.title} className="py-6 grid grid-cols-12 gap-4 items-start">
-                    <div className="col-span-3 sm:col-span-2 font-mono text-xs font-semibold text-blue-700 pt-1 tabular-nums">0{idx + 1}</div>
-                    <div className="col-span-9 sm:col-span-10">
+                {pillars.map((p) => (
+                  <div key={p.title} className="py-6">
+                    <div>
                       <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-slate-950">{p.title}</h3>
                       <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-slate-600">{p.text}</p>
                       {p.sub && <p className="mt-2 text-xs text-slate-500 leading-relaxed">{p.sub}</p>}
@@ -197,7 +193,7 @@ export default function AboutPage({ site, images }) {
                 <div>
                   <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-5">
                     <div>
-                      <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] uppercase text-blue-700">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700">
                         <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>Government registered</span>
                       </p>
@@ -220,14 +216,14 @@ export default function AboutPage({ site, images }) {
                     <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
                       <dt className="sm:col-span-4 text-xs font-medium text-slate-500">Registration no.</dt>
                       <dd className="sm:col-span-8">
-                        <div className="font-mono text-xs sm:text-[13px] font-semibold text-slate-950 tabular-nums">{reg.primary}</div>
+                        <div className="text-xs sm:text-[13px] font-semibold text-slate-950 tabular-nums">{reg.primary}</div>
                         {reg.secondary && <div className="text-xs text-slate-500 mt-1">{reg.secondary}</div>}
                       </dd>
                     </div>
                     {s.registration?.date && (
                       <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
                         <dt className="sm:col-span-4 text-xs font-medium text-slate-500">Date</dt>
-                        <dd className="sm:col-span-8 font-mono text-xs font-semibold text-blue-700 tabular-nums">{formatDate(s.registration.date)}</dd>
+                        <dd className="sm:col-span-8 text-xs font-semibold text-blue-700 tabular-nums">{formatDate(s.registration.date)}</dd>
                       </div>
                     )}
                   </dl>
@@ -239,7 +235,7 @@ export default function AboutPage({ site, images }) {
             {s.book?.title && (
               <div className="lg:col-span-6 bg-navy-950 text-white rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start sm:items-center justify-between border border-slate-900">
                 <div className="flex-1 min-w-0">
-                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] uppercase text-blue-300">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300">
                     <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Foundation publication</span>
                   </p>
@@ -250,13 +246,13 @@ export default function AboutPage({ site, images }) {
                     {bookYear && (
                       <div>
                         <dt className="text-blue-200/70">Published</dt>
-                        <dd className="font-mono text-sm font-semibold text-white mt-0.5 tabular-nums">{bookYear}</dd>
+                        <dd className="text-sm font-semibold text-white mt-0.5 tabular-nums">{bookYear}</dd>
                       </div>
                     )}
                     {s.book.isbn && (
                       <div>
                         <dt className="text-blue-200/70">ISBN</dt>
-                        <dd className="font-mono text-xs sm:text-sm font-medium text-white mt-0.5 tabular-nums">{s.book.isbn}</dd>
+                        <dd className="text-xs sm:text-sm font-medium text-white mt-0.5 tabular-nums">{s.book.isbn}</dd>
                       </div>
                     )}
                   </dl>

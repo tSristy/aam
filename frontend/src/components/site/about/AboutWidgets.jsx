@@ -31,7 +31,7 @@ export function MilestoneSwitcher({ milestones }) {
                 selected ? 'bg-white text-slate-950' : 'text-slate-500 hover:bg-white/80 hover:text-slate-950'
               )}
             >
-              <span className="block font-mono text-sm sm:text-lg font-bold tabular-nums">{m.year}</span>
+              <span className="block text-sm sm:text-lg font-bold tabular-nums">{m.year}</span>
               {m.numbers && <span className="hidden md:block text-xs text-slate-500 truncate mt-0.5">{m.numbers}</span>}
               {selected && <span className="absolute bottom-0 inset-x-0 h-0.5 bg-blue-700" aria-hidden="true" />}
             </button>
@@ -45,20 +45,19 @@ export function MilestoneSwitcher({ milestones }) {
             {active.location && (
               <>
                 <span>{active.location}</span>
-                <span aria-hidden="true">·</span>
               </>
             )}
-            <span className="font-mono tabular-nums">{active.year}</span>
+            <span className="tabular-nums">{active.year}</span>
           </p>
           <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-slate-950 mt-2 leading-snug">{active.title}</h3>
           {active.description && <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl whitespace-pre-line">{active.description}</p>}
         </div>
         {active.numbers && (
           <div className="lg:col-span-5 bg-slate-50 rounded-md border border-slate-200 p-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">In numbers</span>
+            <span className="text-xs font-semibold text-slate-500">In numbers</span>
             <span className="block font-display text-2xl sm:text-3xl font-bold text-blue-700 mt-2 tabular-nums">{active.numbers}</span>
             <Link href="/our-work#timeline" className="block text-xs font-semibold text-slate-600 hover:text-blue-700 mt-3 pt-3 border-t border-slate-200">
-              See every year on Our Work →
+              See every year on Our Work
             </Link>
           </div>
         )}
@@ -70,7 +69,7 @@ export function MilestoneSwitcher({ milestones }) {
 function PersonCard({ person, group }) {
   const photo = person.images?.[0];
   return (
-    <article className="bg-slate-50 border border-slate-200 rounded-lg p-6 flex flex-col justify-between hover:border-blue-400 transition-colors">
+    <article className="bg-slate-50 border border-slate-200 rounded-lg p-6 flex flex-col justify-between hover:border-blue-500 transition-colors">
       <div>
         <div className="flex items-start gap-3.5">
           {photo ? (
@@ -87,7 +86,7 @@ function PersonCard({ person, group }) {
         </div>
         {person.bio && <p className="mt-4 text-sm leading-relaxed text-slate-600">{person.bio}</p>}
       </div>
-      <p className="mt-5 pt-3.5 border-t border-slate-200 text-[11px] font-mono text-slate-400">{group}</p>
+      <p className="mt-5 pt-3.5 border-t border-slate-200 text-[11px] text-slate-400">{group}</p>
     </article>
   );
 }
@@ -124,7 +123,7 @@ export function TeamDirectory({ people }) {
                 )}
               >
                 <span>{t.label}</span>
-                <span className={cx('font-mono text-xs tabular-nums', selected ? 'text-blue-700 font-semibold' : 'text-slate-400')}>{t.count}</span>
+                <span className={cx('text-xs tabular-nums', selected ? 'text-blue-700 font-semibold' : 'text-slate-400')}>{t.count}</span>
               </button>
             );
           })}

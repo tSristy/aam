@@ -116,7 +116,7 @@ function DonateDialog({ onClose, phone, registration }) {
       >
         <div className="px-6 py-5 border-b border-slate-200 flex items-start justify-between gap-4 bg-slate-50">
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-blue-700">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700">
               <HeartHandshake className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Donate</span>
             </div>
@@ -139,7 +139,7 @@ function DonateDialog({ onClose, phone, registration }) {
         </div>
 
         <div className="p-6">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
             <Landmark className="w-4 h-4 text-blue-700" aria-hidden="true" />
             <span>Bank details</span>
           </div>
@@ -151,7 +151,7 @@ function DonateDialog({ onClose, phone, registration }) {
                   <span
                     className={cx(
                       'text-right text-slate-950 break-all',
-                      copyable ? 'font-mono tabular-nums' : 'font-medium text-sm',
+                      copyable ? 'tabular-nums' : 'font-medium text-sm',
                       key === 'accountNumber' ? 'text-base sm:text-lg font-bold' : 'text-sm font-semibold'
                     )}
                   >
@@ -177,13 +177,13 @@ function DonateDialog({ onClose, phone, registration }) {
 
           <div className="mt-5 p-3.5 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
             <p className="font-semibold text-slate-950">Strictly non-political, non-profit social welfare organisation.</p>
-            {registration && <p className="font-mono text-[11px] text-slate-500 break-words">Reg. {registration}</p>}
+            {registration && <p className="text-[11px] text-slate-500 break-words">Reg. {registration}</p>}
             {phone && (
               <p className="flex items-center gap-1.5">
                 <Phone className="w-3.5 h-3.5 text-blue-700 shrink-0" aria-hidden="true" />
                 <span>
                   Questions about donating?{' '}
-                  <a href={`tel:${phone}`} className="font-mono font-semibold text-slate-950 hover:text-blue-700">{phone}</a>
+                  <a href={`tel:${phone}`} className="font-semibold text-slate-950 hover:text-blue-700">{phone}</a>
                 </span>
               </p>
             )}

@@ -1,6 +1,6 @@
-import { ArrowRight, CalendarCheck } from 'lucide-react';
+import { CalendarCheck } from 'lucide-react';
 import { DonateButton } from '../Donate';
-import { ButtonLink, Container, Eyebrow, Photo, PhotoCaption, SectionHeader } from '../ui';
+import { ButtonLink, Container, Photo, PhotoCaption, SectionHeader } from '../ui';
 import { DistrictExplorer, ProgrammeExplorer, TimelineFilter } from './OurWorkWidgets';
 import { PROGRAM_LABELS, areaCounts, featuredStats, programHref, programStat, statValue, yearsOfService } from '@/lib/site-data';
 import { programImage } from '@/lib/program-images';
@@ -46,9 +46,9 @@ export default function OurWorkPage({ site, heroImage }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center py-2">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.06em] text-blue-700">Our work · Since {founded}</p>
-                <span className="font-mono text-xs text-slate-500 tabular-nums">
-                  {years} years · {districts} districts · {places} areas
+                <p className="text-xs sm:text-[13px] font-semibold text-blue-700">Since {founded}</p>
+                <span className="text-xs text-slate-500 tabular-nums">
+                  {years} years, {districts} districts, {places} areas
                 </span>
               </div>
               <h1 className="font-display text-[clamp(2.5rem,4.5vw,3.85rem)] font-bold tracking-[-0.035em] leading-[1.05] text-slate-950 mt-3">Our Work</h1>
@@ -63,7 +63,6 @@ export default function OurWorkPage({ site, heroImage }) {
                 </ButtonLink>
                 <ButtonLink href="#programmes" variant="outline">
                   <span>Explore programmes</span>
-                  <ArrowRight className="w-4 h-4 shrink-0 text-blue-700" aria-hidden="true" />
                 </ButtonLink>
               </div>
             </div>
@@ -75,7 +74,6 @@ export default function OurWorkPage({ site, heroImage }) {
           {stats.length > 0 && (
             <div className="mt-10 pt-8 border-t border-slate-200">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
-                <Eyebrow>Our impact so far</Eyebrow>
                 <span className="font-display text-base font-semibold text-slate-800">{years} years, in numbers</span>
               </div>
               <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-6">
@@ -127,7 +125,6 @@ export default function OurWorkPage({ site, heroImage }) {
         <Container className="py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <Eyebrow dark>Be part of it</Eyebrow>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-[-0.03em] text-white mt-2 leading-tight">Help us reach the next family</h2>
               <p className="mt-4 text-base sm:text-[17px] leading-[1.75] text-blue-50/85 max-w-2xl">Book a free consultation, volunteer at a camp, or support the work with a donation.</p>
             </div>

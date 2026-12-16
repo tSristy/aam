@@ -70,7 +70,7 @@ export default function Gallery({ images = [], alt = 'Photo', className, cols = 
               </button>
             </>
           )}
-          <p className="absolute bottom-4 inset-x-0 text-center text-xs font-mono text-white/70 tabular-nums">
+          <p className="absolute bottom-4 inset-x-0 text-center text-xs text-white/70 tabular-nums">
             {index + 1} / {images.length}
           </p>
         </div>

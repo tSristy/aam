@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Calendar, MapPin } from 'lucide-react';
+import { ArrowLeft, Calendar, MapPin } from 'lucide-react';
 import { DonateButton } from '../Donate';
 import { Container, Photo, TextLink, buttonClass } from '../ui';
-import { MomentCard } from './Cards';
+import { MomentCard, PostMeta } from './Cards';
 import Gallery from './Gallery';
 import { PROGRAM_LABELS, PROGRAM_LINKS, newsHref, postCategory, postDate, postYear } from '@/lib/site-data';
 
@@ -17,7 +17,7 @@ export function ArticleDetail({ item, shareUrl, more = [] }) {
 
   return (
     <>
-      <article className="bg-slate-50 border-b border-slate-200">
+      <article className="bg-white border-b border-slate-200">
         <Container narrow className="pt-8 pb-14 sm:pt-12 sm:pb-20">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200">
             <Link href="/news-articles" className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-blue-700 whitespace-nowrap">
@@ -25,38 +25,13 @@ export function ArticleDetail({ item, shareUrl, more = [] }) {
               <span>All News &amp; Articles</span>
             </Link>
             <Link href="/top-news" className="text-xs font-semibold text-blue-700 hover:text-blue-800 whitespace-nowrap">
-              View Top News →
+              View Top News
             </Link>
           </div>
 
           <header className="mt-8">
-            <p className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-blue-700">
-              {item.is_top_news && (
-                <>
-                  <span className="uppercase tracking-[0.08em]">Top News</span>
-                  <span aria-hidden="true">·</span>
-                </>
-              )}
-              <span>{postCategory(item)}</span>
-              {date && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1 font-mono tabular-nums">
-                    <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                    <time dateTime={item.published_at || item.created_at}>{date}</time>
-                  </span>
-                </>
-              )}
-              {item.location && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1 text-slate-500 font-normal">
-                    <MapPin className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />
-                    {item.location}
-                  </span>
-                </>
-              )}
-            </p>
+            <PostMeta item={item} />
+            {item.location && <p className="mt-1 text-sm text-slate-500">{item.location}</p>}
             <h1 className="font-display text-[clamp(2rem,3.8vw,3rem)] font-bold tracking-[-0.03em] leading-[1.1] text-slate-950 mt-3">{item.title}</h1>
             {item.excerpt && <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">{item.excerpt}</p>}
           </header>
@@ -84,12 +59,12 @@ export function ArticleDetail({ item, shareUrl, more = [] }) {
             </div>
 
             <aside className="lg:col-span-4 rounded-lg bg-white border border-slate-200 p-5 space-y-4 lg:sticky lg:top-24">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-blue-700">About this story</p>
+              <p className="text-xs font-semibold text-blue-700">About this story</p>
               <dl className="divide-y divide-slate-200/80 text-xs">
                 {date && (
                   <div className="py-2.5">
                     <dt className="text-slate-500">Published</dt>
-                    <dd className="font-mono font-semibold text-slate-950 mt-0.5 tabular-nums">{date}</dd>
+                    <dd className="font-semibold text-slate-950 mt-0.5 tabular-nums">{date}</dd>
                   </div>
                 )}
                 {item.source && (
@@ -131,18 +106,18 @@ export function ArticleDetail({ item, shareUrl, more = [] }) {
           <Container className="py-14 sm:py-16">
             <div className="flex items-center justify-between gap-4 pb-6">
               <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-slate-950">More News &amp; Articles</h2>
-              <TextLink href="/news-articles">All articles →</TextLink>
+              <TextLink href="/news-articles">All articles</TextLink>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {more.map((o) => (
-                <Link key={o.id} href={newsHref(o)} className="bg-slate-50 rounded-lg border border-slate-200 p-5 hover:border-blue-400 transition-colors flex flex-col justify-between gap-4">
+                <Link key={o.id} href={newsHref(o)} className="bg-slate-50 rounded-lg border border-slate-200 p-5 hover:border-blue-500 transition-colors flex flex-col justify-between gap-4">
                   <span>
-                    <span className="font-mono text-xs text-blue-700 font-semibold tabular-nums">
-                      {postCategory(o)} · {postDate(o)}
+                    <span className="text-xs text-blue-700 font-semibold tabular-nums">
+                      {postDate(o)}
                     </span>
                     <span className="block font-display text-lg font-bold tracking-[-0.02em] text-slate-950 mt-2 leading-snug">{o.title}</span>
                   </span>
-                  <span className="text-xs font-semibold text-blue-700">Read article →</span>
+                  <span className="text-xs font-semibold text-blue-700">Read article</span>
                 </Link>
               ))}
             </div>
@@ -168,7 +143,7 @@ export function MomentDetail({ item, more = [] }) {
               <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Back to Moments</span>
             </Link>
-            <span className="font-mono text-xs text-slate-500 tabular-nums">{images.length} {images.length === 1 ? 'photo' : 'photos'}</span>
+            <span className="text-xs text-slate-500 tabular-nums">{images.length} {images.length === 1 ? 'photo' : 'photos'}</span>
           </div>
 
           <div className="mt-8">
@@ -176,8 +151,7 @@ export function MomentDetail({ item, more = [] }) {
               <span>{postCategory(item)}</span>
               {year && (
                 <>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                  <span className="inline-flex items-center gap-1 tabular-nums">
                     <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                     {year}
                   </span>
@@ -185,7 +159,6 @@ export function MomentDetail({ item, more = [] }) {
               )}
               {item.location && (
                 <>
-                  <span aria-hidden="true">·</span>
                   <span className="inline-flex items-center gap-1 text-slate-500 font-normal">
                     <MapPin className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />
                     {item.location}
@@ -217,19 +190,18 @@ export function MomentDetail({ item, more = [] }) {
                   {programs.map((p) => (
                     <Link key={p.key} href={p.href} className={buttonClass('primary', 'sm')}>
                       <span>View {p.label}</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                     </Link>
                   ))}
                 </div>
               )}
             </div>
             <aside className="lg:col-span-4 rounded-lg bg-white border border-slate-200 p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-blue-700">Details</p>
+              <p className="text-xs font-semibold text-blue-700">Details</p>
               <dl className="mt-3 divide-y divide-slate-200/80 text-xs">
                 {year && (
                   <div className="py-2.5">
                     <dt className="text-slate-500">Year</dt>
-                    <dd className="font-mono font-semibold text-slate-950 mt-0.5 tabular-nums">{year}</dd>
+                    <dd className="font-semibold text-slate-950 mt-0.5 tabular-nums">{year}</dd>
                   </div>
                 )}
                 {item.location && (
@@ -240,7 +212,7 @@ export function MomentDetail({ item, more = [] }) {
                 )}
                 <div className="py-2.5">
                   <dt className="text-slate-500">Photos</dt>
-                  <dd className="font-mono font-semibold text-blue-700 mt-0.5 tabular-nums">{images.length}</dd>
+                  <dd className="font-semibold text-blue-700 mt-0.5 tabular-nums">{images.length}</dd>
                 </div>
               </dl>
             </aside>
@@ -253,9 +225,9 @@ export function MomentDetail({ item, more = [] }) {
           <Container className="py-14 sm:py-16">
             <div className="flex items-center justify-between gap-4 pb-6">
               <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-slate-950">More moments</h2>
-              <TextLink href="/moments">All moments →</TextLink>
+              <TextLink href="/moments">All moments</TextLink>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
               {more.map((m) => (
                 <MomentCard key={m.id} item={m} />
               ))}

@@ -17,7 +17,7 @@ export default async function AppointmentPage() {
   const [departments, events, site, siteImages] = await Promise.all([getDepartments(), getEvents(), getSite(), getSiteImages()]);
   return (
     <FormLayout
-      eyebrow="Free consultation · Phulpur, Mymensingh"
+      eyebrow="Free consultation in Phulpur"
       title="Book an appointment"
       lead="Register a patient for the foundation’s free medical consultation. Each registration gets its own Patient ID — returning patients simply register again."
       aside={

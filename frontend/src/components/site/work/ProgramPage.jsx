@@ -1,13 +1,14 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, CalendarCheck, CalendarDays, CheckCircle2, MapPin, Users } from 'lucide-react';
+import { ArrowLeft, CalendarCheck, CalendarDays, CheckCircle2, MapPin, Users } from 'lucide-react';
 import { DonateButton } from '../Donate';
-import { ButtonLink, Container, Eyebrow, Photo, SectionHeader, TextLink, cx } from '../ui';
+import { ButtonLink, Container, Photo, SectionHeader, TextLink, cx } from '../ui';
 import { ArticleCard } from '../content/Cards';
-import { eventDateText, momentHref, postYear, programHref, statValue } from '@/lib/site-data';
+import { eventDateText, programTone, momentHref, postYear, programHref, statValue } from '@/lib/site-data';
 import { programImage } from '@/lib/program-images';
 
 export default function ProgramPage({ program, programs = [], stats = [], timeline = [], events = [], moments = [], stories = [], areas = [] }) {
   const medical = program.program_key !== 'relief_welfare';
+  const tone = programTone(program.program_key);
   const headline = stats.find((s) => s.is_featured) || stats[0];
   const extraPhotos = (program.images || []).slice(1);
   const milestones = [...timeline].sort((a, b) => a.year - b.year);
@@ -53,12 +54,11 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
 
           <div className="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-blue-700 uppercase tracking-[0.08em]">
+              <p className={`flex flex-wrap items-center gap-2 text-xs font-semibold ${tone.text}`}>
                 <span>Programme</span>
                 {program.start_year && (
                   <>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono">Since {program.start_year}</span>
+                    <span>Since {program.start_year}</span>
                   </>
                 )}
               </p>
@@ -71,7 +71,7 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
                   {headline && (
                     <div>
                       <span className="text-xs text-slate-500">So far</span>
-                      <div className="font-display text-2xl sm:text-3xl font-bold text-blue-700 tabular-nums mt-0.5">{statValue(headline)}</div>
+                      <div className={`font-display text-2xl sm:text-3xl font-bold ${tone.text} tabular-nums mt-0.5`}>{statValue(headline)}</div>
                       <div className="text-xs font-medium text-slate-700 mt-0.5">{headline.label}</div>
                     </div>
                   )}
@@ -106,7 +106,7 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
               {(program.frequency || program.start_year) && (
                 <div className="absolute inset-x-0 bottom-0 px-5 py-4 border-t border-slate-200 bg-white/95 flex items-center justify-between gap-4">
                   <span className="text-xs font-semibold text-slate-900">{program.frequency}</span>
-                  {program.start_year && <span className="font-mono text-xs text-blue-700 font-semibold tabular-nums shrink-0">Since {program.start_year}</span>}
+                  {program.start_year && <span className="text-xs text-blue-700 font-semibold tabular-nums shrink-0">Since {program.start_year}</span>}
                 </div>
               )}
             </Photo>
@@ -119,7 +119,6 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
         <Container className="py-12 sm:py-14">
           <div className={cx('grid grid-cols-1 gap-8 items-center', events.length > 0 && 'lg:grid-cols-12')}>
             <div className={events.length > 0 ? 'lg:col-span-5' : ''}>
-              <Eyebrow dark>Coming up</Eyebrow>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white mt-2">{events.length ? 'Next date' : 'How to take part'}</h2>
               {!events.length && (
                 <p className="mt-3 text-base text-blue-50/85 leading-relaxed max-w-2xl">
@@ -164,7 +163,7 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
             <ol className={cx('grid grid-cols-1 sm:grid-cols-2 gap-4', program.steps.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3')}>
               {program.steps.map((step, i) => (
                 <li key={step} className="rounded-lg border border-slate-200 bg-slate-50 p-6">
-                  <span className="font-mono text-xs font-semibold text-blue-700 tabular-nums">Step 0{i + 1}</span>
+                  <span className={`text-xs font-semibold ${tone.text} tabular-nums`}>Step {i + 1}</span>
                   <p className="font-display text-lg font-bold tracking-[-0.015em] text-slate-950 mt-2">{step}</p>
                 </li>
               ))}
@@ -177,12 +176,11 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
       <section className="bg-slate-50 border-b border-slate-200">
         <Container className="py-16 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-6 bg-white rounded-lg border border-slate-200 p-6 sm:p-8">
-            <Eyebrow>At a glance</Eyebrow>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-slate-950 mt-2">Programme facts</h2>
             <ul className="mt-6 space-y-4">
               {facts.map((f) => (
                 <li key={f} className="flex items-start gap-3 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 shrink-0 text-blue-700 mt-1" aria-hidden="true" />
+                  <CheckCircle2 className={`w-4 h-4 shrink-0 ${tone.text} mt-1`} aria-hidden="true" />
                   <span>{f}</span>
                 </li>
               ))}
@@ -190,18 +188,17 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
           </div>
 
           <div className="lg:col-span-6 bg-white rounded-lg border border-slate-200 p-6 sm:p-8">
-            <Eyebrow>Year by year</Eyebrow>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-slate-950 mt-2">{program.name} through the years</h2>
             {milestones.length ? (
               <ol className="mt-6 divide-y divide-slate-200 border-t border-slate-200">
                 {milestones.map((t) => (
                   <li key={t.id} className="py-4 flex items-start justify-between gap-4">
                     <div>
-                      <div className="font-mono text-sm font-bold text-slate-950 tabular-nums">{t.year}</div>
+                      <div className="text-sm font-bold text-slate-950 tabular-nums">{t.year}</div>
                       <div className="font-display text-base font-bold text-slate-800 mt-0.5">{t.title}</div>
                       {t.location && <div className="text-xs text-slate-500 mt-1">{t.location}</div>}
                     </div>
-                    {t.numbers && <span className="font-mono text-xs font-semibold text-blue-700 shrink-0 tabular-nums text-right max-w-[45%]">{t.numbers}</span>}
+                    {t.numbers && <span className={`text-xs font-semibold ${tone.text} shrink-0 tabular-nums text-right max-w-[45%]`}>{t.numbers}</span>}
                   </li>
                 ))}
               </ol>
@@ -219,18 +216,17 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {areas.length > 0 && (
                 <div className={moments.length || extraPhotos.length ? 'lg:col-span-5' : 'lg:col-span-12'}>
-                  <Eyebrow>Where we work</Eyebrow>
                   <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-slate-950 mt-2">Districts &amp; areas served</h2>
                   <ul className={cx('mt-6 gap-4', moments.length || extraPhotos.length ? 'space-y-4' : 'grid sm:grid-cols-2 lg:grid-cols-4')}>
                     {areas.map((d) => (
                       <li key={d.district} className="p-4 rounded-lg bg-slate-50 border border-slate-200">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-display font-bold text-slate-950">{d.district}</span>
-                          <span className="font-mono text-xs text-blue-700 tabular-nums">
+                          <span className="text-xs text-blue-700 tabular-nums">
                             {d.places?.length || 0} {d.places?.length === 1 ? 'area' : 'areas'}
                           </span>
                         </div>
-                        <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{(d.places || []).join(' · ')}</p>
+                        <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{(d.places || []).join(', ')}</p>
                       </li>
                     ))}
                   </ul>
@@ -241,28 +237,26 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
                 <div className={areas.length ? 'lg:col-span-7' : 'lg:col-span-12'}>
                   <div className="flex items-center justify-between gap-4 pb-6">
                     <div>
-                      <Eyebrow>From the field</Eyebrow>
                       <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-slate-950 mt-1">Programme moments</h2>
                     </div>
                     <TextLink href="/moments">
                       <span>All moments</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </TextLink>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {moments.map((m) => (
-                      <Link key={m.id} href={momentHref(m)} className="group rounded-lg border border-slate-200 overflow-hidden bg-white hover:border-blue-400 transition-colors">
+                      <Link key={m.id} href={momentHref(m)} className="group rounded-lg border border-slate-200 overflow-hidden bg-white hover:border-blue-500 transition-colors">
                         <Photo image={m.images?.[0]} alt={m.title} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="aspect-[16/10] border-b border-slate-200" />
                         <span className="block p-4">
-                          <span className="font-mono text-xs text-blue-700 font-semibold tabular-nums">
-                            {[postYear(m), m.location].filter(Boolean).join(' · ')}
+                          <span className="text-xs text-blue-700 font-semibold tabular-nums">
+                            {[m.location, postYear(m)].filter(Boolean).join(', ')}
                           </span>
                           <span className="block font-display text-base font-bold text-slate-950 mt-1 group-hover:text-blue-700">{m.title}</span>
                         </span>
                       </Link>
                     ))}
                     {extraPhotos.map((img) => (
-                      <a key={img.id || img.url} href={img.url} target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-slate-200 overflow-hidden hover:border-blue-400">
+                      <a key={img.id || img.url} href={img.url} target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-slate-200 overflow-hidden hover:border-blue-500">
                         <Photo image={img} alt={`${program.name} photo`} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="aspect-[16/10]" />
                       </a>
                     ))}
@@ -278,8 +272,8 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
       {stories.length > 0 && (
         <section className="bg-slate-50 border-b border-slate-200">
           <Container className="py-16 sm:py-20">
-            <SectionHeader eyebrow="Stories" title={`News from ${program.name}`} aside={<TextLink href="/news-articles">All news <ArrowRight className="w-4 h-4" aria-hidden="true" /></TextLink>} />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <SectionHeader eyebrow="Stories" title={`News from ${program.name}`} aside={<TextLink href="/news-articles">All news</TextLink>} />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
               {stories.map((item) => (
                 <ArticleCard key={item.id} item={item} />
               ))}
@@ -297,16 +291,16 @@ export default function ProgramPage({ program, programs = [], stats = [], timeli
               {programs
                 .filter((p) => p.id !== program.id)
                 .map((p) => (
-                  <Link key={p.id} href={programHref(p)} className="group grid grid-cols-5 rounded-lg border border-slate-200 bg-slate-50 overflow-hidden hover:border-blue-400 transition-colors">
+                  <Link key={p.id} href={programHref(p)} className="group grid grid-cols-5 rounded-lg border border-slate-200 bg-slate-50 overflow-hidden hover:border-blue-500 transition-colors">
                     <Photo image={programImage(p)} alt="" sizes="20vw" className="col-span-2 min-h-[160px]" />
                     <span className="col-span-3 p-5 sm:p-6 flex flex-col justify-between gap-4">
                       <span>
-                        {p.start_year && <span className="font-mono text-xs text-blue-700 font-semibold tabular-nums">Since {p.start_year}</span>}
+                        {p.start_year && <span className="text-xs text-blue-700 font-semibold tabular-nums">Since {p.start_year}</span>}
                         <span className="block font-display text-xl font-bold tracking-[-0.02em] text-slate-950 mt-1 group-hover:text-blue-700">{p.name}</span>
                         {p.tagline && <span className="block mt-1.5 text-sm text-slate-600 leading-relaxed line-clamp-2">{p.tagline}</span>}
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700">
-                        Open programme <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        Open programme
                       </span>
                     </span>
                   </Link>

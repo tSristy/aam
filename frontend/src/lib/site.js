@@ -1,9 +1,10 @@
 export const siteConfig = {
   name: 'Amzad Ali Memorial Foundation',
   shortName: 'AAMF',
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aamfoundation.com').replace(/\/$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://aamfoundation.com').replace(/\/$/, ''),
   description:
-    'Amzad Ali Memorial Foundation serves communities in Mymensingh, Bangladesh through healthcare, education, social welfare and community development.',
+    'Amzad Ali Memorial Foundation runs free health camps, free eye operations and relief for rural families in Mymensingh, Bangladesh, since 2005.',
+  ogImage: { url: '/og-image.png', width: 1200, height: 630, alt: 'The Amzad Ali Memorial Foundation logo' },
   locale: 'en_BD',
   contact: {
     phone: '+8801761102062',
@@ -50,11 +51,13 @@ export function createPageMetadata({ title, description, path = '/' }) {
       siteName: siteConfig.name,
       title: socialTitle,
       description,
+      images: [siteConfig.ogImage],
     },
     twitter: {
       card: 'summary_large_image',
       title: socialTitle,
       description,
+      images: [siteConfig.ogImage.url],
     },
   };
 }
