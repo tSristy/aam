@@ -5,6 +5,7 @@ import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import TextAlign from '@tiptap/extension-text-align';
 import { Placeholder } from '@tiptap/extensions';
+import { Fragment, Slice } from '@tiptap/pm/model';
 import {
   Box,
   Button,
@@ -73,7 +74,17 @@ export default function RichTextEditor({ value, onChange, error, placeholder = '
       Placeholder.configure({ placeholder })
     ],
     content: value || '',
-    editorProps: { attributes: { 'aria-label': 'Article body' } },
+    editorProps: {
+      attributes: { 'aria-label': 'Article body' },
+      // Pasted plain text: every line becomes its own paragraph (the default
+      // joins single lines with <br>, so a heading would cover all of them).
+      clipboardTextParser: (text, _context, _plain, view) => {
+        const { schema } = view.state;
+        const lines = text.replace(/\r\n?/g, '\n').split('\n');
+        const paragraphs = lines.map((line) => schema.nodes.paragraph.create(null, line ? schema.text(line) : null));
+        return new Slice(Fragment.from(paragraphs), 1, 1);
+      }
+    },
     onUpdate: ({ editor: e }) => onChange(e.isEmpty ? '' : e.getHTML())
   });
 
@@ -106,9 +117,30 @@ export default function RichTextEditor({ value, onChange, error, placeholder = '
   });
 
   const chain = () => editor.chain().focus();
+
+  // Lines joined with Shift+Enter (<br>) share one paragraph. Before changing
+  // the block type, turn those line breaks into separate paragraphs, so
+  // Heading/Paragraph only applies to the line(s) actually selected.
+  const splitLineBreaks = ({ tr, state }) => {
+    const { from, to } = state.selection;
+    const breaks = [];
+    state.doc.nodesBetween(from, to, (node, pos) => {
+      if (!node.isTextblock) return true;
+      node.forEach((child, offset) => {
+        if (child.type.name === 'hardBreak') breaks.push(pos + 1 + offset);
+      });
+      return false;
+    });
+    breaks.sort((a, b) => b - a).forEach((pos) => {
+      tr.delete(pos, pos + 1);
+      tr.split(pos);
+    });
+    return true;
+  };
+
   const setBlock = (block) => {
-    if (block === 'p') chain().setParagraph().run();
-    else chain().toggleHeading({ level: Number(block.slice(1)) }).run();
+    if (block === 'p') chain().command(splitLineBreaks).setParagraph().run();
+    else chain().command(splitLineBreaks).setHeading({ level: Number(block.slice(1)) }).run();
   };
 
   const openLink = () => {
