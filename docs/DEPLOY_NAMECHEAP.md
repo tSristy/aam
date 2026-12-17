@@ -88,12 +88,10 @@ builds the website and uploads both apps automatically** (GitHub Actions,
    | `NODE_ENV` | `production` |
    | `API_BASE_URL` | `https://api.aamfoundation.com/api` |
 
-3. **Do not press "Run NPM Install"** for this app: the upload already contains
-   everything it needs, including its own `node_modules` folder. Create the app
-   *before* the first upload (cPanel refuses to create an app in a folder that
-   already has `node_modules`). If cPanel later shows a warning about
-   `node_modules` for this app, ignore it: the app does not use cPanel's
-   package installer.
+3. After the first upload, press **Run NPM Install** for this app too (and
+   again whenever `frontend/package.json` changes), then **Restart**. The
+   deploy does not upload `node_modules`: thousands of small files over FTP
+   kept getting cut off on this host.
 
 ### 1.5 `www` → main address
 

@@ -48,12 +48,6 @@ jobs:
           protocol: ftps
           local-dir: frontend/deploy/frontend/
           server-dir: ${{ vars.FTP_FRONTEND_DIR }}
-          # The build carries its own node_modules (the website does not use
-          # cPanel's installer), so it must be uploaded too. The tool skips
-          # node_modules unless the exclude list is replaced like this.
-          exclude: |
-            **/.git*
-            **/.git*/**
 
   backend:
     name: API (Express)
